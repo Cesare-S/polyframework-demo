@@ -1,0 +1,13 @@
+{
+  "name": "cesare-s/polystock",
+  "description": "Inventory and sales evaluation application for PolyFramework",
+  "type": "project",
+  "require": {
+    "php": ">=8.4",
+    "ext-pdo": "*",
+    "ext-pdo_pgsql": "*"
+  },
+  "autoload": {
+    "psr-4": {"PolyStock\\": "app/services/php/"}
+  }
+}

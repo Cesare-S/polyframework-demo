@@ -1,0 +1,3 @@
+sale_ref,date,sku,quantity,unit_price
+EXAMPLE-001,2025-11-05,DEMO-001,2,2.50
+EXAMPLE-001,2025-11-05,DEMO-003,1,7.99

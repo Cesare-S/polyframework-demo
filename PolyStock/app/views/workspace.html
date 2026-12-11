@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-page="{{ .page }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolyStock | Inventory workspace</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <script defer src="/js/chart.js"></script>
+  <script defer src="/js/workspace.js"></script>
+</head>
+<body>
+  <div id="view-model" data-model="{{ .model }}" hidden></div>
+  {{ if .name }}
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">▦</span> PolyStock</a>
+      <nav aria-label="Workspace">
+        <a href="/" data-nav="dashboard"><span aria-hidden="true">◈</span> Overview</a>
+        <a href="/products" data-nav="products"><span aria-hidden="true">◇</span> Products</a>
+        <a href="/suppliers" data-nav="suppliers"><span aria-hidden="true">♧</span> Suppliers</a>
+        <a href="/inventory" data-nav="inventory"><span aria-hidden="true">▤</span> Inventory</a>
+        <a href="/sales" data-nav="sales"><span aria-hidden="true">↗</span> Sales</a>
+        <a href="/analytics" data-nav="analytics"><span aria-hidden="true">∿</span> Analytics</a>
+        <a href="/imports" data-nav="imports"><span aria-hidden="true">⇧</span> Imports</a>
+        <a href="/reports" data-nav="reports"><span aria-hidden="true">▧</span> Reports</a>
+      </nav>
+      <div class="account">
+        <div class="account-copy"><strong>{{ .name }}</strong><small>Workspace member</small></div>
+        <form action="/logout" method="post" id="logout"><button type="submit" class="text-button">Sign out</button></form>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><span>Inventory workspace</span><span class="workspace-status"><i aria-hidden="true"></i> PolyStock</span></header>
+      <main id="main" aria-busy="true"><p class="loading" role="status">Loading workspace…</p></main>
+    </div>
+  </div>
+  {{ else }}
+  <main class="auth" id="main" aria-busy="true"><p class="loading" role="status">Loading sign-in…</p></main>
+  {{ end }}
+  <noscript><p class="notice error">Enable JavaScript to use the PolyStock workspace.</p></noscript>
+</body>
+</html>

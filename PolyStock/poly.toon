@@ -1,0 +1,7 @@
+version: 1
+web:
+  address: "127.0.0.1:8082"
+workers:
+  stock[2]: php,app/controllers/php/stock.php
+  analytics[2]: python3,app/controllers/python/dashboard.py
+callers:

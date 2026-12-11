@@ -1,0 +1,58 @@
+x-app: &application
+  platform: linux/amd64
+  image: polystock-local
+  init: true
+  environment: &database
+    PGHOST: db
+    PGDATABASE: ${POSTGRES_DB:-polystock}
+    PGUSER: ${POSTGRES_USER:-polystock}
+    PGPASSWORD: ${POSTGRES_PASSWORD:?Set a local PostgreSQL password in .env}
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-polystock}
+      POSTGRES_USER: ${POSTGRES_USER:-polystock}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local PostgreSQL password in .env}
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    <<: *application
+    pull_policy: never
+    entrypoint: ["php", "config/migrate.php"]
+    depends_on:
+      db: {condition: service_healthy}
+  framework:
+    <<: *application
+    build: .
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8082/healthz/php && curl -fsS http://127.0.0.1:8082/healthz/python"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  app:
+    <<: *application
+    pull_policy: never
+    entrypoint: ["php", "-d", "upload_max_filesize=256K", "-d", "post_max_size=300K", "-S", "0.0.0.0:8080", "-t", "public", "app/controllers/php/http.php"]
+    environment:
+      <<: *database
+      POLY_UPSTREAM: http://framework:8082
+      PHP_CLI_SERVER_WORKERS: "4"
+      REGISTRATION_CODE: ${REGISTRATION_CODE:?Set a local registration code in .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+    depends_on:
+      framework: {condition: service_healthy}
+    ports: ["127.0.0.1:${POLYSTOCK_PORT:-8080}:8080"]
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  database:

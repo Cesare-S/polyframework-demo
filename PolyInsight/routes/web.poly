@@ -1,0 +1,10 @@
+# A view receives the named parameters from its route.
+GET / call analytics.dashboard
+GET /about show about
+GET /hello/{name} show hello
+
+# The worker registers this action on its private pipe.
+GET /greet/{name} call greeting.show
+GET /docs show docs
+GET /dashboard/{dataset} call analytics.dashboard
+GET /dashboard/{dataset}/{column} call analytics.dashboard

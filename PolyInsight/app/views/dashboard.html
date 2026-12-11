@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PolyInsight · CSV Dashboard</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <script src="/js/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        PolyInsight
+      </a>
+      <a class="top-link" href="/dashboard/sample">Sample dataset <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">CSV Dashboard</h1>
+        <p>Upload a CSV to explore your data, spot trends, and inspect individual rows.</p>
+      </div>
+      <form class="upload" action="/upload" method="post" enctype="multipart/form-data">
+        <label for="csv">Upload dataset</label>
+        <div class="upload-controls">
+          <input type="file" id="csv" name="csv" accept=".csv,text/csv" required aria-describedby="upload-help">
+          <button type="submit">Analyze CSV</button>
+        </div>
+        <small id="upload-help">UTF-8 CSV with a header row · Up to 5 MB</small>
+        <p id="upload-error" class="notice" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section aria-labelledby="overview-title" id="dataset" data-id="{{ .dataset }}" data-content="{{ .data }}">
+      <div class="section-head">
+        <div>
+          <h2 id="overview-title">Dataset overview</h2>
+          {{ if .sample }}<p>Sample data · Monthly sales</p>{{ else }}<p>Uploaded CSV</p>{{ end }}
+        </div>
+        {{ if and .data (ne .numeric "0") }}
+        <div class="column-picker">
+          <label for="metric">Numeric column</label>
+          <select id="metric"></select>
+        </div>
+        {{ end }}
+      </div>
+
+      {{ if .error }}
+      <p class="notice" role="alert">{{ .error }}</p>
+      {{ else }}
+      <dl class="summary">
+        <div><dt>Data rows</dt><dd>{{ .rows }}</dd></div>
+        <div><dt>Total columns</dt><dd>{{ .columns }}</dd></div>
+        <div><dt>Numeric columns</dt><dd>{{ .numeric }}</dd></div>
+      </dl>
+
+      {{ if eq .numeric "0" }}
+      <p class="panel empty">There are no numeric columns to chart. You can still inspect the data preview.</p>
+      {{ else }}
+      <div class="charts">
+        <article class="panel">
+          <h3>Trend by row</h3>
+          <p>Values in the order they appear in the CSV.</p>
+          <img id="trend" class="chart" width="540" height="220" alt="">
+          <dl id="stats" class="stats"></dl>
+        </article>
+        <article class="panel">
+          <h3>Value distribution</h3>
+          <p>Row counts grouped by value range.</p>
+          <img id="distribution" class="chart" width="540" height="220" alt="">
+        </article>
+      </div>
+      {{ end }}
+
+      <section class="panel preview" aria-labelledby="preview-title">
+        <div class="preview-head">
+          <h3 id="preview-title">Data preview</h3>
+          <p id="preview-count"></p>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="CSV data preview">
+          <table aria-labelledby="preview-title">
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+      <noscript><p class="notice">Enable JavaScript to display the charts and data preview.</p></noscript>
+      {{ end }}
+    </section>
+  </main>
+</body>
+</html>

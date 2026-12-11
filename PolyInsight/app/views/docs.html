@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer documentation · PolyFramework</title><link rel="stylesheet" href="/css/app.css"></head><body>
+<header><a class="brand" href="/">PolyFramework</a><nav aria-label="Main"><a href="/">Home</a><a href="/docs" aria-current="page">Documentation</a></nav></header>
+<main><p>Developer documentation 0.1.0</p><h1>Build your first application.</h1>
+<nav class="contents" aria-label="On this page"><a href="#intro">Introduction</a><a href="#requirements">Requirements</a><a href="#start">Getting started</a><a href="#local">Local development</a><a href="#docker">Docker development</a><a href="#cli">CLI reference</a><a href="#structure">Project structure</a></nav>
+<section id="intro"><h2>Introduction</h2><p>The Go engine matches incoming requests to shared routes. A route can render HTML directly or invoke a registered action in a PHP or Python process. Try the <a href="/greet/Mario">worker greeting</a>.</p></section>
+<section id="requirements"><h2>Requirements</h2><p>Install the local poly CLI and the interpreter listed in poly.toon. The standard starter uses PHP CLI 8+ with JSON. A Docker Engine with Compose can run the packaged application independently of host PHP.</p></section>
+<section id="start"><h2>Getting started</h2><pre><code>poly create my-app
+cd my-app
+poly doctor
+poly dev</code></pre><p>Use <code>poly create .</code> inside an empty directory to create the project there.</p></section>
+<section id="local"><h2>Local development</h2><p>Start PolyFramework on the address in poly.toon, then start the PHP HTTP entry point using the command in README.md. Open http://127.0.0.1:8081 for the CSV dashboard. Stop with Ctrl+C and restart after changing the worker or dashboard template.</p></section>
+<section id="docker"><h2>Docker development</h2><pre><code>docker compose up --build
+docker compose down</code></pre><p><code>docker compose build</code> produces an image containing the executable and runtime. <code>docker compose up</code> starts a container from that image. Run Compose from a project generated with poly create. The image includes the engine, PHP and SDK. Local files are mounted at /app. Restart the service after changing routes, views or workers. Rebuild after changing image dependencies.</p></section>
+<section id="cli"><h2>CLI reference</h2><dl>
+<dt><code>poly create my-app</code> or <code>poly create .</code></dt><dd>Generate the standard PHP starter and Docker files offline.</dd>
+<dt><code>poly new blog --language python --type web</code></dt><dd>Create a native starter in a new directory. Select php or python. The type defaults to web.</dd>
+<dt><code>poly init</code></dt><dd>Create a minimal worker manifest in the current directory.</dd>
+<dt><code>poly validate</code></dt><dd>Check the local manifest, routes and templates before starting workers.</dd>
+<dt><code>poly doctor</code></dt><dd>Inspect installed tools, embedded SDKs and local project configuration.</dd>
+<dt><code>poly dev</code></dt><dd>Run the manifest from the current directory. Install its configured interpreters first.</dd>
+<dt><code>poly --version</code> and <code>poly --help</code></dt><dd>Print the installed product version and available commands.</dd></dl></section>
+<section id="structure"><h2>Project structure</h2><p>Declare routes in routes/web.poly and workers in poly.toon. Put native actions in app/controllers, domain types in app/models, reusable logic in app/services and shared HTML in app/views. Keep browser assets in public, application settings in config, private output in storage and language tests in tests.</p></section></main>
+<footer><a href="/">PolyFramework</a> · Local development</footer></body></html>

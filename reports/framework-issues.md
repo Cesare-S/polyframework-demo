@@ -336,3 +336,202 @@ Confermato sul contratto pubblico
 Alta sulla documentazione, capacità da misurare per installazione
 
 
+
+## PF-006 — Restrizioni del workspace
+
+### Applicazione
+
+Tutte
+
+### Categoria
+
+Ambiente / configurazione
+
+### Gravità
+
+Medium
+
+### Versioni
+
+PolyFramework e SDK inclusi 0.1.0 su Linux amd64
+
+### Contesto
+
+Installazione e test nativi
+
+### Comportamento atteso
+
+Accesso a rete, Git e porte locali.
+
+### Comportamento effettivo
+
+Sandbox con file Git in sola lettura, DNS e socket non disponibili.
+
+### Procedura di riproduzione
+
+Nel workspace limitato eseguire poly dev, docker ps, pip install -r requirements.txt.
+
+### Evidenze
+
+socket: operation not permitted, .git/index.lock read-only, risoluzione DNS fallita. pip non trovava pacchetti.
+
+### Tentativi effettuati
+
+Esecuzione autorizzata fuori sandbox, installer ufficiale con POLY_VERSION=0.1.0, dipendenze in virtualenv.
+
+### Impatto sullo sviluppo
+
+Richiede permessi per installazione e prove. Nessun impatto dimostrato sull’utente o sul runtime in produzione.
+
+### Tempo perso
+
+Non rilevato
+
+### Workaround ufficiale
+
+Nessuno identificato.
+
+### Miglioramento proposto
+
+Documentare prerequisiti ambientali e test di bind.
+
+### Stato
+
+Risolto nell’ambiente autorizzato
+
+### Frequenza e confidenza
+
+Osservato per entrambi i virtualenv e due bind. Alta, problema ambientale.
+
+## PF-007 — Configurazione Docker delle demo
+
+### Applicazione
+
+Tutte
+
+### Categoria
+
+Errore applicativo / configurazione
+
+### Gravità
+
+Medium
+
+### Versioni
+
+PolyFramework e SDK inclusi 0.1.0 su Linux amd64
+
+### Contesto
+
+Aggiunta delle dipendenze ai Dockerfile generati
+
+### Comportamento atteso
+
+Container raggiungibili.
+
+### Comportamento effettivo
+
+Comando apt alterato erroneamente in fase di editing e singola lettura troppo anticipata.
+
+### Procedura di riproduzione
+
+Vedere reports/initial-errors.log per la riga originaria di ecommerce. Per il secondo caso interrogare document-management due secondi dopo compose up.
+
+### Evidenze
+
+Exit 127 sulla build ecommerce, curl 56 nel primo avvio documenti.
+
+### Tentativi effettuati
+
+Corretta riga nei Dockerfile applicativi, aggiunti tentativi di connessione. Prove ripetute con docker.sh.
+
+### Impatto sullo sviluppo
+
+Build fallita e falso negativo sulla disponibilità. Un controllo prematuro può fermare un deploy.
+
+### Tempo perso
+
+Non rilevato
+
+### Workaround ufficiale
+
+Nessuno identificato.
+
+### Miglioramento proposto
+
+Attendere la disponibilità HTTP prima dei test.
+
+### Stato
+
+Risolto nei progetti, nessuna modifica al framework
+
+### Frequenza e confidenza
+
+Un errore per tipo, poi tre prove superate. Alta sulla build, media sulla tempistica del reset.
+# P3 — Low
+
+## PF-008 — Messaggio CLI per MIME non valido
+
+### Applicazione
+
+Documenti
+
+### Categoria
+
+Errore applicativo
+
+### Gravità
+
+Low
+
+### Versioni
+
+PolyFramework e SDK inclusi 0.1.0 su Linux amd64
+
+### Contesto
+
+Import PHP
+
+### Comportamento atteso
+
+Errore breve per input non valido.
+
+### Comportamento effettivo
+
+Inizialmente stack CLI per eccezione non gestita.
+
+### Procedura di riproduzione
+
+php config/import.php README.md nel progetto documenti al commit 4a3f268.
+
+### Evidenze
+
+Uncaught InvalidArgumentException: Unsupported file or size in library.php:12.
+
+### Tentativi effettuati
+
+Gestita eccezione nel comando e ripetuta prova. Messaggio breve e uscita 2.
+
+### Impatto sullo sviluppo
+
+Rumore nei log del terminale. Nessuna esposizione HTTP osservata.
+
+### Tempo perso
+
+Non rilevato
+
+### Workaround ufficiale
+
+Nessuno identificato.
+
+### Miglioramento proposto
+
+Mantenere validazione ed errori separati dal rendering.
+
+### Stato
+
+Risolto nel progetto
+
+### Frequenza e confidenza
+
+Una prova iniziale e una dopo la modifica, alta.

@@ -1,4 +1,4 @@
- Image ecommerce-app Building 
+ Image ecommerce-app Building
 #1 [internal] load local bake definitions
 #1 reading from stdin 576B done
 #1 DONE 0.0s
@@ -69,15 +69,15 @@
 
 #19 resolving provenance for metadata file
 #19 DONE 0.0s
- Image ecommerce-app Built 
- Network ecommerce_default Creating 
- Network ecommerce_default Creating 
- Network ecommerce_default Created 
- Network ecommerce_default Created 
- Container ecommerce-app-1 Creating 
- Container ecommerce-app-1 Created 
- Container ecommerce-app-1 Starting 
- Container ecommerce-app-1 Started 
+ Image ecommerce-app Built
+ Network ecommerce_default Creating
+ Network ecommerce_default Creating
+ Network ecommerce_default Created
+ Network ecommerce_default Created
+ Container ecommerce-app-1 Creating
+ Container ecommerce-app-1 Created
+ Container ecommerce-app-1 Starting
+ Container ecommerce-app-1 Started
 NAME              IMAGE           COMMAND      SERVICE   CREATED         STATUS         PORTS
 ecommerce-app-1   ecommerce-app   "poly dev"   app       2 seconds ago   Up 2 seconds   127.0.0.1:8081->8081/tcp
 PASS ecommerce
@@ -97,9 +97,9 @@ app-1  | Started worker insights (pid 14)
 app-1  | Started worker site (pid 16)
 app-1  | PolyFramework 0.1.0 | app | development server ready. Press Ctrl+C to stop.
 app-1  | Listening on http://[::]:8081
- Container ecommerce-app-1 Stopping 
- Container ecommerce-app-1 Stopped 
- Container ecommerce-app-1 Removing 
- Container ecommerce-app-1 Removed 
- Network ecommerce_default Removing 
- Network ecommerce_default Removed 
+ Container ecommerce-app-1 Stopping
+ Container ecommerce-app-1 Stopped
+ Container ecommerce-app-1 Removing
+ Container ecommerce-app-1 Removed
+ Network ecommerce_default Removing
+ Network ecommerce_default Removed

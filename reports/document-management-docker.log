@@ -1,4 +1,4 @@
- Image document-management-app Building 
+ Image document-management-app Building
 #1 [internal] load local bake definitions
 #1 reading from stdin 616B done
 #1 DONE 0.0s
@@ -74,15 +74,15 @@
 
 #21 resolving provenance for metadata file
 #21 DONE 0.0s
- Image document-management-app Built 
- Network document-management_default Creating 
- Network document-management_default Creating 
- Network document-management_default Created 
- Network document-management_default Created 
- Container document-management-app-1 Creating 
- Container document-management-app-1 Created 
- Container document-management-app-1 Starting 
- Container document-management-app-1 Started 
+ Image document-management-app Built
+ Network document-management_default Creating
+ Network document-management_default Creating
+ Network document-management_default Created
+ Network document-management_default Created
+ Container document-management-app-1 Creating
+ Container document-management-app-1 Created
+ Container document-management-app-1 Starting
+ Container document-management-app-1 Started
 NAME                        IMAGE                     COMMAND      SERVICE   CREATED         STATUS         PORTS
 document-management-app-1   document-management-app   "poly dev"   app       2 seconds ago   Up 2 seconds   127.0.0.1:8082->8082/tcp
 PASS document-management
@@ -101,9 +101,9 @@ app-1  | Started worker insights (pid 14)
 app-1  | Started worker site (pid 16)
 app-1  | PolyFramework 0.1.0 | app | development server ready. Press Ctrl+C to stop.
 app-1  | Listening on http://[::]:8082
- Container document-management-app-1 Stopping 
- Container document-management-app-1 Stopped 
- Container document-management-app-1 Removing 
- Container document-management-app-1 Removed 
- Network document-management_default Removing 
- Network document-management_default Removed 
+ Container document-management-app-1 Stopping
+ Container document-management-app-1 Stopped
+ Container document-management-app-1 Removing
+ Container document-management-app-1 Removed
+ Network document-management_default Removing
+ Network document-management_default Removed

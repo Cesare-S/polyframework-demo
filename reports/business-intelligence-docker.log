@@ -1,4 +1,4 @@
- Image business-intelligence-app Building 
+ Image business-intelligence-app Building
 #1 [internal] load local bake definitions
 #1 reading from stdin 624B done
 #1 DONE 0.0s
@@ -74,15 +74,15 @@
 
 #21 resolving provenance for metadata file
 #21 DONE 0.0s
- Image business-intelligence-app Built 
- Network business-intelligence_default Creating 
- Network business-intelligence_default Creating 
- Network business-intelligence_default Created 
- Network business-intelligence_default Created 
- Container business-intelligence-app-1 Creating 
- Container business-intelligence-app-1 Created 
- Container business-intelligence-app-1 Starting 
- Container business-intelligence-app-1 Started 
+ Image business-intelligence-app Built
+ Network business-intelligence_default Creating
+ Network business-intelligence_default Creating
+ Network business-intelligence_default Created
+ Network business-intelligence_default Created
+ Container business-intelligence-app-1 Creating
+ Container business-intelligence-app-1 Created
+ Container business-intelligence-app-1 Starting
+ Container business-intelligence-app-1 Started
 NAME                          IMAGE                       COMMAND      SERVICE   CREATED         STATUS         PORTS
 business-intelligence-app-1   business-intelligence-app   "poly dev"   app       2 seconds ago   Up 2 seconds   127.0.0.1:8083->8083/tcp
 PASS business-intelligence
@@ -101,9 +101,9 @@ app-1  | Started worker insights (pid 14)
 app-1  | Started worker site (pid 16)
 app-1  | PolyFramework 0.1.0 | app | development server ready. Press Ctrl+C to stop.
 app-1  | Listening on http://[::]:8083
- Container business-intelligence-app-1 Stopping 
- Container business-intelligence-app-1 Stopped 
- Container business-intelligence-app-1 Removing 
- Container business-intelligence-app-1 Removed 
- Network business-intelligence_default Removing 
- Network business-intelligence_default Removed 
+ Container business-intelligence-app-1 Stopping
+ Container business-intelligence-app-1 Stopped
+ Container business-intelligence-app-1 Removing
+ Container business-intelligence-app-1 Removed
+ Network business-intelligence_default Removing
+ Network business-intelligence_default Removed

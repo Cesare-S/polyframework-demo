@@ -1,8 +1,5 @@
-# A view receives the named parameters from its route.
-GET / show home
-GET /about show about
-GET /hello/{name} show hello
-
-# The worker registers this action on its private pipe.
-GET /greet/{name} call greeting.show
-GET /docs show docs
+GET / call site.catalog
+GET /find/{term} call site.catalog
+GET /quote/{items} call site.quote
+GET /sales call insights.sales
+GET /suggestions call insights.picks

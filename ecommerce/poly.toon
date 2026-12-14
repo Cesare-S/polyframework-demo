@@ -1,6 +1,7 @@
 version: 1
 web:
-  address: "127.0.0.1:8080"
+  address: "127.0.0.1:8081"
 workers:
-  greeting[2]: php,app/controllers/php/greeting.php
+  site[2]: php,app/controllers/php/site.php
+  insights[2]: python3,app/controllers/python/insights.py
 callers:

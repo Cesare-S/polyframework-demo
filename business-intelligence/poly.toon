@@ -1,0 +1,6 @@
+version: 1
+web:
+  address: "127.0.0.1:8080"
+workers:
+  greeting[2]: php,app/controllers/php/greeting.php
+callers:

@@ -1,0 +1,10 @@
+.env
+.venv/
+vendor/
+__pycache__/
+/storage/*
+!/storage/.gitkeep
+.poly/*
+!.poly/LICENSE
+!.poly/toon-go.txt
+!.poly/go.txt

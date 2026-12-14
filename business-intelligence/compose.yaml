@@ -3,7 +3,8 @@ services:
     platform: linux/amd64
     build: .
     init: true
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:8083:8083"
     volumes:
       - .:/app

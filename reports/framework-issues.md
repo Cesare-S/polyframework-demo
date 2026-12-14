@@ -40,7 +40,7 @@ poly create probe, aggiungere POST /submit/{name} call greeting.show in routes/w
 
 ### Evidenze
 
-poly validate OK, risposta Welcome, Mario! Anche GET /greet/Mario?name=Alice mostra Mario. La prova del saluto da sola non esclude altri campi. Vedi README generato, Current capabilities.
+poly validate OK, risposta Welcome, Mario! Anche GET /greet/Mario?name=Alice mostra Mario. In probe-repeat.log la stampa completa del parametro mostra solo value 42, senza query, cookie o corpo. Vedi README generato, Current capabilities.
 
 ### Tentativi effettuati
 
@@ -135,6 +135,72 @@ Bloccante, limite dichiarato
 ### Frequenza e confidenza
 
 Tre progetti, stesso contratto SDK
+## PF-004 — Worker non disponibile dopo guasto o timeout
+
+### Applicazione
+
+Probe isolato, rischio trasversale
+
+### Categoria
+
+Affidabilità / possibile bug
+
+### Gravità
+
+High
+
+### Versioni
+
+PolyFramework e SDK inclusi 0.1.0 su Linux amd64
+
+### Contesto
+
+Analisi lente o interrotte
+
+### Comportamento atteso
+
+Servizio disponibile per la richiesta successiva o politica di recupero esplicita.
+
+### Comportamento effettivo
+
+Dopo timeout o uscita del processo le richieste successive osservate danno 503. Il resto del sito può restare raggiungibile.
+
+### Procedura di riproduzione
+
+python3 reports/probe.py su porta 8098. Ogni prova isolata usa poly dev e il solo SDK pubblico.
+
+### Evidenze
+
+probe.log riporta slow 504 poi 503, crash 503 e restart 503. PHP Alive 200. Un’eccezione ordinaria dà 500 poi 200.
+
+### Tentativi effettuati
+
+Riavvio manuale poly dev, successivo manual 200. Nessuna garanzia pubblica di riavvio automatico trovata.
+
+### Impatto sullo sviluppo
+
+Indisponibilità parziale potenzialmente silenziosa durante OCR o BI. In produzione rischio di interruzione fino a intervento.
+
+### Tempo perso
+
+Non rilevato
+
+### Workaround ufficiale
+
+Nessuno identificato.
+
+### Miglioramento proposto
+
+Documentare deadline, loggare la causa e offrire riavvio limitato e stato dei singoli worker.
+
+### Stato
+
+Confermato nella finestra osservata, durata ulteriore da verificare
+
+### Frequenza e confidenza
+
+Due prove indipendenti per crash e timeout, 503 anche a 5,6 s dal crash nella seconda, alta sugli status. Nessuna inferenza sulla causa interna.
+
 # P2 — Medium
 
 ## PF-003 — Elaborazioni sincrone
@@ -202,3 +268,4 @@ Confermato sul contratto pubblico
 ### Frequenza e confidenza
 
 Alta sulla documentazione, capacità da misurare per installazione
+

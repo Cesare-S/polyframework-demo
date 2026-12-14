@@ -201,6 +201,72 @@ Confermato nella finestra osservata, durata ulteriore da verificare
 
 Due prove indipendenti per crash e timeout, 503 anche a 5,6 s dal crash nella seconda, alta sugli status. Nessuna inferenza sulla causa interna.
 
+## PF-005 — Risposte 503 sotto concorrenza modesta
+
+### Applicazione
+
+Tutte
+
+### Categoria
+
+Prestazioni / limitazione architetturale
+
+### Gravità
+
+High
+
+### Versioni
+
+PolyFramework e SDK inclusi 0.1.0 su Linux amd64
+
+### Contesto
+
+Quattro client chiamano lo stesso worker
+
+### Comportamento atteso
+
+Accodamento breve o saturazione documentata.
+
+### Comportamento effettivo
+
+256 risposte 503 su 390 con quattro client, nessuna su 390 seriali.
+
+### Procedura di riproduzione
+
+python3 reports/bench.py dopo i seed. Caso diretto in reports/contention.py.
+
+### Evidenze
+
+raw.json e bench.log. Anteprima OCR 9 errori su 10 a concorrenza quattro.
+
+### Tentativi effettuati
+
+Un solo client per confronto. Il README descrive una chiamata alla volta per worker.
+
+### Impatto sullo sviluppo
+
+Una dashboard può risultare indisponibile a più utenti. Rischio elevato di errori nei picchi.
+
+### Tempo perso
+
+Non rilevato
+
+### Workaround ufficiale
+
+Nessuno identificato.
+
+### Miglioramento proposto
+
+Documentare 503 e offrire coda limitata con controlli di capacità e pool per namespace.
+
+### Stato
+
+Confermato sul server dev, nessuna conclusione su altri ambienti
+
+### Frequenza e confidenza
+
+Sei gruppi su sei a quattro client. Alta sui risultati osservati.
+
 # P2 — Medium
 
 ## PF-003 — Elaborazioni sincrone
@@ -268,4 +334,5 @@ Confermato sul contratto pubblico
 ### Frequenza e confidenza
 
 Alta sulla documentazione, capacità da misurare per installazione
+
 

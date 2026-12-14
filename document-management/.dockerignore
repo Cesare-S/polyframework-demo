@@ -16,3 +16,4 @@
 !config/**
 !storage/
 !storage/.gitkeep
+!requirements.txt

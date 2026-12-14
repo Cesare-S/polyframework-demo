@@ -135,3 +135,70 @@ Bloccante, limite dichiarato
 ### Frequenza e confidenza
 
 Tre progetti, stesso contratto SDK
+# P2 — Medium
+
+## PF-003 — Elaborazioni sincrone
+
+### Applicazione
+
+Documenti e BI
+
+### Categoria
+
+Limitazione architetturale
+
+### Gravità
+
+Medium
+
+### Versioni
+
+PolyFramework e SDK inclusi 0.1.0 su Linux amd64
+
+### Contesto
+
+OCR e aggregazioni
+
+### Comportamento atteso
+
+Elaborazioni lunghe con avanzamento.
+
+### Comportamento effettivo
+
+Una chiamata per worker, code ed eventi assenti.
+
+### Procedura di riproduzione
+
+poly create probe e leggere Current capabilities nel README.
+
+### Evidenze
+
+Each worker handles one call at a time. Prova di carico nel benchmark.
+
+### Tentativi effettuati
+
+Indicizzazione locale esplicita, anteprima sincrona.
+
+### Impatto sullo sviluppo
+
+Concorrenza limitata sullo stesso worker. Potenziale attesa dell’utente. Nessun recupero automatico dei lavori garantito.
+
+### Tempo perso
+
+Non rilevato
+
+### Workaround ufficiale
+
+Nessuno identificato.
+
+### Miglioramento proposto
+
+Definire job persistenti, timeout e cancellazione.
+
+### Stato
+
+Confermato sul contratto pubblico
+
+### Frequenza e confidenza
+
+Alta sulla documentazione, capacità da misurare per installazione

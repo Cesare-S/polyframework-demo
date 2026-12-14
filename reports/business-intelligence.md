@@ -23,10 +23,14 @@ CLI, motore e SDK incorporati 0.1.0, PHP 8.4.27, Python 3.14.2, SQLite locale. D
 |Interoperabilità|3|Due runtime dietro lo stesso router, nessuna chiamata diretta.|
 |Debugging|6|PID e stderr disponibili, avviso Xdebug locale estraneo alle richieste.|
 |Gestione errori|6|Validazione statica e 404 utili. Errori di dominio mostrati in viste HTML con stato 200.|
-|Affidabilità|N/A|Prove brevi senza esercizio continuativo.|
+|Affidabilità|3|Errori 503 riprodotti in concorrenza. Il probe separato richiede riavvio dopo un crash.|
 |Prestazioni|N/A|Campione esplorativo senza obiettivo di servizio.|
 |Sicurezza|N/A|Sito pubblico senza verifica di identità.|
 |Estensibilità|6|Librerie native utilizzabili entro il contratto delle viste.|
-|Deployment|N/A|Manca una prova in produzione.|
+|Deployment locale|6|Compose verificato dopo adattamento di dipendenze e porte. Produzione N/A.|
 
 Valutazione complessiva parziale. Dare priorità al contratto HTTP e alle chiamate tipizzate prima di introdurre dati reali.
+
+## Verifica trasversale
+
+Report p50 0,991 ms in serie, 68 risposte 503 su 100 a quattro client. Il calcolo isolato su 100000 righe ha mediana 351,204 ms. PF-005 riprodotto anche sullo starter. PF-004 riguarda il probe isolato. Test HTTP ripetuti in Docker e interfaccia provata a 390 e 1280 px. Vedi [matrice](tests.md) e [benchmark](benchmark.md).

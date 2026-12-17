@@ -1,0 +1,23 @@
+start [('queue.db', 32768, 24576), ('private.db', 36864, 36864)]
+cycle 0 verified 20
+age 0.01 [('queue.db', 4194304, 2473984), ('private.db', 2347008, 2351104)] 200 {"id":"FOKCB7ZFIOBLKXH6Y6PFBS3DW3","state":"succeeded","created_ms":1797518393963,"available_ms":1797518393963,"started_ms":1797518394565,"finished_ms":1797518394663,"attempt":1,"progress":1,"progress_ms":1797518394568,"error":"","cancel_requested":false}
+age 6.51 [('queue.db', 4194304, 2473984), ('private.db', 2347008, 2351104)] 503 Check history before retry
+cycle 1 verified 20
+age 0.01 [('queue.db', 4194304, 2473984), ('private.db', 2355200, 2359296)] 200 {"id":"JIDLF7LHUWJ2XVGAEPMYMG3COS","state":"succeeded","created_ms":1797518402446,"available_ms":1797518402446,"started_ms":1797518403000,"finished_ms":1797518403087,"attempt":1,"progress":1,"progress_ms":1797518403001,"error":"","cancel_requested":false}
+age 6.5 [('queue.db', 4194304, 2490368), ('private.db', 2355200, 2359296)] 503 Check history before retry
+cycle 2 verified 20
+age 0.0 [('queue.db', 4194304, 2490368), ('private.db', 2355200, 2359296)] 200 {"id":"BUDTUH5QDUXF4THEDZG5HKF35K","state":"succeeded","created_ms":1797518410933,"available_ms":1797518410933,"started_ms":1797518411554,"finished_ms":1797518411647,"attempt":1,"progress":1,"progress_ms":1797518411555,"error":"","cancel_requested":false}
+age 6.47 [('queue.db', 4194304, 2490368), ('private.db', 2355200, 2359296)] 503 Check history before retry
+cycle 3 verified 20
+age 0.01 [('queue.db', 4194304, 2490368), ('private.db', 2359296, 2363392)] 200 {"id":"BDU2ATJNGUDVLONU3HBULMBAFW","state":"succeeded","created_ms":1797518419096,"available_ms":1797518419096,"started_ms":1797518419518,"finished_ms":1797518419614,"attempt":1,"progress":1,"progress_ms":1797518419520,"error":"","cancel_requested":false}
+age 6.36 [('queue.db', 4194304, 2490368), ('private.db', 2359296, 2363392)] 503 Check history before retry
+age 18.4 [('queue.db', 4194304, 2490368), ('private.db', 2359296, 2363392)] 503 Check history before retry
+age 30.41 [('queue.db', 4194304, 2490368), ('private.db', 2359296, 2363392)] 503 Check history before retry
+age 42.41 [('queue.db', 4194304, 2490368), ('private.db', 2359296, 2363392)] 503 Check history before retry
+age 54.42 [('queue.db', 4194304, 2490368), ('private.db', 2359296, 2363392)] 503 Check history before retry
+age 66.42 [('queue.db', 4194304, 2490368), ('private.db', 2359296, 2363392)] 503 Check history before retry
+after {'processes': 9, 'fd': 64, 'rss': 211087360, 'cpu': 6.37, 'disk': 4886528}
+
+real	1m35.687s
+user	0m6.622s
+sys	0m1.419s

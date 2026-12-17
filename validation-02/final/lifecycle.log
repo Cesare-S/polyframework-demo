@@ -1,0 +1,24 @@
+start [('queue.db', 32768, 24576), ('private.db', 36864, 36864)]
+cycle 0 verified 20
+age 0.02 [('queue.db', 4194304, 2478080), ('private.db', 2347008, 2351104)] 200 {"id":"PTLFH6ES6BBL56EB5AFRLJ3GRN","state":"succeeded","created_ms":1797518640285,"available_ms":1797518640285,"started_ms":1797518640893,"finished_ms":1797518641010,"attempt":1,"progress":99,"progress_ms":1797518641008,"error":"","cancel_requested":false}
+age 6.39 [('queue.db', 4194304, 2486272), ('private.db', 2347008, 2351104)] 410 Job no longer available
+cycle 1 verified 20
+age 0.0 [('queue.db', 4194304, 2486272), ('private.db', 2355200, 2359296)] 200 {"id":"T2PZR3ZR3UHFHG34AOSJ5OJKCK","state":"succeeded","created_ms":1797518648640,"available_ms":1797518648640,"started_ms":1797518649508,"finished_ms":1797518649706,"attempt":1,"progress":99,"progress_ms":1797518649698,"error":"","cancel_requested":false}
+age 6.46 [('queue.db', 4194304, 2502656), ('private.db', 2355200, 2359296)] 410 Job no longer available
+cycle 2 verified 20
+age 0.0 [('queue.db', 4194304, 2502656), ('private.db', 2355200, 2359296)] 200 {"id":"SAYYW3VYB7XE37V6C42VYD3BU5","state":"succeeded","created_ms":1797518657199,"available_ms":1797518657199,"started_ms":1797518658018,"finished_ms":1797518658137,"attempt":1,"progress":99,"progress_ms":1797518658135,"error":"","cancel_requested":false}
+age 6.4 [('queue.db', 4194304, 2502656), ('private.db', 2355200, 2359296)] 410 Job no longer available
+cycle 3 verified 20
+age 0.0 [('queue.db', 4194304, 2502656), ('private.db', 2359296, 2363392)] 200 {"id":"MPCQIBN2J2UZC42YUSBSNGGLGR","state":"succeeded","created_ms":1797518665428,"available_ms":1797518665428,"started_ms":1797518666053,"finished_ms":1797518666178,"attempt":1,"progress":99,"progress_ms":1797518666175,"error":"","cancel_requested":false}
+age 6.66 [('queue.db', 4194304, 2502656), ('private.db', 2359296, 2363392)] 410 Job no longer available
+age 18.67 [('queue.db', 4194304, 2502656), ('private.db', 2359296, 2363392)] 410 Job no longer available
+age 30.68 [('queue.db', 4194304, 2502656), ('private.db', 2359296, 2363392)] 410 Job no longer available
+age 42.72 [('queue.db', 4194304, 2502656), ('private.db', 2359296, 2363392)] 410 Job no longer available
+age 54.73 [('queue.db', 4194304, 2502656), ('private.db', 2359296, 2363392)] 410 Job no longer available
+age 66.73 [('queue.db', 4194304, 2502656), ('private.db', 2359296, 2363392)] 410 Job no longer available
+after {'processes': 9, 'fd': 64, 'rss': 209178624, 'cpu': 6.409999999999999, 'disk': 4898816}
+
+real	1m36.205s
+user	0m6.655s
+sys	0m1.483s
+lifecycle exit 0

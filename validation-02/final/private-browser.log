@@ -1,0 +1,8 @@
+PASS 9081 receipt.txt []
+PASS 9082 extracted.txt []
+PASS 9083 daily.csv []
+
+real	0m23.752s
+user	0m6.732s
+sys	0m1.463s
+browser exit 0

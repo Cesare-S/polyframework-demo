@@ -1,0 +1,38 @@
+Started worker insights (pid 52511)
+Started worker insights (pid 52513)
+Started worker insights (pid 52515)
+Started worker insights (pid 52517)
+Started worker site (pid 52525)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 52528)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 52531)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 52532)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | business-intelligence | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8283
+RPC admitted root=1 action=site.datasets wait_us=29 continuation=false
+RPC admitted root=2 action=site.api wait_us=5 continuation=false
+RPC admitted root=3 action=site.guard wait_us=6 continuation=false
+RPC admitted root=4 action=site.api wait_us=3 continuation=true
+RPC admitted root=6 action=site.guard wait_us=2 continuation=true
+RPC admitted root=7 action=site.guard wait_us=4 continuation=false
+RPC admitted root=8 action=site.api wait_us=2 continuation=true
+RPC admitted root=10 action=site.guard wait_us=2 continuation=true
+Job admitted id=IIENRTNP45LUEZYKASPIB7UW4S attempt=1 wait_us=436 queue_ms=16
+Job settled id=IIENRTNP45LUEZYKASPIB7UW4S state=succeeded run_us=2789 publish_us=1174
+RPC admitted root=16 action=site.guard wait_us=8 continuation=false
+RPC admitted root=17 action=site.api wait_us=2 continuation=true
+RPC admitted root=19 action=site.guard wait_us=2 continuation=true
+RPC admitted root=20 action=site.guard wait_us=6 continuation=false
+RPC admitted root=21 action=site.api wait_us=2 continuation=true
+RPC root=21 parent=23 id=24 depth=2 from=insights.audit to=site.source code=0 elapsed_us=528 pending_at_entry=2 goroutines=28 wait_us=0
+RPC root=21 parent=21 id=23 depth=1 from=site.api to=insights.audit code=0 elapsed_us=1265 pending_at_entry=1 goroutines=26 wait_us=16
+RPC admitted root=25 action=site.guard wait_us=14 continuation=true
+RPC admitted root=26 action=site.guard wait_us=5 continuation=false
+RPC admitted root=27 action=site.api wait_us=2 continuation=true
+RPC admitted root=30 action=site.guard wait_us=3 continuation=true
+RPC admitted root=31 action=site.guard wait_us=4 continuation=false
+RPC admitted root=32 action=site.api wait_us=12 continuation=true
+RPC admitted root=35 action=site.guard wait_us=2 continuation=true

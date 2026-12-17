@@ -1,0 +1,14 @@
+ecommerce {'id': '23RZCU36R4XOQLTEM6KO3OHXY6', 'state': 'succeeded', 'created_ms': 1797518719716, 'available_ms': 1797518719716, 'started_ms': 1797518719760, 'finished_ms': 1797518719763, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518719761, 'error': '', 'cancel_requested': False}
+reprocess {'id': '5FNMGGQNVASS4K4MGHM3ELEULB', 'state': 'succeeded', 'created_ms': 1797518719975, 'available_ms': 1797518719975, 'started_ms': 1797518720009, 'finished_ms': 1797518720013, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518720011, 'error': '', 'cancel_requested': False}
+PASS archive ecommerce 68 aef771c4008e402148240f9fe0a37d0ceedf697b3fd13256737838192f02f3e7 389a208c53c0a92fbe3ccb87c3d0d4e1dedb8a87c61e452575b7562c9eddad5d
+document-management {'id': '6BQQ2O4PHZAWKQK6EEJLRVQYVB', 'state': 'succeeded', 'created_ms': 1797518722679, 'available_ms': 1797518722679, 'started_ms': 1797518722773, 'finished_ms': 1797518723043, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518723040, 'error': '', 'cancel_requested': False}
+reprocess {'id': 'O6VDVL2BCK4DFXE66NQ7A4CB4M', 'state': 'succeeded', 'created_ms': 1797518723187, 'available_ms': 1797518723187, 'started_ms': 1797518723221, 'finished_ms': 1797518723396, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518723394, 'error': '', 'cancel_requested': False}
+PASS archive document-management 1558709 6b396c9f640e8460b728b5b79faaecdfdbc4349f23023052cd265bc811012c61 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f
+business-intelligence {'id': 'BSWO3TWYX6HCJABYMNIDTBV626', 'state': 'succeeded', 'created_ms': 1797518725735, 'available_ms': 1797518725735, 'started_ms': 1797518725785, 'finished_ms': 1797518725795, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518725786, 'error': '', 'cancel_requested': False}
+reprocess {'id': 'XPW3Z3B5W5SGJIMAB3CICIHI3Z', 'state': 'succeeded', 'created_ms': 1797518725996, 'available_ms': 1797518725996, 'started_ms': 1797518726035, 'finished_ms': 1797518726037, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518726036, 'error': '', 'cancel_requested': False}
+PASS archive business-intelligence 764 36c708de037abb549f7c3ee5694718296fee3e06eee1f0a1e56b3840ca28ba42 18a336e0137c963c5c83c3b8a1d6b0a7323f11708e938eb2d78eaecb62b3826c
+
+real	0m9.174s
+user	0m3.848s
+sys	0m0.739s
+archive exit 0

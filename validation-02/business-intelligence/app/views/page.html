@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ .title }} · Metric Studio</title><link rel="stylesheet" href="/css/site.css">
+<script defer src="/js/site.js"></script><script defer src="/js/private.js"></script></head>
+<body><header><a href="/"><strong>Metric Studio</strong></a><nav><a href="/">Datasets</a><a href="/history">History</a></nav></header>
+<main><details id="private" data-app="bi"><summary>Private workspace</summary><output aria-live="polite"></output><div></div></details><small>PUBLIC DEMO &nbsp; / &nbsp; LOCAL DATA</small><h1>{{ .title }}</h1>
+<p>{{ .note }}</p><section id="tools"></section><div id="results" aria-live="polite"></div>
+<pre id="data">{{ .data }}</pre></main></body></html>

@@ -1,0 +1,118 @@
+ Image val02-document-management-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 656B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.36kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/debian:trixie-slim
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 278B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 10.50MB 0.2s done
+#5 DONE 0.2s
+
+#6 [stage-0  1/14] FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+#6 resolve docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 0.2s done
+#6 DONE 0.2s
+
+#7 [stage-0  2/14] RUN apt-get update && apt-get install -y --no-install-recommends php-cli php-sqlite3 python3 python3-venv && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [stage-0  3/14] RUN --mount=type=bind,source=.poly,target=/bundle set -eu;     if [ -f /bundle/poly-linux ]; then         cp /bundle/poly-linux /usr/local/bin/poly;     else         apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*;         curl --proto '=https' --proto-redir '=https' -fsSL --retry 3           https://github.com/Cesare-S/PolyFramework-Releases/releases/download/v0.2.0/poly-linux-amd64 -o /usr/local/bin/poly;     fi;     echo 'f777317ae1988db503c7f876bddbe11cde59fc85465d9390355ea1b02faf5413  /usr/local/bin/poly' | sha256sum -c -;     chmod 755 /usr/local/bin/poly
+#8 1.158 /usr/local/bin/poly: OK
+#8 DONE 1.7s
+
+#9 [stage-0  4/14] COPY .poly/LICENSE .poly/toon-go.txt .poly/go.txt .poly/jobs.txt /usr/local/share/licenses/poly/
+#9 DONE 0.2s
+
+#10 [stage-0  5/14] RUN test "$(poly --version)" = "poly 0.2.0"
+#10 DONE 0.4s
+
+#11 [stage-0  6/14] WORKDIR /app
+#11 DONE 0.1s
+
+#12 [stage-0  7/14] COPY requirements.txt .
+#12 DONE 0.0s
+
+#13 [stage-0  8/14] RUN python3 -m venv /opt/env && /opt/env/bin/pip install -r requirements.txt
+#13 9.640 Collecting PyMuPDF==1.26.7 (from -r requirements.txt (line 1))
+#13 9.695   Downloading pymupdf-1.26.7-cp310-abi3-manylinux_2_28_x86_64.whl.metadata (3.4 kB)
+#13 9.708 Downloading pymupdf-1.26.7-cp310-abi3-manylinux_2_28_x86_64.whl (24.1 MB)
+#13 10.20    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.1/24.1 MB 49.9 MB/s eta 0:00:00
+#13 10.23 Installing collected packages: PyMuPDF
+#13 11.17 Successfully installed PyMuPDF-1.26.7
+#13 DONE 13.0s
+
+#14 [stage-0  9/14] COPY --chown=65534:65534 app app
+#14 DONE 0.2s
+
+#15 [stage-0 10/14] COPY config config
+#15 DONE 0.1s
+
+#16 [stage-0 11/14] COPY --chown=65534:65534 storage storage
+#16 DONE 1.6s
+
+#17 [stage-0 12/14] COPY public public
+#17 DONE 0.0s
+
+#18 [stage-0 13/14] COPY routes routes
+#18 DONE 0.0s
+
+#19 [stage-0 14/14] COPY poly.toon .
+#19 DONE 0.0s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 4.7s done
+#20 exporting manifest sha256:b3e59c0b6dc2f61775ee772e2876077f73f3099dfce661ff861ff754a002a37a
+#20 exporting manifest sha256:b3e59c0b6dc2f61775ee772e2876077f73f3099dfce661ff861ff754a002a37a 0.0s done
+#20 exporting config sha256:b15dbd47d94b23623d1259658b8a7b2532ca45a976c936cdbdf60744c1386190 0.0s done
+#20 exporting attestation manifest sha256:edbc9b8619c6462295ebb3757d3f6e188651823ca1501d3954721c678c310c08 0.0s done
+#20 exporting manifest list sha256:b53ef2e4daf1ae4f993a2ba3b554c421949e02137079cfd74cfcbb5307db4bd9 0.0s done
+#20 naming to docker.io/library/val02-document-management-app:latest done
+#20 unpacking to docker.io/library/val02-document-management-app:latest
+#20 unpacking to docker.io/library/val02-document-management-app:latest 1.3s done
+#20 DONE 6.1s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image val02-document-management-app Built 
+ Network val02-document-management_default Creating 
+ Network val02-document-management_default Creating 
+ Network val02-document-management_default Created 
+ Network val02-document-management_default Created 
+ Container val02-document-management-app-1 Creating 
+ Container val02-document-management-app-1 Created 
+ Container val02-document-management-app-1 Starting 
+ Container val02-document-management-app-1 Started 
+NAME                              IMAGE                           COMMAND      SERVICE   CREATED         STATUS         PORTS
+val02-document-management-app-1   val02-document-management-app   "poly dev"   app       6 seconds ago   Up 3 seconds   127.0.0.1:8082->8082/tcp
+PASS document-management
+PASS /
+PASS /search/450
+PASS /overview
+PASS /preview/1
+PASS /preview/2
+PASS /preview/3
+PASS /preview/999
+404 /storage/.gitkeep
+404 /poly.toon
+404 /insights.private
+404 /config/seed.php
+app-1  | Started worker insights (pid 14)
+app-1  | Started worker site (pid 16)
+app-1  | PolyFramework 0.2.0 | app | development server ready. Press Ctrl+C to stop.
+app-1  | Listening on http://[::]:8082
+ Container val02-document-management-app-1 Stopping 
+ Container val02-document-management-app-1 Stopped 
+ Container val02-document-management-app-1 Removing 
+ Container val02-document-management-app-1 Removed 
+ Network val02-document-management_default Removing 
+ Network val02-document-management_default Removed 

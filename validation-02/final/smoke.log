@@ -1,0 +1,115 @@
+Started worker insights (pid 40638)
+Started worker insights (pid 40640)
+Started worker insights (pid 40642)
+Started worker insights (pid 40644)
+Started worker site (pid 40646)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 40648)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 40650)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 40652)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | ecommerce | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8081
+RPC admitted root=1 action=site.catalog wait_us=8 continuation=false
+ecommerce ready_ms 402.24
+Started worker insights (pid 40661)
+Started worker insights (pid 40669)
+Started worker insights (pid 40683)
+Started worker insights (pid 40685)
+Started worker site (pid 40687)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 40689)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 40691)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 40693)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | document-management | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8082
+RPC admitted root=1 action=site.library wait_us=9 continuation=false
+document-management ready_ms 867.23
+Started worker insights (pid 40703)
+Started worker insights (pid 40705)
+Started worker insights (pid 40707)
+Started worker insights (pid 40709)
+Started worker site (pid 40711)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 40713)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 40715)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 40717)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | business-intelligence | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8083
+RPC admitted root=1 action=site.datasets wait_us=10 continuation=false
+business-intelligence ready_ms 386.71
+RPC admitted root=2 action=site.api wait_us=5 continuation=false
+RPC admitted root=3 action=site.guard wait_us=7 continuation=false
+RPC admitted root=4 action=site.api wait_us=4 continuation=true
+RPC root=4 parent=5 id=6 depth=2 from=insights.verify to=site.confirm code=0 elapsed_us=146 pending_at_entry=2 goroutines=28 wait_us=0
+RPC root=4 parent=4 id=5 depth=1 from=site.api to=insights.verify code=0 elapsed_us=689 pending_at_entry=1 goroutines=26 wait_us=3
+RPC admitted root=7 action=site.guard wait_us=1 continuation=true
+RPC admitted root=8 action=site.guard wait_us=7 continuation=false
+RPC admitted root=9 action=site.api wait_us=3 continuation=true
+RPC admitted root=11 action=site.guard wait_us=5 continuation=true
+Job admitted id=AVN3QXVL37Z2S746STZ72W7FMQ attempt=1 wait_us=9508 queue_ms=87
+Job settled id=AVN3QXVL37Z2S746STZ72W7FMQ state=succeeded run_us=162940 publish_us=2177
+RPC admitted root=17 action=site.guard wait_us=8 continuation=false
+RPC admitted root=18 action=site.api wait_us=2 continuation=true
+RPC admitted root=20 action=site.guard wait_us=2 continuation=true
+RPC admitted root=21 action=site.guard wait_us=3 continuation=false
+RPC admitted root=22 action=site.api wait_us=10 continuation=true
+Error 0 line 76
+RPC admitted root=24 action=site.guard wait_us=1 continuation=true
+RPC admitted root=25 action=site.guard wait_us=3 continuation=false
+RPC admitted root=26 action=site.api wait_us=2 continuation=true
+Error 0 line 76
+RPC admitted root=28 action=site.guard wait_us=1 continuation=true
+RPC admitted root=2 action=site.api wait_us=4 continuation=false
+RPC admitted root=3 action=site.guard wait_us=5 continuation=false
+RPC admitted root=4 action=site.api wait_us=2 continuation=true
+RPC root=4 parent=5 id=6 depth=2 from=insights.verify to=site.confirm code=0 elapsed_us=159 pending_at_entry=2 goroutines=28 wait_us=0
+RPC root=4 parent=4 id=5 depth=1 from=site.api to=insights.verify code=0 elapsed_us=692 pending_at_entry=1 goroutines=26 wait_us=3
+RPC admitted root=7 action=site.guard wait_us=1 continuation=true
+RPC admitted root=8 action=site.guard wait_us=4 continuation=false
+RPC admitted root=9 action=site.api wait_us=2 continuation=true
+RPC admitted root=11 action=site.guard wait_us=2 continuation=true
+Job admitted id=K3NIQG3Z3RAIC32GVLVPMBRAMX attempt=1 wait_us=1759 queue_ms=19
+Job settled id=K3NIQG3Z3RAIC32GVLVPMBRAMX state=succeeded run_us=9237 publish_us=2529
+RPC admitted root=17 action=site.guard wait_us=8 continuation=false
+RPC admitted root=18 action=site.api wait_us=18 continuation=true
+RPC admitted root=20 action=site.guard wait_us=2 continuation=true
+RPC admitted root=21 action=site.guard wait_us=5 continuation=false
+RPC admitted root=22 action=site.api wait_us=1 continuation=true
+Error 0 line 76
+RPC admitted root=24 action=site.guard wait_us=1 continuation=true
+RPC admitted root=25 action=site.guard wait_us=4 continuation=false
+RPC admitted root=26 action=site.api wait_us=2 continuation=true
+Error 0 line 76
+RPC admitted root=28 action=site.guard wait_us=2 continuation=true
+RPC admitted root=2 action=site.api wait_us=12 continuation=false
+RPC admitted root=3 action=site.guard wait_us=6 continuation=false
+RPC admitted root=4 action=site.api wait_us=2 continuation=true
+RPC root=4 parent=5 id=6 depth=2 from=insights.verify to=site.confirm code=0 elapsed_us=162 pending_at_entry=2 goroutines=28 wait_us=0
+RPC root=4 parent=4 id=5 depth=1 from=site.api to=insights.verify code=0 elapsed_us=688 pending_at_entry=1 goroutines=26 wait_us=2
+RPC admitted root=7 action=site.guard wait_us=13 continuation=true
+8082 200
+{"reply":"confirmed"}
+202 [{"id":"AVN3QXVL37Z2S746STZ72W7FMQ","label":"scan.pdf","digest":"6b396c9f640e8460b728b5b79faaecdfdbc4349f23023052cd265bc811012c61"}]
+status 200 {"id":"AVN3QXVL37Z2S746STZ72W7FMQ","state":"succeeded","created_ms":1797517694422,"available_ms":1797517694422,"started_ms":1797517694509,"finished_ms":1797517694674,"attempt":1,"progress":99,"progress_ms":1797517694672,"error":"","cancel_requested":false}
+result 503 Check history before retry
+download 503 Check history before retry
+8083 200
+{"reply":"confirmed"}
+202 [{"id":"K3NIQG3Z3RAIC32GVLVPMBRAMX","label":"sales.csv","digest":"36c708de037abb549f7c3ee5694718296fee3e06eee1f0a1e56b3840ca28ba42"}]
+status 200 {"id":"K3NIQG3Z3RAIC32GVLVPMBRAMX","state":"succeeded","created_ms":1797517695986,"available_ms":1797517695986,"started_ms":1797517696005,"finished_ms":1797517696016,"attempt":1,"progress":1,"progress_ms":1797517696007,"error":"","cancel_requested":false}
+result 503 Check history before retry
+download 503 Check history before retry
+8081 200
+{"reply":"confirmed"}
+business-intelligence exit 0
+document-management exit 0
+ecommerce exit 0

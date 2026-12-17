@@ -1,0 +1,91 @@
+PASS middleware, origin, private routes, credentials, logout and login
+same key [(202, {'id': 4, 'job': 'M3GWL3KRLIOMI2NLD6Q7FIAKBU'}), (202, {'id': 4, 'job': 'M3GWL3KRLIOMI2NLD6Q7FIAKBU'}), (202, {'id': 4, 'job': 'M3GWL3KRLIOMI2NLD6Q7FIAKBU'}), (202, {'id': 4, 'job': 'M3GWL3KRLIOMI2NLD6Q7FIAKBU'}), (202, {'id': 4, 'job': 'M3GWL3KRLIOMI2NLD6Q7FIAKBU'}), (202, {'id': 4, 'job': 'M3GWL3KRLIOMI2NLD6Q7FIAKBU'}), (202, {'id': 4, 'job': 'M3GWL3KRLIOMI2NLD6Q7FIAKBU'}), (202, {'id': 4, 'job': 'M3GWL3KRLIOMI2NLD6Q7FIAKBU'}), (202, {'id': 4, 'job': 'M3GWL3KRLIOMI2NLD6Q7FIAKBU'}), (202, {'id': 4, 'job': 'M3GWL3KRLIOMI2NLD6Q7FIAKBU'}), (202, {'id': 4, 'job': 'M3GWL3KRLIOMI2NLD6Q7FIAKBU'}), (202, {'id': 4, 'job': 'M3GWL3KRLIOMI2NLD6Q7FIAKBU'})]
+stock race Counter({422: 14, 202: 6})
+stock and ledger (0,) (7, 7, 1211)
+{'id': 'NXHPYR4HVACWCQVHUYDTSDQHZA', 'state': 'succeeded', 'created_ms': 1797518297364, 'available_ms': 1797518297364, 'started_ms': 1797518297369, 'finished_ms': 1797518297373, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518297371, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 38fcdd96c158a783c787122ced735f00398e1a4ab23899281e6815ec57f196e6 e867d1f96ea51aa0ada3d673435936cee106e5e05df334f6afcc2628336a317b 47
+{'id': 'WMIAAOLROOZTZE2SYQTTQPGMGR', 'state': 'succeeded', 'created_ms': 1797518297338, 'available_ms': 1797518297338, 'started_ms': 1797518297358, 'finished_ms': 1797518297365, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518297361, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 859c83422480a94d3f98827d1c1dfc861de1cfbbdf03aceb28cd481b8335bceb 22c067280309d161619053964a695a4bfa8fdf2cf4bd4b5619e06823dd6cbffb 46
+{'id': 'NUDT5PPO6DN7R3UFKAE67NSCPB', 'state': 'succeeded', 'created_ms': 1797518297323, 'available_ms': 1797518297323, 'started_ms': 1797518297359, 'finished_ms': 1797518297367, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518297362, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 55ff6d9f658537d86c85f699376c406912b7e4c20ebe5437eb913e6ad9665b63 0f194fa42ef68a951a351cbc554a73721e6331214ea19cffaea4db52fd382e6c 46
+{'id': 'T2AUXSSPURAECVCBUWSZSBBDQ3', 'state': 'succeeded', 'created_ms': 1797518297307, 'available_ms': 1797518297307, 'started_ms': 1797518297308, 'finished_ms': 1797518297313, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518297310, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 d00c38fedfc843875c1f40c1fd04579702b124e3c1b5ac08ec3775e722f6616d d05b86667df8afb9ed37e8a36188369b3a39f73ef7ecfe58c99b72baba4f34b9 46
+{'id': '7JXE27V4MNULSXQSZCHNUVPZ2G', 'state': 'succeeded', 'created_ms': 1797518297286, 'available_ms': 1797518297286, 'started_ms': 1797518297301, 'finished_ms': 1797518297309, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518297304, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 bd091e9c596e67600c34eaab7f0f7bc7fc85afbcdede19cd8ead37b227592ec3 8d2e1a7b8d285ed6b4e6eb530769be0fe726c07ee7e58c16ac76eea43258b308 46
+{'id': 'OEGAUTOMFCJ5LFMWUZTEIJVNWP', 'state': 'succeeded', 'created_ms': 1797518297252, 'available_ms': 1797518297252, 'started_ms': 1797518297261, 'finished_ms': 1797518297298, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518297291, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 ad3531b8c50bdd192cdddcb236a7ec8050e761a590c962c5f59df512d9d1e673 ed0d0ea11186fda554a913e8588995caa26ce5da06205f6ad495ca24098a0d88 46
+{'id': 'M3GWL3KRLIOMI2NLD6Q7FIAKBU', 'state': 'succeeded', 'created_ms': 1797518297133, 'available_ms': 1797518297133, 'started_ms': 1797518297165, 'finished_ms': 1797518297203, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518297171, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 0b2e3378f4fcda7924ad42c1fd05cafabb3720df5e0fcab915c59138063d5bcd 0ae0865d78edf5521ff1669ec0447e391815e63e171171147e30214bb76e6de7 46
+client timeout
+before retry 7
+PASS reconciliation
+PASS ecommerce 5.616727954000453 {'processes': 21, 'fd': 160, 'rss': 525520896, 'cpu': 0.7000000000000002, 'disk': 126976}
+PASS middleware, origin, private routes, credentials, logout and login
+multipart [{'id': 'PJNO2L2WTF3DHATQBMQ5NIDCXK', 'label': 'scan.pdf', 'digest': '6b396c9f640e8460b728b5b79faaecdfdbc4349f23023052cd265bc811012c61'}, {'id': 'ASCYPV6JZDJ2P24JVVTNTIO7YE', 'label': 'invoice.pdf', 'digest': '3ee62f8c582deb8155ebbe4b22f4117acc7a66631a851f9d12f9363574d72fb6'}, {'id': 'IQAJ2EQZ5HOZ46PV4Z4CEE3LC6', 'label': 'receipt.png', 'digest': '717a5efb7846018f9ab671abcdc69b4dd00ad5d9bef97a81bd02dbfb7087d096'}]
+{'id': 'PJNO2L2WTF3DHATQBMQ5NIDCXK', 'state': 'succeeded', 'created_ms': 1797518303125, 'available_ms': 1797518303125, 'started_ms': 1797518303158, 'finished_ms': 1797518303901, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518303893, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 6b396c9f640e8460b728b5b79faaecdfdbc4349f23023052cd265bc811012c61 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'ASCYPV6JZDJ2P24JVVTNTIO7YE', 'state': 'succeeded', 'created_ms': 1797518303143, 'available_ms': 1797518303143, 'started_ms': 1797518303149, 'finished_ms': 1797518303232, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518303153, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 3ee62f8c582deb8155ebbe4b22f4117acc7a66631a851f9d12f9363574d72fb6 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'IQAJ2EQZ5HOZ46PV4Z4CEE3LC6', 'state': 'succeeded', 'created_ms': 1797518303145, 'available_ms': 1797518303145, 'started_ms': 1797518303242, 'finished_ms': 1797518303969, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518303964, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 717a5efb7846018f9ab671abcdc69b4dd00ad5d9bef97a81bd02dbfb7087d096 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+sizes [1558709, 50789, 13239, 1558709, 200789, 13239, 1558709, 350789, 13239, 1558709, 500789, 13239, 1558709, 650789, 13239, 1558709, 800789, 13239]
+{'id': 'WAWAW4N5X6VJUIEEZCZLM3LKRD', 'state': 'succeeded', 'created_ms': 1797518304152, 'available_ms': 1797518304152, 'started_ms': 1797518304912, 'finished_ms': 1797518305159, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518305157, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 6b396c9f640e8460b728b5b79faaecdfdbc4349f23023052cd265bc811012c61 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'TIPZ3KO5CQ4KEIX6AYHBCC7SV5', 'state': 'succeeded', 'created_ms': 1797518304125, 'available_ms': 1797518304125, 'started_ms': 1797518304157, 'finished_ms': 1797518304421, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518304330, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 2405b40d1057db30fcc8069865dcfe7ec88491aff3ed76c0b5936084d7b17c82 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'RHBIFPZNUAKWCNWLY62NWFH6IS', 'state': 'succeeded', 'created_ms': 1797518304128, 'available_ms': 1797518304128, 'started_ms': 1797518304155, 'finished_ms': 1797518304869, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518304865, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 717a5efb7846018f9ab671abcdc69b4dd00ad5d9bef97a81bd02dbfb7087d096 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'NBK57CTTLITK7XGW2DYS7X3QFN', 'state': 'succeeded', 'created_ms': 1797518304181, 'available_ms': 1797518304181, 'started_ms': 1797518305114, 'finished_ms': 1797518305661, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518305657, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 6b396c9f640e8460b728b5b79faaecdfdbc4349f23023052cd265bc811012c61 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'DFI6ZCDYXACMO56FWB47TTEWJH', 'state': 'succeeded', 'created_ms': 1797518304152, 'available_ms': 1797518304152, 'started_ms': 1797518304877, 'finished_ms': 1797518304897, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518304879, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 f054bee0b48c662dc6036427897fe62bc5e8405230ffbd4e12684b10be1863d4 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'E2I5BMSGAOW4QRSQL22D7O6YYU', 'state': 'succeeded', 'created_ms': 1797518304148, 'available_ms': 1797518304148, 'started_ms': 1797518304430, 'finished_ms': 1797518305102, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518305096, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 717a5efb7846018f9ab671abcdc69b4dd00ad5d9bef97a81bd02dbfb7087d096 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'IXGTQBTTMDMO5ELVQX7LZGC2A7', 'state': 'succeeded', 'created_ms': 1797518304248, 'available_ms': 1797518304248, 'started_ms': 1797518305207, 'finished_ms': 1797518305422, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518305420, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 6b396c9f640e8460b728b5b79faaecdfdbc4349f23023052cd265bc811012c61 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'YWHLMCGSSW3DMJJMBFO5BX7VXS', 'state': 'succeeded', 'created_ms': 1797518304240, 'available_ms': 1797518304240, 'started_ms': 1797518305161, 'finished_ms': 1797518305179, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518305161, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 69d352127bfd050a90bede4cf8cba7b0edb300c25d3524fad4c9d5cab0e0bf96 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'RKVTJYCRZODGZ7GARD6THXQILA', 'state': 'succeeded', 'created_ms': 1797518304251, 'available_ms': 1797518304251, 'started_ms': 1797518305423, 'finished_ms': 1797518305890, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518305880, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 717a5efb7846018f9ab671abcdc69b4dd00ad5d9bef97a81bd02dbfb7087d096 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': '37CYCG7AACMFM73KWJZT4QARHB', 'state': 'succeeded', 'created_ms': 1797518304324, 'available_ms': 1797518304324, 'started_ms': 1797518305902, 'finished_ms': 1797518306532, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518306529, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 6b396c9f640e8460b728b5b79faaecdfdbc4349f23023052cd265bc811012c61 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'MDQWCPYSHIQGALJKFH5DEYGKHJ', 'state': 'succeeded', 'created_ms': 1797518304284, 'available_ms': 1797518304284, 'started_ms': 1797518305665, 'finished_ms': 1797518305689, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518305671, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 1f2831f18384290aefe2d594a9cfb70ea5c60bbb524df1dd7f3621edc38df443 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': '7TMWBSTIAVX7YAQAMJKZXZ5UG3', 'state': 'succeeded', 'created_ms': 1797518304285, 'available_ms': 1797518304285, 'started_ms': 1797518305692, 'finished_ms': 1797518306600, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518306595, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 717a5efb7846018f9ab671abcdc69b4dd00ad5d9bef97a81bd02dbfb7087d096 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'RUAE4M7JEIZXRKKYNXVPNQ47NK', 'state': 'succeeded', 'created_ms': 1797518304346, 'available_ms': 1797518304346, 'started_ms': 1797518306573, 'finished_ms': 1797518307040, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518307035, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 6b396c9f640e8460b728b5b79faaecdfdbc4349f23023052cd265bc811012c61 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': '6VCKIVRX2HFECQA5GHZTQJFASB', 'state': 'succeeded', 'created_ms': 1797518304344, 'available_ms': 1797518304344, 'started_ms': 1797518306539, 'finished_ms': 1797518306558, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518306540, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 9ade378fadfe31b4d363c5783e79e2dd7d42ca7086e98d03b1ef2f30b0beab5b ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'XZ43PSM2JOODFVHKQHOXBP4TCP', 'state': 'succeeded', 'created_ms': 1797518304387, 'available_ms': 1797518304387, 'started_ms': 1797518306605, 'finished_ms': 1797518307235, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518307232, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 717a5efb7846018f9ab671abcdc69b4dd00ad5d9bef97a81bd02dbfb7087d096 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'BA5KPCMDR2IB6APLJLWA2P4ER7', 'state': 'succeeded', 'created_ms': 1797518304441, 'available_ms': 1797518304441, 'started_ms': 1797518307288, 'finished_ms': 1797518307815, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518307812, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 6b396c9f640e8460b728b5b79faaecdfdbc4349f23023052cd265bc811012c61 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'HNVQD66W5FW5QVJNNJ74EJPYVK', 'state': 'succeeded', 'created_ms': 1797518304418, 'available_ms': 1797518304418, 'started_ms': 1797518307237, 'finished_ms': 1797518307269, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518307242, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 7407d126b62ae700f0bae6bce6af4a61721ded4ba64ce3e179c2c3575ca867c9 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+{'id': 'QYT5PAG37EDJNOYMCWEMJHK5ND', 'state': 'succeeded', 'created_ms': 1797518304412, 'available_ms': 1797518304412, 'started_ms': 1797518307043, 'finished_ms': 1797518307623, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518307622, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 717a5efb7846018f9ab671abcdc69b4dd00ad5d9bef97a81bd02dbfb7087d096 ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f 26
+bad.txt 1 422 Invalid input
+empty.pdf 0 422 Invalid input
+big.pdf 5000001 422 Invalid input
+huge.pdf 12000000 422 Invalid input
+invalid submit 202 [{"id":"4AU6ZNNXIF4AF4MFFYHNM7XODZ","label":"invalid.pdf","digest":"77836906fb222c4fda3abf6ce76815c7afc2c946f118a5d73a3009c57e97cabf"}]
+invalid final {'id': '4AU6ZNNXIF4AF4MFFYHNM7XODZ', 'state': 'failed', 'created_ms': 1797518308387, 'available_ms': 1797518309405, 'started_ms': 1797518309449, 'finished_ms': 1797518309451, 'attempt': 2, 'progress': 1, 'progress_ms': 1797518309450, 'error': 'handler', 'cancel_requested': False}
+PASS document-management 10.702596027999789 {'processes': 9, 'fd': 64, 'rss': 409849856, 'cpu': 5.69, 'disk': 21024768}
+PASS middleware, origin, private routes, credentials, logout and login
+{'id': 'L5FN364T52USBEXKBD4YGVWBDD', 'state': 'succeeded', 'created_ms': 1797518314391, 'available_ms': 1797518314391, 'started_ms': 1797518314418, 'finished_ms': 1797518314422, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518314419, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 36c708de037abb549f7c3ee5694718296fee3e06eee1f0a1e56b3840ca28ba42 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04 550
+{'id': 'LIVHMESM3PZYGCWJCP4RL2IYNU', 'state': 'succeeded', 'created_ms': 1797518314612, 'available_ms': 1797518314612, 'started_ms': 1797518314618, 'finished_ms': 1797518314804, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518314796, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 5b1df329270d61e6db6be349074a23896e1ff594cc5b18c0c2f4d4a9ff7443da fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04 550
+{'id': 'T7VCE6AMWG4QDQSQEBNREBRXMO', 'state': 'succeeded', 'created_ms': 1797518314888, 'available_ms': 1797518314888, 'started_ms': 1797518314919, 'finished_ms': 1797518314928, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518314920, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 608d1a9fedd6ff6826303f2b8c780c6beb15c878500bb7161de6d1e1685f4ae7 8f6def59bf0682155dce0086740e00a550c829e9b4dab1d24760b1a468a0c03f 1488
+PASS rows, bytes, cents, elapsed 100 2437 692000 0.23484785499931604
+{'id': 'LGRZ7Z5726TA3MEJ2KG647CX7K', 'state': 'succeeded', 'created_ms': 1797518315155, 'available_ms': 1797518315155, 'started_ms': 1797518315169, 'finished_ms': 1797518315249, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518315169, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 6d0d04cdea2b4d38fd1e8026b10660aa9ff9841d27ea2d0bfd01a2e0bac18e1f 06932687c4fbbe96097fa358deeb3e42a99c398b63ea40cebedf7884738bdd9f 2286
+PASS rows, bytes, cents, elapsed 10000 244332 119510000 0.27163162600027135
+{'id': 'K6NL6O5T5V5GH6RNM5Z3PFJFQK', 'state': 'succeeded', 'created_ms': 1797518316260, 'available_ms': 1797518316260, 'started_ms': 1797518316326, 'finished_ms': 1797518317572, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518317568, 'error': '', 'cancel_requested': False}
+PASS private result, input and output SHA256 683123023f6c6f3903b87b9ca2a24d3d18ed06c1c0ae8d835afa015c1ea2ad91 1d867129a1622671a9ebff56365daa06d83f5e92c9fa23c6499d447ad8a383a7 2394
+PASS rows, bytes, cents, elapsed 100000 2443332 1199510000 1.5472048800002085
+invalid submit 202 [{"id":"UHSMTPNVGNJWTOTY27ZDNWJJEN","label":"invalid.csv","digest":"79e980811ac6211ee49bbadd83c91be5e94aa1bea8a6e75ee6494360dfa7c6cd"}]
+invalid final {'id': 'UHSMTPNVGNJWTOTY27ZDNWJJEN', 'state': 'failed', 'created_ms': 1797518317754, 'available_ms': 1797518318778, 'started_ms': 1797518318819, 'finished_ms': 1797518318822, 'attempt': 2, 'progress': 1, 'progress_ms': 1797518318820, 'error': 'handler', 'cancel_requested': False}
+PASS business-intelligence 9.053110014000595 {'processes': 9, 'fd': 64, 'rss': 227041280, 'cpu': 3.1199999999999997, 'disk': 2834432}

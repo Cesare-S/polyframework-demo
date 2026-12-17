@@ -1,0 +1,30 @@
+app-1  | Started worker insights (pid 14)
+app-1  | Started worker site (pid 17)
+app-1  | PolyFramework 0.1.0 | app | development server ready. Press Ctrl+C to stop.
+app-1  | Listening on http://[::]:8081
+ Container val02-ecommerce-app-1 Stopping 
+ Container val02-ecommerce-app-1 Stopped 
+ Container val02-ecommerce-app-1 Removing 
+ Container val02-ecommerce-app-1 Removed 
+ Network val02-ecommerce_default Removing 
+ Network val02-ecommerce_default Removed 
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+app-1  | Started worker insights (pid 14)
+app-1  | worker insights registration: context deadline exceeded
+ Container val02-document-management-app-1 Stopping 
+ Container val02-document-management-app-1 Stopped 
+ Container val02-document-management-app-1 Removing 
+ Container val02-document-management-app-1 Removed 
+ Network val02-document-management_default Removing 
+ Network val02-document-management_default Removed 
+app-1  | Started worker insights (pid 14)
+app-1  | Started worker site (pid 16)
+app-1  | PolyFramework 0.1.0 | app | development server ready. Press Ctrl+C to stop.
+app-1  | Listening on http://[::]:8083
+ Container val02-business-intelligence-app-1 Stopping 
+ Container val02-business-intelligence-app-1 Stopped 
+ Container val02-business-intelligence-app-1 Removing 
+ Container val02-business-intelligence-app-1 Removed 
+ Network val02-business-intelligence_default Removing 
+ Network val02-business-intelligence_default Removed 

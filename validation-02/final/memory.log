@@ -1,0 +1,29 @@
+{"retention": 4, "done": 0, "t": 0.007, "queue_alloc": 24576, "queue_bytes": 32768, "processes": 9, "fd": 64, "rss": 326791168, "cpu": 0.81, "disk": 7356416, "core_rss": 11079680, "php": 102879232, "python": 212832256}
+{"retention": 4, "done": 10, "t": 3.538, "queue_alloc": 15671296, "queue_bytes": 16777216, "processes": 9, "fd": 64, "rss": 397148160, "cpu": 2.2299999999999995, "disk": 24563712, "core_rss": 27308032, "php": 106315776, "python": 263524352}
+{"retention": 4, "done": 20, "t": 7.359, "queue_alloc": 23498752, "queue_bytes": 34013184, "processes": 9, "fd": 64, "rss": 447537152, "cpu": 3.6999999999999993, "disk": 32391168, "core_rss": 36261888, "php": 107896832, "python": 303378432}
+{"retention": 4, "done": 30, "t": 11.131, "queue_alloc": 23498752, "queue_bytes": 34013184, "processes": 9, "fd": 64, "rss": 493723648, "cpu": 5.18, "disk": 32391168, "core_rss": 44015616, "php": 106471424, "python": 343236608}
+{"retention": 4, "done": 40, "t": 14.805, "queue_alloc": 23498752, "queue_bytes": 34013184, "processes": 9, "fd": 64, "rss": 536305664, "cpu": 6.609999999999999, "disk": 32399360, "core_rss": 45240320, "php": 107974656, "python": 383090688}
+{"retention": 4, "done": 50, "t": 18.502, "queue_alloc": 23498752, "queue_bytes": 34013184, "processes": 9, "fd": 64, "rss": 575111168, "cpu": 8.02, "disk": 32399360, "core_rss": 44154880, "php": 108015616, "python": 422940672}
+{"retention": 4, "done": 60, "t": 22.321, "queue_alloc": 25059328, "queue_bytes": 34013184, "processes": 9, "fd": 64, "rss": 616742912, "cpu": 9.43, "disk": 33959936, "core_rss": 45895680, "php": 108052480, "python": 462794752}
+{"retention": 4, "done": 70, "t": 26.163, "queue_alloc": 25059328, "queue_bytes": 34013184, "processes": 9, "fd": 64, "rss": 655089664, "cpu": 10.930000000000001, "disk": 33959936, "core_rss": 45834240, "php": 106610688, "python": 502644736}
+{"retention": 4, "done": 80, "t": 29.972, "queue_alloc": 25059328, "queue_bytes": 34013184, "processes": 9, "fd": 64, "rss": 696291328, "cpu": 12.370000000000001, "disk": 33964032, "core_rss": 45678592, "php": 108113920, "python": 542498816}
+{"retention": 4, "done": 90, "t": 33.689, "queue_alloc": 25059328, "queue_bytes": 34013184, "processes": 9, "fd": 64, "rss": 734834688, "cpu": 13.770000000000001, "disk": 33964032, "core_rss": 45842432, "php": 106643456, "python": 582348800}
+{"retention": 4, "done": 90, "t": 43.848, "queue_alloc": 25059328, "queue_bytes": 34013184, "processes": 9, "fd": 64, "rss": 735064064, "cpu": 13.8, "disk": 33964032, "core_rss": 46071808, "php": 106643456, "python": 582348800}
+after idle 4 first 410 last 410
+{"retention": 0, "done": 0, "t": 0.006, "queue_alloc": 24576, "queue_bytes": 32768, "processes": 9, "fd": 64, "rss": 326938624, "cpu": 0.8, "disk": 7356416, "core_rss": 11108352, "php": 102887424, "python": 212942848}
+{"retention": 0, "done": 10, "t": 3.577, "queue_alloc": 15671296, "queue_bytes": 16777216, "processes": 9, "fd": 64, "rss": 397795328, "cpu": 2.2199999999999998, "disk": 24563712, "core_rss": 27877376, "php": 106319872, "python": 263598080}
+{"retention": 0, "done": 20, "t": 7.282, "queue_alloc": 31305728, "queue_bytes": 34013184, "processes": 9, "fd": 65, "rss": 447660032, "cpu": 3.6499999999999995, "disk": 40198144, "core_rss": 36311040, "php": 107896832, "python": 303452160}
+{"retention": 0, "done": 30, "t": 11.523, "queue_alloc": 46931968, "queue_bytes": 51208192, "processes": 9, "fd": 64, "rss": 484859904, "cpu": 5.1899999999999995, "disk": 55824384, "core_rss": 35074048, "php": 106475520, "python": 343310336}
+{"retention": 0, "done": 40, "t": 15.202, "queue_alloc": 62550016, "queue_bytes": 68395008, "processes": 9, "fd": 64, "rss": 540344320, "cpu": 6.5600000000000005, "disk": 71450624, "core_rss": 50663424, "php": 106516480, "python": 383164416}
+{"retention": 0, "done": 50, "t": 18.826, "queue_alloc": 78188544, "queue_bytes": 85577728, "processes": 9, "fd": 64, "rss": 564891648, "cpu": 7.930000000000001, "disk": 87089152, "core_rss": 33861632, "php": 108015616, "python": 423014400}
+{"retention": 0, "done": 60, "t": 22.46, "queue_alloc": 93810688, "queue_bytes": 102776832, "processes": 9, "fd": 64, "rss": 619261952, "cpu": 9.31, "disk": 102711296, "core_rss": 49811456, "php": 106582016, "python": 462868480}
+{"retention": 0, "done": 70, "t": 26.103, "queue_alloc": 109441024, "queue_bytes": 119963648, "processes": 9, "fd": 64, "rss": 674721792, "cpu": 10.64, "disk": 118341632, "core_rss": 65388544, "php": 106614784, "python": 502718464}
+{"retention": 0, "done": 80, "t": 29.705, "queue_alloc": 125063168, "queue_bytes": 137154560, "processes": 9, "fd": 64, "rss": 731713536, "cpu": 12.000000000000002, "disk": 133967872, "core_rss": 81022976, "php": 108118016, "python": 542572544}
+{"retention": 0, "done": 90, "t": 33.385, "queue_alloc": 140685312, "queue_bytes": 154337280, "processes": 9, "fd": 64, "rss": 718225408, "cpu": 13.430000000000001, "disk": 149590016, "core_rss": 29130752, "php": 106672128, "python": 582422528}
+{"retention": 0, "done": 90, "t": 43.54, "queue_alloc": 140685312, "queue_bytes": 154337280, "processes": 9, "fd": 64, "rss": 718229504, "cpu": 13.450000000000003, "disk": 149590016, "core_rss": 29134848, "php": 106672128, "python": 582422528}
+after idle 0 first 200 last 200
+
+real	1m31.187s
+user	0m23.528s
+sys	0m7.483s
+memory exit 0

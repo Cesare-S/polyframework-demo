@@ -1,0 +1,27 @@
+instances 2 long jobs ['running', 'queued']
+burst 0 [('/', 200, 2.4), ('/report/1', 200, 4.4), ('ping', 200, 9.7), ('status?id=RYTTVVNCNQKIIEJQNXLUYSN36F', 200, 5.5)]
+burst 1 [('/', 200, 5.4), ('/report/1', 200, 3.8), ('ping', 200, 12.3), ('status?id=RYTTVVNCNQKIIEJQNXLUYSN36F', 200, 8.9)]
+burst 2 [('/', 200, 6.4), ('/report/1', 200, 9.2), ('ping', 200, 18.3), ('status?id=RYTTVVNCNQKIIEJQNXLUYSN36F', 200, 16.3)]
+small queue before release ['queued', 'queued', 'queued']
+cancel outcome_unknown
+cancel cancelling
+small succeeded queue_ms 626
+small succeeded queue_ms 629
+small succeeded queue_ms 623
+post ('/report/1', 200, 5.9) ('ping', 200, 5.2) {'processes': 7, 'fd': 52, 'rss': 161554432, 'cpu': 0.5100000000000001, 'disk': 159744}
+instances 4 long jobs ['running', 'running']
+burst 0 [('/', 200, 4.5), ('/report/1', 200, 6.6), ('ping', 200, 13.5), ('status?id=M27ALP57BQ6HEM3EEK3MEGEL4U', 200, 15.8)]
+burst 1 [('/', 200, 6.8), ('/report/1', 200, 6.7), ('ping', 200, 14.2), ('status?id=M27ALP57BQ6HEM3EEK3MEGEL4U', 200, 12.6)]
+burst 2 [('/', 200, 4.9), ('/report/1', 200, 6.1), ('ping', 200, 19.1), ('status?id=M27ALP57BQ6HEM3EEK3MEGEL4U', 200, 22.1)]
+small queue before release ['queued', 'queued', 'queued']
+cancel cancelling
+cancel outcome_unknown
+small succeeded queue_ms 191
+small succeeded queue_ms 197
+small succeeded queue_ms 190
+post ('/report/1', 200, 3.6) ('ping', 200, 5.0) {'processes': 9, 'fd': 64, 'rss': 203034624, 'cpu': 0.5800000000000002, 'disk': 159744}
+
+real	0m7.286s
+user	0m3.769s
+sys	0m0.429s
+fairness exit 0

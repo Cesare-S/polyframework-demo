@@ -1,0 +1,29 @@
+Client:
+ Version:           29.9.2-2
+ API version:       1.56
+ Go version:        go1.27.3
+ Git commit:        a82e528901260c8df6073311379eac65f92db204
+ Built:             Thu Oct 22 00:00:00 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server:
+ Engine:
+  Version:          29.9.2-2
+  API version:      1.56 (minimum version 1.40)
+  Go version:       go1.27.3
+  Git commit:       0367cbeb49b9d98cb0b4f51e95f7b54b4803e76c
+  Built:            Thu Oct 22 00:00:00 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          2.4.2-4
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.2-15
+  GitCommit:        29dd3dc2b13b4123162e5fe132504bb4b15569f1
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        
+Docker Compose version v5.6.1
+2.34.2 7.2.2

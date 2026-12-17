@@ -1,0 +1,19 @@
+Started worker greeting (pid 34190)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker greeting (pid 34198)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker greeting (pid 34200)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker info (pid 34202)
+Started worker info (pid 34204)
+Started worker info (pid 34206)
+PolyFramework 0.2.0 | starter | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8080
+RPC admitted root=1 action=greeting.guard wait_us=7 continuation=false
+before
+RPC admitted root=2 action=greeting.test wait_us=2 continuation=true
+RPC root=2 parent=3 id=4 depth=2 from=info.echo to=greeting.echo code=-32008 elapsed_us=252 pending_at_entry=2 goroutines=23 wait_us=0
+RPC root=2 parent=2 id=3 depth=1 from=greeting.test to=info.echo code=-32008 elapsed_us=886 pending_at_entry=1 goroutines=21 wait_us=1
+PolyFramework\RpcError
+RPC admitted root=5 action=greeting.guard wait_us=2 continuation=true
+after

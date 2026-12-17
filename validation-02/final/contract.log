@@ -1,0 +1,15 @@
+201 {"query":["one","two"],"cookie":"fixture","form":"Mia","header":"test"} {'Content-Length': '71', 'Content-Type': 'application/json', 'Set-Cookie': 'proof=ok; Path=/; HttpOnly; SameSite=Lax', 'X-After': 'yes', 'X-Content-Type-Options': 'nosniff', 'X-Proof': 'handler', 'Date': 'Thu, 17 Dec 2026 14:42:40 GMT'}
+map 502 b'{"error":-32008}' 5.26
+object 200 b'{"answer":{"number":42}}' 3.73
+list 200 b'{"answer":[42]}' 3.32
+string 200 b'{"answer":"42"}' 3.25
+missing 502 b'{"error":-32601}' 3.0
+slow 502 b'{"error":-32002}' 34.41
+string 200 b'{"answer":"42"}' 4.2
+binary 200 b'\xffb\x00a' 4.02
+post 200
+
+real	0m2.626s
+user	0m1.031s
+sys	0m0.177s
+contract exit 0

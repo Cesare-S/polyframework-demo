@@ -1,0 +1,24 @@
+python3 reports/contention.py
+Congratulations! Your PolyFramework application loadtest is ready.
+Framework version 0.2.0
+
+  cd loadtest
+  poly dev
+  # Or use Docker
+  docker compose up --build
+
+Open http://127.0.0.1:8080 after startup.
+Multiple languages. One application.
+Started worker greeting (pid 46422)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | loadtest | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8097
+[200, 200, 200, 200]
+[200, 200, 200, 200]
+[200, 200, 200, 200]
+recovery 200
+
+real	0m5.133s
+user	0m0.319s
+sys	0m0.072s
+exit 0

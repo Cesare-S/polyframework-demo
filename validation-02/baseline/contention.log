@@ -1,0 +1,24 @@
+python3 reports/contention.py
+Congratulations! Your PolyFramework application loadtest is ready.
+Framework version 0.1.0
+
+  cd loadtest
+  poly dev
+  # Or use Docker
+  docker compose up --build
+
+Open http://127.0.0.1:8080 after startup.
+Multiple languages. One application.
+Started worker greeting (pid 30349)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.1.0 | loadtest | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8097
+[(503, b'Service Unavailable\n'), (503, b'Service Unavailable\n'), (503, b'Service Unavailable\n'), 200]
+[(503, b'Service Unavailable\n'), 200, (503, b'Service Unavailable\n'), (503, b'Service Unavailable\n')]
+[(503, b'Service Unavailable\n'), (503, b'Service Unavailable\n'), (503, b'Service Unavailable\n'), 200]
+recovery 200
+
+real	0m2.733s
+user	0m0.297s
+sys	0m0.074s
+exit 0

@@ -1,0 +1,18 @@
+name: val02-document-management
+services:
+  app:
+    platform: linux/amd64
+    build:
+      context: .
+      args:
+        LOCAL_UID: "${LOCAL_UID:-1000}"
+        LOCAL_GID: "${LOCAL_GID:-1000}"
+    init: true
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    ports:
+      - "127.0.0.1:8082:8082"
+    volumes:
+      - .:/app
+      - jobs:/app/storage/jobs
+volumes:
+  jobs:

@@ -1,0 +1,113 @@
+ Image val02-ecommerce-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 616B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.21kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/debian:trixie-slim
+#3 ...
+
+#4 [auth] library/debian:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/debian:trixie-slim
+#3 DONE 0.8s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 244B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 3.10kB 0.2s done
+#6 DONE 0.2s
+
+#7 [stage-0  1/12] FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+#7 resolve docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 0.3s done
+#7 DONE 0.3s
+
+#8 [stage-0  4/12] COPY .poly/LICENSE .poly/toon-go.txt .poly/go.txt /usr/local/share/licenses/poly/
+#8 CACHED
+
+#9 [stage-0 11/12] COPY routes routes
+#9 CACHED
+
+#10 [stage-0  7/12] COPY --chown=65534:65534 app app
+#10 CACHED
+
+#11 [stage-0  9/12] COPY --chown=65534:65534 storage storage
+#11 CACHED
+
+#12 [stage-0  2/12] RUN apt-get update && apt-get install -y --no-install-recommends php-cli php-sqlite3 python3 && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [stage-0  3/12] RUN --mount=type=bind,source=.poly,target=/bundle set -eu;     if [ -f /bundle/poly-linux ]; then         cp /bundle/poly-linux /usr/local/bin/poly;     else         apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*;         curl --proto '=https' --proto-redir '=https' -fsSL --retry 3           https://github.com/Cesare-S/PolyFramework-Releases/releases/download/v0.1.0/poly-linux-amd64 -o /usr/local/bin/poly;     fi;     echo 'e8b423d9fa24ee5c4ed3d8bed0271b2ad9ce865a4b0b60cd1f3c9662b0a47856  /usr/local/bin/poly' | sha256sum -c -;     chmod 755 /usr/local/bin/poly
+#13 CACHED
+
+#14 [stage-0  5/12] RUN test "$(poly --version)" = "poly 0.1.0"
+#14 CACHED
+
+#15 [stage-0  6/12] WORKDIR /app
+#15 CACHED
+
+#16 [stage-0  8/12] COPY config config
+#16 CACHED
+
+#17 [stage-0 10/12] COPY public public
+#17 CACHED
+
+#18 [stage-0 12/12] COPY poly.toon .
+#18 CACHED
+
+#19 exporting to image
+#19 exporting layers done
+#19 exporting manifest sha256:f3c71ff7f3837f85dd8611cc3eaa62e53b13dc1e2d89ce0bed6fc4dcd1730741 0.0s done
+#19 exporting config sha256:cfc1d683a3d5348391546b903f9c29745dbe0983f46a23f6e558cec75da3eb34 done
+#19 exporting attestation manifest sha256:6f97f61f90c6597dd9fa052609ef746b365840b7df2b052bf9cfbdf94b4c1863 0.0s done
+#19 exporting manifest list sha256:00f5d3eb63c13c63db8d00621126feca84a504f6bacadf2b5624fffa1f4993b5 0.0s done
+#19 naming to docker.io/library/val02-ecommerce-app:latest done
+#19 unpacking to docker.io/library/val02-ecommerce-app:latest 0.0s done
+#19 DONE 0.1s
+
+#20 resolving provenance for metadata file
+#20 DONE 0.0s
+ Image val02-ecommerce-app Built 
+ Network val02-ecommerce_default Creating 
+ Network val02-ecommerce_default Creating 
+ Network val02-ecommerce_default Created 
+ Network val02-ecommerce_default Created 
+ Container val02-ecommerce-app-1 Creating 
+ Container val02-ecommerce-app-1 Created 
+ Container val02-ecommerce-app-1 Starting 
+ Container val02-ecommerce-app-1 Started 
+NAME                    IMAGE                 COMMAND      SERVICE   CREATED         STATUS         PORTS
+val02-ecommerce-app-1   val02-ecommerce-app   "poly dev"   app       3 seconds ago   Up 2 seconds   127.0.0.1:8081->8081/tcp
+curl: (56) Recv failure: Connection reset by peer
+curl: (56) Recv failure: Connection reset by peer
+curl: (56) Recv failure: Connection reset by peer
+curl: (56) Recv failure: Connection reset by peer
+PASS ecommerce
+PASS /
+PASS /find/Camp
+PASS /find/è茶
+PASS /find/<em>
+PASS /quote/1x2,2x1
+PASS /quote/2x999
+PASS /suggestions
+PASS /sales
+404 /storage/.gitkeep
+404 /poly.toon
+404 /insights.private
+404 /config/seed.php
+app-1  | Started worker insights (pid 14)
+app-1  | Started worker site (pid 17)
+app-1  | PolyFramework 0.1.0 | app | development server ready. Press Ctrl+C to stop.
+app-1  | Listening on http://[::]:8081
+ Container val02-ecommerce-app-1 Stopping 
+ Container val02-ecommerce-app-1 Stopped 
+ Container val02-ecommerce-app-1 Removing 
+ Container val02-ecommerce-app-1 Removed 
+ Network val02-ecommerce_default Removing 
+ Network val02-ecommerce_default Removed 

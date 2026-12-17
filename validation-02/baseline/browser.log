@@ -1,0 +1,39 @@
+python3 reports/servers.py node /tmp/pfb/browser.mjs
+Started worker insights (pid 30129)
+Started worker site (pid 30131)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.1.0 | ecommerce | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8081
+ecommerce ready_ms 104.38
+Started worker insights (pid 30141)
+Started worker site (pid 30143)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.1.0 | document-management | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8082
+document-management ready_ms 190.72
+Started worker insights (pid 30153)
+Started worker site (pid 30155)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.1.0 | business-intelligence | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8083
+business-intelligence ready_ms 85.74
+PASS 390 8081 /
+PASS 390 8081 /suggestions
+PASS 390 8082 /
+PASS 390 8082 /preview/3
+PASS 390 8083 /
+PASS 390 8083 /report/1
+PASS 1280 8081 /
+PASS 1280 8081 /suggestions
+PASS 1280 8082 /
+PASS 1280 8082 /preview/3
+PASS 1280 8083 /
+PASS 1280 8083 /report/1
+business-intelligence exit 0
+document-management exit 0
+ecommerce exit 0
+
+real	0m6.660s
+user	0m6.028s
+sys	0m1.039s
+exit 0

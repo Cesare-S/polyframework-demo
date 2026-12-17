@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/workspaces/polyframework-demo/validation-02/tests/soak.py", line 53, in <module>
+  File "/home/codespace/.python/current/lib/python3.14/concurrent/futures/_base.py", line 639, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/codespace/.python/current/lib/python3.14/concurrent/futures/_base.py", line 311, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/home/codespace/.python/current/lib/python3.14/concurrent/futures/_base.py", line 450, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/home/codespace/.python/current/lib/python3.14/concurrent/futures/_base.py", line 395, in __get_result
+    raise self._exception
+  File "/home/codespace/.python/current/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/home/codespace/.python/current/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/workspaces/polyframework-demo/validation-02/tests/soak.py", line 12, in run
+    product=c.json('product',headers={**c.auth,'X-Admin':env['SHOP_ADMIN_SECRET']},
+            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   json=dict(name='Stress test',category='Outdoor',price=105,stock=5000))['id']
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspaces/polyframework-demo/validation-02/tests/support.py", line 32, in json
+    assert r.ok, (op,r.status_code,r.text[:100])
+           ^^^^
+AssertionError: ('product', 403, 'Denied')

@@ -1,0 +1,13 @@
+201 {"id":7}
+202 {"id":4,"job":"OWEP7MIDLX5R6KYQBN6QVX6FJS"}
+{'id': 'OWEP7MIDLX5R6KYQBN6QVX6FJS', 'state': 'succeeded', 'created_ms': 1797518385847, 'available_ms': 1797518385847, 'started_ms': 1797518385861, 'finished_ms': 1797518385868, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518385863, 'error': '', 'cancel_requested': False}
+{'digest': 'aef771c4008e402148240f9fe0a37d0ceedf697b3fd13256737838192f02f3e7', 'label': 'Order 4'}
+{"digest":"aef771c4008e402148240f9fe0a37d0ceedf697b3fd13256737838192f02f3e7","mime":"text/plain","name":"receipt.txt","output":"389a208c53c0a92fbe3ccb87c3d0d4e1dedb8a87c61e452575b7562c9eddad5d","total":8500} b'Order 4\n1 x Trail pack  8500 cents\nTotal EUR 85.00'
+202 [{"id":"EIOFFQC3DMFJ6SIYX247YAFTX4","label":"scan.pdf","digest":"6b396c9f640e8460b728b5b79faaecdfdbc4349f23023052cd265bc811012c61"}]
+{'id': 'EIOFFQC3DMFJ6SIYX247YAFTX4', 'state': 'succeeded', 'created_ms': 1797518388893, 'available_ms': 1797518388893, 'started_ms': 1797518388936, 'finished_ms': 1797518389236, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518389234, 'error': '', 'cancel_requested': False}
+{'digest': '6b396c9f640e8460b728b5b79faaecdfdbc4349f23023052cd265bc811012c61', 'label': 'scan.pdf'}
+{"category":"Finance","digest":"6b396c9f640e8460b728b5b79faaecdfdbc4349f23023052cd265bc811012c61","keywords":"invoice, total, eur","mime":"text/plain","name":"extracted.txt","output":"ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f","pages":1} b'Invoice 2026 Total EUR 450'
+202 [{"id":"IIENRTNP45LUEZYKASPIB7UW4S","label":"sales.csv","digest":"36c708de037abb549f7c3ee5694718296fee3e06eee1f0a1e56b3840ca28ba42"}]
+{'id': 'IIENRTNP45LUEZYKASPIB7UW4S', 'state': 'succeeded', 'created_ms': 1797518390883, 'available_ms': 1797518390883, 'started_ms': 1797518390899, 'finished_ms': 1797518390902, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518390900, 'error': '', 'cancel_requested': False}
+{'digest': '36c708de037abb549f7c3ee5694718296fee3e06eee1f0a1e56b3840ca28ba42', 'label': 'sales.csv'}
+{"average":14453.39,"count":28,"digest":"36c708de037abb549f7c3ee5694718296fee3e06eee1f0a1e56b3840ca28ba42","forecast":12510,"mime":"text/csv","name":"daily.csv","output":"fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04","passes":1,"spread":15526.96,"total":"404695"} b'day,cents,anomaly\n2026-02-01,10110,0\n2026-02-02,10210,0\n2026-02-03,10310,0\n2026-02-04,10410,0\n2026-0'

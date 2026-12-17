@@ -1,0 +1,17 @@
+held lock 504 Gateway Timeout
+ 2.009777487000065
+ledger before retry [{'ref': 'committed', 'sale': 4, 'receipt': '{"id":4,"lines":[{"id":1,"name":"Trail pack","qty":1,"cents":8500}]}', 'job': None}] []
+retry {'id': 4, 'job': 'V4NYRULAEBG7HURKVT46D6KGW3'} {'id': 'V4NYRULAEBG7HURKVT46D6KGW3', 'state': 'succeeded', 'created_ms': 1797518610149, 'available_ms': 1797518610149, 'started_ms': 1797518610179, 'finished_ms': 1797518610187, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518610183, 'error': '', 'cancel_requested': False}
+ledger after retry [{'ref': 'committed', 'sale': 4, 'receipt': '{"id":4,"lines":[{"id":1,"name":"Trail pack","qty":1,"cents":8500}]}', 'job': 'V4NYRULAEBG7HURKVT46D6KGW3'}] [{'id': 'V4NYRULAEBG7HURKVT46D6KGW3', 'owner': 1, 'label': 'Order 4', 'digest': 'aef771c4008e402148240f9fe0a37d0ceedf697b3fd13256737838192f02f3e7'}]
+stock 27
+jobs settled ['Job settled id=PL5PAAX5PF3K54AABTCQCL6LPM state=succeeded run_us=4131 publish_us=1949', 'Job settled id=V4NYRULAEBG7HURKVT46D6KGW3 state=succeeded run_us=6690 publish_us=5498']
+Traceback (most recent call last):
+  File "/workspaces/polyframework-demo/validation-02/tests/uncertain.py", line 24, in <module>
+    assert len(settled)==1, 'Duplicate job for one committed purchase'
+           ^^^^^^^^^^^^^^^
+AssertionError: Duplicate job for one committed purchase
+
+real	0m5.025s
+user	0m1.043s
+sys	0m0.215s
+uncertain exit 1

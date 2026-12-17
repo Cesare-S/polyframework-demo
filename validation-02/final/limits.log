@@ -1,0 +1,19 @@
+preflight 405 None
+rejected 401
+rejected 403
+rejected 401
+invalid batch 1 0 422 Invalid input
+invalid batch 1 789 422 Invalid input
+invalid batch 2 789 422 Invalid input
+invalid batch 9 789 422 Invalid input
+invalid batch 1 5000001 422 Invalid input
+invalid batch 1 20000000 422 Invalid input
+name '../test.pdf' 422 Invalid input
+name 'a\\b.pdf' 422 Invalid input
+name 'valid.pdf' 202 [{"id":"FAAQGUOCJQN5O3NIH3GVXUDO7Y","label":"valid.pdf","digest":"3ee62f8c582deb8155ebbe4b22f4117acc7a66631a851f9d12f9363574d72fb6"}]
+PASS access and file boundaries {'processes': 9, 'fd': 66, 'rss': 332718080, 'cpu': 1.3800000000000001, 'disk': 7368704}
+
+real	0m3.971s
+user	0m1.750s
+sys	0m0.391s
+limits exit 0

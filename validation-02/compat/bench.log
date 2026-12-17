@@ -1,0 +1,66 @@
+python3 -u reports/bench.py
+create_ms 42.494
+create_ms 36.894
+create_ms 54.636
+Started worker insights (pid 32963)
+Started worker site (pid 32964)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | ecommerce | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8081
+ecommerce ready_ms 147.52
+ecommerce exit 0
+Started worker insights (pid 32978)
+Started worker site (pid 32982)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | document-management | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8082
+document-management ready_ms 358.01
+document-management exit 0
+Started worker insights (pid 32991)
+Started worker site (pid 32993)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | business-intelligence | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8083
+business-intelligence ready_ms 147.65
+business-intelligence exit 0
+Started worker insights (pid 33004)
+Started worker site (pid 33005)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | ecommerce | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8081
+ecommerce ready_ms 124.95
+Started worker insights (pid 33015)
+Started worker site (pid 33022)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | document-management | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8082
+document-management ready_ms 281.06
+Started worker insights (pid 33031)
+Started worker site (pid 33034)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | business-intelligence | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8083
+business-intelligence ready_ms 147.83
+|8081 /|1|100|0.851|1.539|2.309|970.9|0|53.5|77.7|
+|8081 /|4|100|2.638|5.506|8.236|1312.1|0|55.6|65.6|
+|8081 /sales|1|100|0.935|1.947|2.677|874.3|0|56.5|69.9|
+|8081 /sales|4|100|3.503|6.459|7.136|987.6|0|56.8|69.1|
+|8081 /find/ + 8192 B|1|50|1.387|4.212|5.557|545.3|0|57.0|43.6|
+|8081 /find/ + 8192 B|4|50|3.456|8.205|9.707|1010.6|0|57.2|40.4|
+|8082 /preview/1|1|30|2.238|4.938|5.233|368.4|0|86.2|73.7|
+|8082 /preview/1|4|30|6.903|11.857|12.17|484.7|0|86.7|80.8|
+|8082 /preview/3|1|10|94.492|105.137|105.137|10.5|0|136.5|97.8|
+|8082 /preview/3|4|10|493.708|557.008|557.008|7.7|0|178.4|84.6|
+|8083 /report/1|1|100|1.622|3.056|3.604|520.8|0|56.5|57.3|
+|8083 /report/1|4|100|6.409|10.577|13.333|561.9|0|57.6|56.2|
+business-intelligence exit 0
+document-management exit 0
+ecommerce exit 0
+rows 100 ms [0.789, 0.401, 0.544, 0.36, 0.429] median 0.429
+rows 10000 ms [34.383, 40.782, 59.764, 43.67, 59.401] median 43.67
+rows 100000 ms [512.919, 571.014, 469.027, 419.39, 361.983] median 469.027
+
+real	0m8.320s
+user	0m6.719s
+sys	0m1.213s
+exit 0

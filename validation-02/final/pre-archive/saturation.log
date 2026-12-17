@@ -1,0 +1,21 @@
+config 0 {'processes': 5, 'fd': 36, 'rss': 103464960, 'cpu': 0.65, 'disk': 73728}
+0 1 67.1 29.67 Counter({('order', 202): 8, ('ping', 200): 4, ('/sales', 200): 4}) effects after error [] missing [] stock 4992 saved 8 lines (8, 136) post 200
+0 4 103.9 45.09 Counter({('order', 202): 8, ('ping', 200): 4, ('/sales', 200): 4}) effects after error [] missing [] stock 4984 saved 16 lines (16, 272) post 200
+0 12 110.8 148.96 Counter({('order', 202): 7, ('/sales', 200): 6, ('ping', 200): 5, ('order', 503): 5, ('ping', 503): 1}) effects after error [] missing [] stock 4977 saved 23 lines (23, 391) post 200
+0 32 179.7 173.23 Counter({('order', 503): 19, ('/sales', 200): 15, ('order', 202): 13, ('ping', 200): 8, ('ping', 503): 8, ('/sales', 503): 1}) effects after error [] missing [] stock 4964 saved 36 lines (36, 612) post 200
+0 64 281.6 173.56 Counter({('order', 503): 49, ('/sales', 200): 21, ('ping', 503): 19, ('order', 202): 15, ('ping', 200): 13, ('/sales', 503): 11}) effects after error [] missing [] stock 4949 saved 51 lines (51, 867) post 200
+jobs Counter({'succeeded': 51}) {'processes': 5, 'fd': 36, 'rss': 113106944, 'cpu': 1.47, 'disk': 274432}
+config 4 {'processes': 9, 'fd': 64, 'rss': 192647168, 'cpu': 0.7000000000000001, 'disk': 73728}
+4 1 93.2 22.38 Counter({('order', 202): 8, ('ping', 200): 4, ('/sales', 200): 4}) effects after error [] missing [] stock 4992 saved 8 lines (8, 136) post 200
+4 4 57.4 150.89 Counter({('order', 202): 8, ('ping', 200): 4, ('/sales', 200): 4}) effects after error [] missing [] stock 4984 saved 16 lines (16, 272) post 200
+4 12 127.1 102.37 Counter({('order', 202): 10, ('ping', 200): 6, ('/sales', 200): 6, ('order', 503): 2}) effects after error [] missing [] stock 4974 saved 26 lines (26, 442) post 200
+4 32 155.2 198.13 Counter({('order', 202): 16, ('/sales', 200): 16, ('order', 503): 16, ('ping', 200): 9, ('ping', 503): 7}) effects after error [] missing [] stock 4958 saved 42 lines (42, 714) post 200
+4 64 175.3 201.16 Counter({('order', 503): 33, ('order', 202): 31, ('/sales', 200): 30, ('ping', 200): 16, ('ping', 503): 16, ('/sales', 503): 2}) effects after error [] missing [] stock 4927 saved 73 lines (73, 1241) post 200
+jobs Counter({'succeeded': 73}) {'processes': 9, 'fd': 64, 'rss': 207212544, 'cpu': 1.7700000000000002, 'disk': 331776}
+config 8 {'processes': 17, 'fd': 120, 'rss': 371433472, 'cpu': 0.94, 'disk': 73728}
+8 1 91.8 19.61 Counter({('order', 202): 8, ('ping', 200): 4, ('/sales', 200): 4}) effects after error [] missing [] stock 4992 saved 8 lines (8, 136) post 200
+8 4 109.4 72.08 Counter({('order', 202): 8, ('ping', 200): 4, ('/sales', 200): 4}) effects after error [] missing [] stock 4984 saved 16 lines (16, 272) post 200
+8 12 90.4 162.78 Counter({('order', 202): 12, ('ping', 200): 6, ('/sales', 200): 6}) effects after error [] missing [] stock 4972 saved 28 lines (28, 476) post 200
+8 32 151.3 253.2 Counter({('order', 202): 17, ('/sales', 200): 16, ('order', 503): 15, ('ping', 503): 9, ('ping', 200): 7}) effects after error [] missing [] stock 4955 saved 45 lines (45, 765) post 200
+8 64 142.7 327.71 Counter({('order', 503): 33, ('/sales', 200): 32, ('order', 202): 31, ('ping', 200): 17, ('ping', 503): 15}) effects after error [] missing [] stock 4924 saved 76 lines (76, 1292) post 200
+jobs Counter({'succeeded': 76}) {'processes': 17, 'fd': 120, 'rss': 394592256, 'cpu': 2.0400000000000005, 'disk': 348160}

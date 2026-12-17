@@ -1,0 +1,13 @@
+second owner 1
+pending {'id': 'UG2QI56MODIAXEPK54YDVIV5ZW', 'state': 'queued', 'created_ms': 1797518771173, 'available_ms': 1797518776173, 'started_ms': 0, 'finished_ms': 0, 'attempt': 0, 'progress': None, 'progress_ms': 0, 'error': '', 'cancel_requested': False}
+cancel {'id': 'UG2QI56MODIAXEPK54YDVIV5ZW', 'state': 'cancelled', 'created_ms': 1797518771173, 'available_ms': 1797518776173, 'started_ms': 0, 'finished_ms': 1797518771207, 'attempt': 0, 'progress': None, 'progress_ms': 0, 'error': '', 'cancel_requested': True}
+cancel terminal {'id': 'UG2QI56MODIAXEPK54YDVIV5ZW', 'state': 'cancelled', 'created_ms': 1797518771173, 'available_ms': 1797518776173, 'started_ms': 0, 'finished_ms': 1797518771207, 'attempt': 0, 'progress': None, 'progress_ms': 0, 'error': '', 'cancel_requested': True}
+accepted {'id': 'RIPUK7RB24QHVRKFQHJPGVESJ6', 'state': 'queued', 'created_ms': 1797518771219, 'available_ms': 1797518776219, 'started_ms': 0, 'finished_ms': 0, 'attempt': 0, 'progress': None, 'progress_ms': 0, 'error': '', 'cancel_requested': False}
+processor poll None
+restart UTC seconds 1797518779.7399995
+after {'id': 'RIPUK7RB24QHVRKFQHJPGVESJ6', 'state': 'succeeded', 'created_ms': 1797518771219, 'available_ms': 1797518776219, 'started_ms': 1797518776252, 'finished_ms': 1797518776282, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518776253, 'error': '', 'cancel_requested': False}
+
+real	0m15.668s
+user	0m3.344s
+sys	0m0.670s
+processor exit 0

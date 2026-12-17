@@ -1,0 +1,3 @@
+PASS 9081 receipt.txt []
+PASS 9082 extracted.txt []
+PASS 9083 daily.csv []

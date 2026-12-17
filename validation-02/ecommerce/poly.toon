@@ -1,0 +1,14 @@
+version: 1
+web:
+  rpc: true
+  rpc_pool: true
+  rpc_instances:
+    site: 4
+    insights: 4
+  jobs:
+    concurrency: 2
+  address: "127.0.0.1:8081"
+workers:
+  site[2]: php,app/controllers/php/site.php
+  insights[2]: python3,app/controllers/python/insights.py
+callers:

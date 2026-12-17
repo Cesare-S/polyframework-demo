@@ -1,0 +1,918 @@
+python3 -u reports/bench.py
+create_ms 55.074
+create_ms 32.526
+create_ms 43.972
+Started worker insights (pid 46516)
+Started worker insights (pid 46518)
+Started worker insights (pid 46520)
+Started worker insights (pid 46528)
+Started worker site (pid 46530)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46532)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46535)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46537)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | ecommerce | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8081
+RPC admitted root=1 action=site.catalog wait_us=10 continuation=false
+ecommerce ready_ms 702.6
+ecommerce exit 0
+Started worker insights (pid 46547)
+Started worker insights (pid 46567)
+Started worker insights (pid 46582)
+Started worker insights (pid 46590)
+Started worker site (pid 46596)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46598)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46600)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46602)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | document-management | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8082
+RPC admitted root=1 action=site.library wait_us=9 continuation=false
+document-management ready_ms 1533.79
+document-management exit 0
+Started worker insights (pid 46613)
+Started worker insights (pid 46615)
+Started worker insights (pid 46617)
+Started worker insights (pid 46620)
+Started worker site (pid 46621)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46623)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46626)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46627)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | business-intelligence | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8083
+RPC admitted root=1 action=site.datasets wait_us=9 continuation=false
+business-intelligence ready_ms 429.19
+business-intelligence exit 0
+Started worker insights (pid 46637)
+Started worker insights (pid 46640)
+Started worker insights (pid 46642)
+Started worker insights (pid 46644)
+Started worker site (pid 46649)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46651)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46653)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46658)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | ecommerce | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8081
+RPC admitted root=1 action=site.catalog wait_us=10 continuation=false
+ecommerce ready_ms 519.31
+Started worker insights (pid 46668)
+Started worker insights (pid 46670)
+Started worker insights (pid 46672)
+Started worker insights (pid 46675)
+Started worker site (pid 46677)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46679)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46681)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46683)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | document-management | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8082
+RPC admitted root=1 action=site.library wait_us=10 continuation=false
+document-management ready_ms 1256.29
+Started worker insights (pid 46693)
+Started worker insights (pid 46695)
+Started worker insights (pid 46697)
+Started worker insights (pid 46699)
+Started worker site (pid 46702)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46705)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46706)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 46709)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | business-intelligence | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8083
+RPC admitted root=1 action=site.datasets wait_us=15 continuation=false
+business-intelligence ready_ms 511.65
+RPC admitted root=2 action=site.catalog wait_us=11 continuation=false
+RPC admitted root=3 action=site.catalog wait_us=15 continuation=false
+RPC admitted root=4 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=5 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=6 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=7 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=8 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=9 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=10 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=11 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=12 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=13 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=14 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=15 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=16 action=site.catalog wait_us=18 continuation=false
+RPC admitted root=17 action=site.catalog wait_us=17 continuation=false
+RPC admitted root=18 action=site.catalog wait_us=21 continuation=false
+RPC admitted root=19 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=20 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=21 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=22 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=23 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=24 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=25 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=26 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=27 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=28 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=29 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=30 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=31 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=32 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=33 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=34 action=site.catalog wait_us=18 continuation=false
+RPC admitted root=35 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=36 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=37 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=38 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=39 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=40 action=site.catalog wait_us=13 continuation=false
+RPC admitted root=41 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=42 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=43 action=site.catalog wait_us=18 continuation=false
+RPC admitted root=44 action=site.catalog wait_us=14 continuation=false
+RPC admitted root=45 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=46 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=47 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=48 action=site.catalog wait_us=19 continuation=false
+RPC admitted root=49 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=50 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=51 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=52 action=site.catalog wait_us=14 continuation=false
+RPC admitted root=53 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=54 action=site.catalog wait_us=18 continuation=false
+RPC admitted root=55 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=56 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=57 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=58 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=59 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=60 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=61 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=62 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=63 action=site.catalog wait_us=25 continuation=false
+RPC admitted root=64 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=65 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=66 action=site.catalog wait_us=12 continuation=false
+RPC admitted root=67 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=68 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=69 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=70 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=71 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=72 action=site.catalog wait_us=12 continuation=false
+RPC admitted root=73 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=74 action=site.catalog wait_us=10 continuation=false
+RPC admitted root=75 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=76 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=77 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=78 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=79 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=80 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=81 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=82 action=site.catalog wait_us=14 continuation=false
+RPC admitted root=83 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=84 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=85 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=86 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=87 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=88 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=89 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=90 action=site.catalog wait_us=19 continuation=false
+RPC admitted root=91 action=site.catalog wait_us=18 continuation=false
+RPC admitted root=92 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=93 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=94 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=95 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=96 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=97 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=98 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=99 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=100 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=101 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=102 action=site.catalog wait_us=6 continuation=false
+|8081 /|1|100|1.257|5.059|8.504|496.6|0|188.2|29.8|
+RPC admitted root=103 action=site.catalog wait_us=19 continuation=false
+RPC admitted root=104 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=105 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=106 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=107 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=108 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=109 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=110 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=111 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=112 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=113 action=site.catalog wait_us=3 continuation=false
+RPC admitted root=114 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=115 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=116 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=117 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=118 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=119 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=120 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=121 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=122 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=123 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=124 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=125 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=126 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=127 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=128 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=129 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=130 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=131 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=132 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=133 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=134 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=135 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=136 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=137 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=138 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=139 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=140 action=site.catalog wait_us=8 continuation=false
+RPC admitted root=141 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=142 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=143 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=144 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=145 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=146 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=147 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=148 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=149 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=150 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=151 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=152 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=153 action=site.catalog wait_us=14 continuation=false
+RPC admitted root=154 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=155 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=156 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=157 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=158 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=159 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=160 action=site.catalog wait_us=13 continuation=false
+RPC admitted root=161 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=162 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=163 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=164 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=165 action=site.catalog wait_us=10 continuation=false
+RPC admitted root=166 action=site.catalog wait_us=14 continuation=false
+RPC admitted root=167 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=168 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=169 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=170 action=site.catalog wait_us=3 continuation=false
+RPC admitted root=171 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=172 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=173 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=174 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=175 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=176 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=177 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=178 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=179 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=180 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=181 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=182 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=183 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=184 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=185 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=186 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=187 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=188 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=189 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=190 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=191 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=192 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=193 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=194 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=195 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=196 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=197 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=198 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=199 action=site.catalog wait_us=13 continuation=false
+RPC admitted root=200 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=201 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=202 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=203 action=site.catalog wait_us=4 continuation=false
+|8081 /|4|100|4.507|9.904|13.486|733.3|0|193.2|51.3|
+RPC admitted root=204 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=205 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=206 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=207 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=208 action=insights.sales wait_us=13 continuation=false
+RPC admitted root=209 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=210 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=211 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=212 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=213 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=214 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=215 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=216 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=217 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=218 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=219 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=220 action=insights.sales wait_us=42 continuation=false
+RPC admitted root=221 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=222 action=insights.sales wait_us=25 continuation=false
+RPC admitted root=223 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=224 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=225 action=insights.sales wait_us=29 continuation=false
+RPC admitted root=226 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=227 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=228 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=229 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=230 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=231 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=232 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=233 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=234 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=235 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=236 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=237 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=238 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=239 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=240 action=insights.sales wait_us=24 continuation=false
+RPC admitted root=241 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=242 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=243 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=244 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=245 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=246 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=247 action=insights.sales wait_us=12 continuation=false
+RPC admitted root=248 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=249 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=250 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=251 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=252 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=253 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=254 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=255 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=256 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=257 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=258 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=259 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=260 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=261 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=262 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=263 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=264 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=265 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=266 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=267 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=268 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=269 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=270 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=271 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=272 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=273 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=274 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=275 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=276 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=277 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=278 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=279 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=280 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=281 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=282 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=283 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=284 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=285 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=286 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=287 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=288 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=289 action=insights.sales wait_us=8 continuation=false
+RPC admitted root=290 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=291 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=292 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=293 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=294 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=295 action=insights.sales wait_us=20 continuation=false
+RPC admitted root=296 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=297 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=298 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=299 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=300 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=301 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=302 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=303 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=304 action=insights.sales wait_us=5 continuation=false
+|8081 /sales|1|100|3.959|8.518|9.749|218.8|0|195.4|21.9|
+RPC admitted root=305 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=306 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=307 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=308 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=309 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=310 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=311 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=312 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=313 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=314 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=315 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=316 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=317 action=insights.sales wait_us=16 continuation=false
+RPC admitted root=318 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=319 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=320 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=321 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=322 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=323 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=324 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=325 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=326 action=insights.sales wait_us=3 continuation=false
+RPC admitted root=327 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=328 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=329 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=330 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=331 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=332 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=333 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=334 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=335 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=336 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=337 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=338 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=339 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=340 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=341 action=insights.sales wait_us=3 continuation=false
+RPC admitted root=342 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=343 action=insights.sales wait_us=8 continuation=false
+RPC admitted root=344 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=345 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=346 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=347 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=348 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=349 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=350 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=351 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=352 action=insights.sales wait_us=3 continuation=false
+RPC admitted root=353 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=354 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=355 action=insights.sales wait_us=15 continuation=false
+RPC admitted root=356 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=357 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=358 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=359 action=insights.sales wait_us=3 continuation=false
+RPC admitted root=360 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=361 action=insights.sales wait_us=24 continuation=false
+RPC admitted root=362 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=363 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=364 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=365 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=366 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=367 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=368 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=369 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=370 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=371 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=372 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=373 action=insights.sales wait_us=8 continuation=false
+RPC admitted root=374 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=375 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=376 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=377 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=378 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=379 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=380 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=381 action=insights.sales wait_us=13 continuation=false
+RPC admitted root=382 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=383 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=384 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=385 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=386 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=387 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=388 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=389 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=390 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=391 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=392 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=393 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=394 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=395 action=insights.sales wait_us=6 continuation=false
+RPC admitted root=396 action=insights.sales wait_us=7 continuation=false
+RPC admitted root=397 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=398 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=399 action=insights.sales wait_us=8 continuation=false
+RPC admitted root=400 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=401 action=insights.sales wait_us=4 continuation=false
+RPC admitted root=402 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=403 action=insights.sales wait_us=8 continuation=false
+RPC admitted root=404 action=insights.sales wait_us=5 continuation=false
+RPC admitted root=405 action=insights.sales wait_us=4 continuation=false
+|8081 /sales|4|100|5.087|9.974|13.204|680.9|0|196.6|47.7|
+RPC admitted root=406 action=site.catalog wait_us=8 continuation=false
+RPC admitted root=407 action=site.catalog wait_us=8 continuation=false
+RPC admitted root=408 action=site.catalog wait_us=8 continuation=false
+RPC admitted root=409 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=410 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=411 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=412 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=413 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=414 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=415 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=416 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=417 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=418 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=419 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=420 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=421 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=422 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=423 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=424 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=425 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=426 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=427 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=428 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=429 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=430 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=431 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=432 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=433 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=434 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=435 action=site.catalog wait_us=8 continuation=false
+RPC admitted root=436 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=437 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=438 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=439 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=440 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=441 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=442 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=443 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=444 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=445 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=446 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=447 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=448 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=449 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=450 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=451 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=452 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=453 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=454 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=455 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=456 action=site.catalog wait_us=7 continuation=false
+|8081 /find/ + 8192 B|1|50|1.387|4.424|5.896|460.9|0|196.6|46.1|
+RPC admitted root=457 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=458 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=459 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=460 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=461 action=site.catalog wait_us=8 continuation=false
+RPC admitted root=462 action=site.catalog wait_us=254 continuation=false
+RPC admitted root=463 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=464 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=465 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=466 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=467 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=468 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=469 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=470 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=471 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=472 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=473 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=474 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=475 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=476 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=477 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=478 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=479 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=480 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=481 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=482 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=483 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=484 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=485 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=486 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=487 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=488 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=489 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=490 action=site.catalog wait_us=3 continuation=false
+RPC admitted root=491 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=492 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=493 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=494 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=495 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=496 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=497 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=498 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=499 action=site.catalog wait_us=7 continuation=false
+RPC admitted root=500 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=501 action=site.catalog wait_us=3 continuation=false
+RPC admitted root=502 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=503 action=site.catalog wait_us=6 continuation=false
+RPC admitted root=504 action=site.catalog wait_us=4 continuation=false
+RPC admitted root=505 action=site.catalog wait_us=5 continuation=false
+RPC admitted root=506 action=site.catalog wait_us=18 continuation=false
+RPC admitted root=507 action=site.catalog wait_us=7 continuation=false
+|8081 /find/ + 8192 B|4|50|4.292|8.05|8.916|759.5|0|196.8|45.6|
+RPC admitted root=2 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=3 action=insights.preview wait_us=7 continuation=false
+RPC admitted root=4 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=5 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=6 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=7 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=8 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=9 action=insights.preview wait_us=16 continuation=false
+RPC admitted root=10 action=insights.preview wait_us=8 continuation=false
+RPC admitted root=11 action=insights.preview wait_us=22 continuation=false
+RPC admitted root=12 action=insights.preview wait_us=17 continuation=false
+RPC admitted root=13 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=14 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=15 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=16 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=17 action=insights.preview wait_us=9 continuation=false
+RPC admitted root=18 action=insights.preview wait_us=20 continuation=false
+RPC admitted root=19 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=20 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=21 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=22 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=23 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=24 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=25 action=insights.preview wait_us=27 continuation=false
+RPC admitted root=26 action=insights.preview wait_us=7 continuation=false
+RPC admitted root=27 action=insights.preview wait_us=7 continuation=false
+RPC admitted root=28 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=29 action=insights.preview wait_us=15 continuation=false
+RPC admitted root=30 action=insights.preview wait_us=7 continuation=false
+RPC admitted root=31 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=32 action=insights.preview wait_us=5 continuation=false
+|8082 /preview/1|1|30|7.2|13.919|20.467|119.7|0|316.4|35.9|
+RPC admitted root=33 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=34 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=35 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=36 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=37 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=38 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=39 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=40 action=insights.preview wait_us=7 continuation=false
+RPC admitted root=41 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=42 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=43 action=insights.preview wait_us=7 continuation=false
+RPC admitted root=44 action=insights.preview wait_us=7 continuation=false
+RPC admitted root=45 action=insights.preview wait_us=15 continuation=false
+RPC admitted root=46 action=insights.preview wait_us=15 continuation=false
+RPC admitted root=47 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=48 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=50 action=insights.preview wait_us=13 continuation=false
+RPC admitted root=49 action=insights.preview wait_us=20 continuation=false
+RPC admitted root=51 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=52 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=53 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=54 action=insights.preview wait_us=4 continuation=false
+RPC admitted root=55 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=56 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=57 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=58 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=59 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=60 action=insights.preview wait_us=5 continuation=false
+RPC admitted root=61 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=62 action=insights.preview wait_us=3 continuation=false
+RPC admitted root=63 action=insights.preview wait_us=6 continuation=false
+|8082 /preview/1|4|30|11.636|55.207|56.414|251.8|0|326.8|92.3|
+RPC admitted root=64 action=insights.preview wait_us=8 continuation=false
+RPC admitted root=65 action=insights.preview wait_us=8 continuation=false
+RPC admitted root=66 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=67 action=insights.preview wait_us=7 continuation=false
+RPC admitted root=68 action=insights.preview wait_us=7 continuation=false
+RPC admitted root=69 action=insights.preview wait_us=8 continuation=false
+RPC admitted root=70 action=insights.preview wait_us=7 continuation=false
+RPC admitted root=71 action=insights.preview wait_us=8 continuation=false
+RPC admitted root=72 action=insights.preview wait_us=7 continuation=false
+RPC admitted root=73 action=insights.preview wait_us=21 continuation=false
+RPC admitted root=74 action=insights.preview wait_us=6 continuation=false
+|8082 /preview/3|1|10|166.142|247.746|247.746|5.7|0|376.3|76.0|
+RPC admitted root=75 action=insights.preview wait_us=21 continuation=false
+RPC admitted root=76 action=insights.preview wait_us=8 continuation=false
+RPC admitted root=77 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=78 action=insights.preview wait_us=6 continuation=false
+RPC admitted root=79 action=insights.preview wait_us=20 continuation=false
+RPC admitted root=80 action=insights.preview wait_us=9 continuation=false
+RPC admitted root=81 action=insights.preview wait_us=16 continuation=false
+RPC admitted root=82 action=insights.preview wait_us=9 continuation=false
+RPC admitted root=83 action=insights.preview wait_us=7 continuation=false
+RPC admitted root=84 action=insights.preview wait_us=8 continuation=false
+RPC admitted root=85 action=insights.preview wait_us=18 continuation=false
+|8082 /preview/3|4|10|412.126|579.396|579.396|9.0|0|450.0|123.1|
+RPC admitted root=2 action=insights.report wait_us=7 continuation=false
+RPC admitted root=3 action=insights.report wait_us=5 continuation=false
+RPC admitted root=4 action=insights.report wait_us=6 continuation=false
+RPC admitted root=5 action=insights.report wait_us=6 continuation=false
+RPC admitted root=6 action=insights.report wait_us=5 continuation=false
+RPC admitted root=7 action=insights.report wait_us=4 continuation=false
+RPC admitted root=8 action=insights.report wait_us=5 continuation=false
+RPC admitted root=9 action=insights.report wait_us=26 continuation=false
+RPC admitted root=10 action=insights.report wait_us=5 continuation=false
+RPC admitted root=11 action=insights.report wait_us=5 continuation=false
+RPC admitted root=12 action=insights.report wait_us=5 continuation=false
+RPC admitted root=13 action=insights.report wait_us=5 continuation=false
+RPC admitted root=14 action=insights.report wait_us=5 continuation=false
+RPC admitted root=15 action=insights.report wait_us=5 continuation=false
+RPC admitted root=16 action=insights.report wait_us=5 continuation=false
+RPC admitted root=17 action=insights.report wait_us=5 continuation=false
+RPC admitted root=18 action=insights.report wait_us=5 continuation=false
+RPC admitted root=19 action=insights.report wait_us=5 continuation=false
+RPC admitted root=20 action=insights.report wait_us=4 continuation=false
+RPC admitted root=21 action=insights.report wait_us=5 continuation=false
+RPC admitted root=22 action=insights.report wait_us=5 continuation=false
+RPC admitted root=23 action=insights.report wait_us=5 continuation=false
+RPC admitted root=24 action=insights.report wait_us=5 continuation=false
+RPC admitted root=25 action=insights.report wait_us=5 continuation=false
+RPC admitted root=26 action=insights.report wait_us=5 continuation=false
+RPC admitted root=27 action=insights.report wait_us=5 continuation=false
+RPC admitted root=28 action=insights.report wait_us=5 continuation=false
+RPC admitted root=29 action=insights.report wait_us=19 continuation=false
+RPC admitted root=30 action=insights.report wait_us=5 continuation=false
+RPC admitted root=31 action=insights.report wait_us=5 continuation=false
+RPC admitted root=32 action=insights.report wait_us=4 continuation=false
+RPC admitted root=33 action=insights.report wait_us=4 continuation=false
+RPC admitted root=34 action=insights.report wait_us=4 continuation=false
+RPC admitted root=35 action=insights.report wait_us=5 continuation=false
+RPC admitted root=36 action=insights.report wait_us=5 continuation=false
+RPC admitted root=37 action=insights.report wait_us=5 continuation=false
+RPC admitted root=38 action=insights.report wait_us=5 continuation=false
+RPC admitted root=39 action=insights.report wait_us=4 continuation=false
+RPC admitted root=40 action=insights.report wait_us=12 continuation=false
+RPC admitted root=41 action=insights.report wait_us=5 continuation=false
+RPC admitted root=42 action=insights.report wait_us=4 continuation=false
+RPC admitted root=43 action=insights.report wait_us=5 continuation=false
+RPC admitted root=44 action=insights.report wait_us=26 continuation=false
+RPC admitted root=45 action=insights.report wait_us=5 continuation=false
+RPC admitted root=46 action=insights.report wait_us=5 continuation=false
+RPC admitted root=47 action=insights.report wait_us=4 continuation=false
+RPC admitted root=48 action=insights.report wait_us=16 continuation=false
+RPC admitted root=49 action=insights.report wait_us=5 continuation=false
+RPC admitted root=50 action=insights.report wait_us=6 continuation=false
+RPC admitted root=51 action=insights.report wait_us=14 continuation=false
+RPC admitted root=52 action=insights.report wait_us=5 continuation=false
+RPC admitted root=53 action=insights.report wait_us=6 continuation=false
+RPC admitted root=54 action=insights.report wait_us=5 continuation=false
+RPC admitted root=55 action=insights.report wait_us=5 continuation=false
+RPC admitted root=56 action=insights.report wait_us=5 continuation=false
+RPC admitted root=57 action=insights.report wait_us=5 continuation=false
+RPC admitted root=58 action=insights.report wait_us=6 continuation=false
+RPC admitted root=59 action=insights.report wait_us=5 continuation=false
+RPC admitted root=60 action=insights.report wait_us=12 continuation=false
+RPC admitted root=61 action=insights.report wait_us=4 continuation=false
+RPC admitted root=62 action=insights.report wait_us=5 continuation=false
+RPC admitted root=63 action=insights.report wait_us=6 continuation=false
+RPC admitted root=64 action=insights.report wait_us=4 continuation=false
+RPC admitted root=65 action=insights.report wait_us=4 continuation=false
+RPC admitted root=66 action=insights.report wait_us=4 continuation=false
+RPC admitted root=67 action=insights.report wait_us=20 continuation=false
+RPC admitted root=68 action=insights.report wait_us=5 continuation=false
+RPC admitted root=69 action=insights.report wait_us=6 continuation=false
+RPC admitted root=70 action=insights.report wait_us=4 continuation=false
+RPC admitted root=71 action=insights.report wait_us=12 continuation=false
+RPC admitted root=72 action=insights.report wait_us=5 continuation=false
+RPC admitted root=73 action=insights.report wait_us=5 continuation=false
+RPC admitted root=74 action=insights.report wait_us=5 continuation=false
+RPC admitted root=75 action=insights.report wait_us=5 continuation=false
+RPC admitted root=76 action=insights.report wait_us=17 continuation=false
+RPC admitted root=77 action=insights.report wait_us=5 continuation=false
+RPC admitted root=78 action=insights.report wait_us=7 continuation=false
+RPC admitted root=79 action=insights.report wait_us=5 continuation=false
+RPC admitted root=80 action=insights.report wait_us=16 continuation=false
+RPC admitted root=81 action=insights.report wait_us=17 continuation=false
+RPC admitted root=82 action=insights.report wait_us=5 continuation=false
+RPC admitted root=83 action=insights.report wait_us=5 continuation=false
+RPC admitted root=84 action=insights.report wait_us=5 continuation=false
+RPC admitted root=85 action=insights.report wait_us=5 continuation=false
+RPC admitted root=86 action=insights.report wait_us=5 continuation=false
+RPC admitted root=87 action=insights.report wait_us=4 continuation=false
+RPC admitted root=88 action=insights.report wait_us=5 continuation=false
+RPC admitted root=89 action=insights.report wait_us=5 continuation=false
+RPC admitted root=90 action=insights.report wait_us=4 continuation=false
+RPC admitted root=91 action=insights.report wait_us=5 continuation=false
+RPC admitted root=92 action=insights.report wait_us=6 continuation=false
+RPC admitted root=93 action=insights.report wait_us=18 continuation=false
+RPC admitted root=94 action=insights.report wait_us=54 continuation=false
+RPC admitted root=95 action=insights.report wait_us=11 continuation=false
+RPC admitted root=96 action=insights.report wait_us=6 continuation=false
+RPC admitted root=97 action=insights.report wait_us=6 continuation=false
+RPC admitted root=98 action=insights.report wait_us=5 continuation=false
+RPC admitted root=99 action=insights.report wait_us=5 continuation=false
+RPC admitted root=100 action=insights.report wait_us=6 continuation=false
+RPC admitted root=101 action=insights.report wait_us=5 continuation=false
+RPC admitted root=102 action=insights.report wait_us=4 continuation=false
+|8083 /report/1|1|100|1.722|3.83|4.459|447.4|0|191.9|53.7|
+RPC admitted root=103 action=insights.report wait_us=6 continuation=false
+RPC admitted root=104 action=insights.report wait_us=6 continuation=false
+RPC admitted root=105 action=insights.report wait_us=5 continuation=false
+RPC admitted root=106 action=insights.report wait_us=4 continuation=false
+RPC admitted root=107 action=insights.report wait_us=4 continuation=false
+RPC admitted root=108 action=insights.report wait_us=5 continuation=false
+RPC admitted root=109 action=insights.report wait_us=5 continuation=false
+RPC admitted root=110 action=insights.report wait_us=5 continuation=false
+RPC admitted root=111 action=insights.report wait_us=7 continuation=false
+RPC admitted root=112 action=insights.report wait_us=5 continuation=false
+RPC admitted root=113 action=insights.report wait_us=5 continuation=false
+RPC admitted root=114 action=insights.report wait_us=18 continuation=false
+RPC admitted root=115 action=insights.report wait_us=7 continuation=false
+RPC admitted root=116 action=insights.report wait_us=5 continuation=false
+RPC admitted root=117 action=insights.report wait_us=4 continuation=false
+RPC admitted root=118 action=insights.report wait_us=5 continuation=false
+RPC admitted root=119 action=insights.report wait_us=4 continuation=false
+RPC admitted root=120 action=insights.report wait_us=4 continuation=false
+RPC admitted root=121 action=insights.report wait_us=6 continuation=false
+RPC admitted root=122 action=insights.report wait_us=5 continuation=false
+RPC admitted root=123 action=insights.report wait_us=5 continuation=false
+RPC admitted root=124 action=insights.report wait_us=5 continuation=false
+RPC admitted root=125 action=insights.report wait_us=4 continuation=false
+RPC admitted root=126 action=insights.report wait_us=4 continuation=false
+RPC admitted root=127 action=insights.report wait_us=5 continuation=false
+RPC admitted root=128 action=insights.report wait_us=6 continuation=false
+RPC admitted root=129 action=insights.report wait_us=5 continuation=false
+RPC admitted root=130 action=insights.report wait_us=5 continuation=false
+RPC admitted root=131 action=insights.report wait_us=5 continuation=false
+RPC admitted root=132 action=insights.report wait_us=4 continuation=false
+RPC admitted root=133 action=insights.report wait_us=5 continuation=false
+RPC admitted root=134 action=insights.report wait_us=4 continuation=false
+RPC admitted root=135 action=insights.report wait_us=4 continuation=false
+RPC admitted root=136 action=insights.report wait_us=5 continuation=false
+RPC admitted root=137 action=insights.report wait_us=5 continuation=false
+RPC admitted root=138 action=insights.report wait_us=5 continuation=false
+RPC admitted root=139 action=insights.report wait_us=6 continuation=false
+RPC admitted root=140 action=insights.report wait_us=11 continuation=false
+RPC admitted root=141 action=insights.report wait_us=5 continuation=false
+RPC admitted root=142 action=insights.report wait_us=6 continuation=false
+RPC admitted root=143 action=insights.report wait_us=5 continuation=false
+RPC admitted root=144 action=insights.report wait_us=4 continuation=false
+RPC admitted root=145 action=insights.report wait_us=4 continuation=false
+RPC admitted root=146 action=insights.report wait_us=4 continuation=false
+RPC admitted root=147 action=insights.report wait_us=5 continuation=false
+RPC admitted root=148 action=insights.report wait_us=4 continuation=false
+RPC admitted root=149 action=insights.report wait_us=6 continuation=false
+RPC admitted root=150 action=insights.report wait_us=5 continuation=false
+RPC admitted root=151 action=insights.report wait_us=4 continuation=false
+RPC admitted root=152 action=insights.report wait_us=5 continuation=false
+RPC admitted root=153 action=insights.report wait_us=5 continuation=false
+RPC admitted root=154 action=insights.report wait_us=4 continuation=false
+RPC admitted root=155 action=insights.report wait_us=5 continuation=false
+RPC admitted root=156 action=insights.report wait_us=14 continuation=false
+RPC admitted root=157 action=insights.report wait_us=4 continuation=false
+RPC admitted root=158 action=insights.report wait_us=5 continuation=false
+RPC admitted root=159 action=insights.report wait_us=5 continuation=false
+RPC admitted root=160 action=insights.report wait_us=10 continuation=false
+RPC admitted root=161 action=insights.report wait_us=6 continuation=false
+RPC admitted root=162 action=insights.report wait_us=6 continuation=false
+RPC admitted root=163 action=insights.report wait_us=5 continuation=false
+RPC admitted root=164 action=insights.report wait_us=5 continuation=false
+RPC admitted root=165 action=insights.report wait_us=5 continuation=false
+RPC admitted root=166 action=insights.report wait_us=6 continuation=false
+RPC admitted root=167 action=insights.report wait_us=5 continuation=false
+RPC admitted root=168 action=insights.report wait_us=5 continuation=false
+RPC admitted root=169 action=insights.report wait_us=5 continuation=false
+RPC admitted root=170 action=insights.report wait_us=4 continuation=false
+RPC admitted root=171 action=insights.report wait_us=6 continuation=false
+RPC admitted root=172 action=insights.report wait_us=4 continuation=false
+RPC admitted root=173 action=insights.report wait_us=7 continuation=false
+RPC admitted root=174 action=insights.report wait_us=5 continuation=false
+RPC admitted root=175 action=insights.report wait_us=5 continuation=false
+RPC admitted root=176 action=insights.report wait_us=5 continuation=false
+RPC admitted root=177 action=insights.report wait_us=4 continuation=false
+RPC admitted root=178 action=insights.report wait_us=5 continuation=false
+RPC admitted root=179 action=insights.report wait_us=4 continuation=false
+RPC admitted root=180 action=insights.report wait_us=4 continuation=false
+RPC admitted root=181 action=insights.report wait_us=16 continuation=false
+RPC admitted root=182 action=insights.report wait_us=6 continuation=false
+RPC admitted root=183 action=insights.report wait_us=5 continuation=false
+RPC admitted root=184 action=insights.report wait_us=5 continuation=false
+RPC admitted root=185 action=insights.report wait_us=8 continuation=false
+RPC admitted root=186 action=insights.report wait_us=5 continuation=false
+RPC admitted root=187 action=insights.report wait_us=4 continuation=false
+RPC admitted root=188 action=insights.report wait_us=5 continuation=false
+RPC admitted root=189 action=insights.report wait_us=6 continuation=false
+RPC admitted root=190 action=insights.report wait_us=4 continuation=false
+RPC admitted root=191 action=insights.report wait_us=5 continuation=false
+RPC admitted root=192 action=insights.report wait_us=5 continuation=false
+RPC admitted root=193 action=insights.report wait_us=5 continuation=false
+RPC admitted root=194 action=insights.report wait_us=5 continuation=false
+RPC admitted root=195 action=insights.report wait_us=4 continuation=false
+RPC admitted root=196 action=insights.report wait_us=15 continuation=false
+RPC admitted root=197 action=insights.report wait_us=4 continuation=false
+RPC admitted root=198 action=insights.report wait_us=5 continuation=false
+RPC admitted root=199 action=insights.report wait_us=5 continuation=false
+RPC admitted root=200 action=insights.report wait_us=5 continuation=false
+RPC admitted root=201 action=insights.report wait_us=5 continuation=false
+RPC admitted root=202 action=insights.report wait_us=6 continuation=false
+RPC admitted root=203 action=insights.report wait_us=6 continuation=false
+|8083 /report/1|4|100|5.196|8.482|11.103|662.9|0|195.2|66.3|
+business-intelligence exit 0
+document-management exit 0
+ecommerce exit 0
+rows 100 ms [1.265, 0.87, 0.804, 0.755, 0.777] median 0.804
+rows 10000 ms [62.93, 76.664, 82.503, 60.927, 85.684] median 76.664
+rows 100000 ms [965.788, 681.462, 750.888, 807.962, 735.337] median 750.888
+
+real	0m16.243s
+user	0m10.584s
+sys	0m1.936s
+exit 0

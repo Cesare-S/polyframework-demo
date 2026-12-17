@@ -1,0 +1,111 @@
+ Image val02-business-intelligence-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 664B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.35kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/debian:trixie-slim
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 278B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 3.21kB 0.1s done
+#5 DONE 0.1s
+
+#6 [stage-0  1/14] FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+#6 resolve docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 0.1s done
+#6 DONE 0.1s
+
+#7 [stage-0 12/14] COPY public public
+#7 CACHED
+
+#8 [stage-0  9/14] COPY --chown=65534:65534 app app
+#8 CACHED
+
+#9 [stage-0  5/14] RUN test "$(poly --version)" = "poly 0.1.0"
+#9 CACHED
+
+#10 [stage-0  6/14] WORKDIR /app
+#10 CACHED
+
+#11 [stage-0 11/14] COPY --chown=65534:65534 storage storage
+#11 CACHED
+
+#12 [stage-0  2/14] RUN apt-get update && apt-get install -y --no-install-recommends php-cli php-sqlite3 python3 python3-venv && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [stage-0 10/14] COPY config config
+#13 CACHED
+
+#14 [stage-0  3/14] RUN --mount=type=bind,source=.poly,target=/bundle set -eu;     if [ -f /bundle/poly-linux ]; then         cp /bundle/poly-linux /usr/local/bin/poly;     else         apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*;         curl --proto '=https' --proto-redir '=https' -fsSL --retry 3           https://github.com/Cesare-S/PolyFramework-Releases/releases/download/v0.1.0/poly-linux-amd64 -o /usr/local/bin/poly;     fi;     echo 'e8b423d9fa24ee5c4ed3d8bed0271b2ad9ce865a4b0b60cd1f3c9662b0a47856  /usr/local/bin/poly' | sha256sum -c -;     chmod 755 /usr/local/bin/poly
+#14 CACHED
+
+#15 [stage-0 13/14] COPY routes routes
+#15 CACHED
+
+#16 [stage-0  7/14] COPY requirements.txt .
+#16 CACHED
+
+#17 [stage-0  8/14] RUN python3 -m venv /opt/env && /opt/env/bin/pip install -r requirements.txt
+#17 CACHED
+
+#18 [stage-0  4/14] COPY .poly/LICENSE .poly/toon-go.txt .poly/go.txt /usr/local/share/licenses/poly/
+#18 CACHED
+
+#19 [stage-0 14/14] COPY poly.toon .
+#19 CACHED
+
+#20 exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:bc74494a4c892dde60aa698ee8fc20eb61b1a4cbb168fd4e30fc9591413ee3f3 0.0s done
+#20 exporting config sha256:86ffbf526f1e1e03f6e1c38b375d05cc15af4efb57b26877a80cc21132b0f10e 0.0s done
+#20 exporting attestation manifest sha256:88e42a043a0e152abe78715affc3d6a14bc136423d9b65b59b37c19a8e99ff81
+#20 exporting attestation manifest sha256:88e42a043a0e152abe78715affc3d6a14bc136423d9b65b59b37c19a8e99ff81 0.1s done
+#20 exporting manifest list sha256:b6359d9f20de02a393b645cc4e4bb27c925027e674d6b88eb067650fa6992e0a 0.0s done
+#20 naming to docker.io/library/val02-business-intelligence-app:latest
+#20 naming to docker.io/library/val02-business-intelligence-app:latest 0.0s done
+#20 unpacking to docker.io/library/val02-business-intelligence-app:latest done
+#20 DONE 0.4s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image val02-business-intelligence-app Built 
+ Network val02-business-intelligence_default Creating 
+ Network val02-business-intelligence_default Creating 
+ Network val02-business-intelligence_default Created 
+ Network val02-business-intelligence_default Created 
+ Container val02-business-intelligence-app-1 Creating 
+ Container val02-business-intelligence-app-1 Created 
+ Container val02-business-intelligence-app-1 Starting 
+ Container val02-business-intelligence-app-1 Started 
+NAME                                IMAGE                             COMMAND      SERVICE   CREATED         STATUS         PORTS
+val02-business-intelligence-app-1   val02-business-intelligence-app   "poly dev"   app       3 seconds ago   Up 2 seconds   127.0.0.1:8083->8083/tcp
+curl: (52) Empty reply from server
+PASS business-intelligence
+PASS /
+PASS /history
+PASS /report/1
+PASS /report/2
+PASS /report/1/2026-02-01/2026-02-01/retail
+PASS /report/1/bad/date/all
+PASS /report/99
+404 /storage/.gitkeep
+404 /poly.toon
+404 /insights.private
+404 /config/seed.php
+app-1  | Started worker insights (pid 14)
+app-1  | Started worker site (pid 16)
+app-1  | PolyFramework 0.1.0 | app | development server ready. Press Ctrl+C to stop.
+app-1  | Listening on http://[::]:8083
+ Container val02-business-intelligence-app-1 Stopping 
+ Container val02-business-intelligence-app-1 Stopped 
+ Container val02-business-intelligence-app-1 Removing 
+ Container val02-business-intelligence-app-1 Removed 
+ Network val02-business-intelligence_default Removing 
+ Network val02-business-intelligence_default Removed 

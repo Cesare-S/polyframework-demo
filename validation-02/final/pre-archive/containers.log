@@ -1,0 +1,428 @@
+ecommerce proof-94c40aaa 1797518173.1125827
+ Image proof-94c40aaa-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 640B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.36kB done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/debian:trixie-slim
+#3 ...
+
+#4 [auth] library/debian:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/debian:trixie-slim
+#3 DONE 1.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 260B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 DONE 0.0s
+
+#7 [stage-0  1/13] FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+#7 resolve docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 0.1s done
+#7 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 17.51kB 0.4s done
+#6 DONE 0.5s
+
+#8 [stage-0  2/13] RUN apt-get update && apt-get install -y --no-install-recommends php-cli php-sqlite3 python3 && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [stage-0  3/13] RUN --mount=type=bind,source=.poly,target=/bundle set -eu;     if [ -f /bundle/poly-linux ]; then         cp /bundle/poly-linux /usr/local/bin/poly;     else         apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*;         curl --proto '=https' --proto-redir '=https' -fsSL --retry 3           https://github.com/Cesare-S/PolyFramework-Releases/releases/download/v0.2.0/poly-linux-amd64 -o /usr/local/bin/poly;     fi;     echo 'f777317ae1988db503c7f876bddbe11cde59fc85465d9390355ea1b02faf5413  /usr/local/bin/poly' | sha256sum -c -;     chmod 755 /usr/local/bin/poly
+#9 CACHED
+
+#10 [stage-0  4/13] COPY .poly/LICENSE .poly/toon-go.txt .poly/go.txt .poly/jobs.txt /usr/local/share/licenses/poly/
+#10 CACHED
+
+#11 [stage-0  5/13] RUN test "$(poly --version)" = "poly 0.2.0"
+#11 CACHED
+
+#12 [stage-0  6/13] WORKDIR /app
+#12 CACHED
+
+#13 [stage-0  7/13] COPY --chown=65534:65534 app app
+#13 DONE 1.6s
+
+#14 [stage-0  8/13] COPY config config
+#14 DONE 0.1s
+
+#15 [stage-0  9/13] COPY --chown=65534:65534 storage storage
+#15 DONE 0.1s
+
+#16 [stage-0 10/13] COPY public public
+#16 DONE 0.1s
+
+#17 [stage-0 11/13] COPY routes routes
+#17 DONE 0.1s
+
+#18 [stage-0 12/13] COPY poly.toon .
+#18 DONE 0.1s
+
+#19 [stage-0 13/13] RUN mkdir -p storage/jobs && chown "1000:1000" storage/jobs && chmod 700 storage/jobs
+#19 DONE 2.4s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 0.6s done
+#20 exporting manifest sha256:ab51c0cb184a0aab3478c4b133d161e52ae86bf793c9dd27041730e354b82887 0.0s done
+#20 exporting config sha256:833c8d34adbc7b9809143398e854d3f68ec557ee46f30e013ddfc5d1d3e4f39d 0.0s done
+#20 exporting attestation manifest sha256:9c5452732ca1ad42b892964619434f7d9845f9d6ead167cf6e28c2c44a3b33d2 done
+#20 exporting manifest list sha256:1f4b4a96f1b6d27d352d01ceb4b9f47779669a7f6023e96ae0efd91c851a910e 0.0s done
+#20 naming to docker.io/library/proof-94c40aaa-app:latest done
+#20 unpacking to docker.io/library/proof-94c40aaa-app:latest
+#20 unpacking to docker.io/library/proof-94c40aaa-app:latest 0.3s done
+#20 DONE 1.1s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image proof-94c40aaa-app Built 
+ Network proof-94c40aaa_default Creating 
+ Network proof-94c40aaa_default Creating 
+ Volume proof-94c40aaa_jobs Creating 
+ Volume proof-94c40aaa_jobs Creating 
+ Volume proof-94c40aaa_jobs Created 
+ Volume proof-94c40aaa_jobs Created 
+ Network proof-94c40aaa_default Created 
+ Network proof-94c40aaa_default Created 
+ Container proof-94c40aaa-app-1 Creating 
+ Container proof-94c40aaa-app-1 Created 
+ Container proof-94c40aaa-app-1 Starting 
+ Container proof-94c40aaa-app-1 Started 
+poly 0.2.0
+PASS /
+PASS /find/Camp
+PASS /find/è茶
+PASS /find/<em>
+PASS /quote/1x2,2x1
+PASS /quote/2x999
+PASS /suggestions
+PASS /sales
+404 /storage/.gitkeep
+404 /poly.toon
+404 /insights.private
+404 /config/seed.php
+{'id': 'KDHLTDTAR3DKZLSRI2EL3YUVQD', 'state': 'succeeded', 'created_ms': 1797518187084, 'available_ms': 1797518187084, 'started_ms': 1797518187111, 'finished_ms': 1797518187120, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518187115, 'error': '', 'cancel_requested': False}
+ Container proof-94c40aaa-app-1 Restarting 
+ Container proof-94c40aaa-app-1 Started 
+ecommerce ('restart',) KDHLTDTAR3DKZLSRI2EL3YUVQD 389a208c53c0a92fbe3ccb87c3d0d4e1dedb8a87c61e452575b7562c9eddad5d verified 1797518188.6778777
+ Container proof-94c40aaa-app-1 Recreate 
+ Container proof-94c40aaa-app-1 Recreated 
+ Container proof-94c40aaa-app-1 Starting 
+ Container proof-94c40aaa-app-1 Started 
+ecommerce ('up', '-d', '--force-recreate') KDHLTDTAR3DKZLSRI2EL3YUVQD 389a208c53c0a92fbe3ccb87c3d0d4e1dedb8a87c61e452575b7562c9eddad5d verified 1797518190.5904539
+app-1  | Started worker insights (pid 14)
+app-1  | Started worker insights (pid 16)
+app-1  | Started worker insights (pid 18)
+app-1  | Started worker insights (pid 20)
+app-1  | Started worker site (pid 22)
+app-1  | Started worker site (pid 24)
+app-1  | Started worker site (pid 26)
+app-1  | Started worker site (pid 29)
+app-1  | PolyFramework 0.2.0 | app | development server ready. Press Ctrl+C to stop.
+app-1  | Listening on http://[::]:8081
+app-1  | RPC admitted root=1 action=site.catalog wait_us=12 continuation=false
+app-1  | RPC admitted root=2 action=site.guard wait_us=21 continuation=false
+app-1  | RPC admitted root=3 action=site.api wait_us=2 continuation=true
+app-1  | RPC admitted root=6 action=site.guard wait_us=2 continuation=true
+app-1  | RPC admitted root=7 action=site.guard wait_us=7 continuation=false
+app-1  | RPC admitted root=8 action=site.api wait_us=2 continuation=true
+app-1  | RPC admitted root=11 action=site.guard wait_us=2 continuation=true
+ Container proof-94c40aaa-app-1 Stopping 
+ Container proof-94c40aaa-app-1 Stopped 
+ Container proof-94c40aaa-app-1 Removing 
+ Container proof-94c40aaa-app-1 Removed 
+ Network proof-94c40aaa_default Removing 
+ Volume proof-94c40aaa_jobs Removing 
+ Volume proof-94c40aaa_jobs Removed 
+ Network proof-94c40aaa_default Removed 
+document-management proof-6d695178 1797518191.690812
+ Image proof-6d695178-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 660B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.50kB 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/debian:trixie-slim
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 278B 0.0s done
+#4 DONE 0.0s
+
+#5 [stage-0  1/15] FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+#5 resolve docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 13.13kB 0.1s done
+#6 DONE 0.1s
+
+#7 [stage-0  3/15] RUN --mount=type=bind,source=.poly,target=/bundle set -eu;     if [ -f /bundle/poly-linux ]; then         cp /bundle/poly-linux /usr/local/bin/poly;     else         apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*;         curl --proto '=https' --proto-redir '=https' -fsSL --retry 3           https://github.com/Cesare-S/PolyFramework-Releases/releases/download/v0.2.0/poly-linux-amd64 -o /usr/local/bin/poly;     fi;     echo 'f777317ae1988db503c7f876bddbe11cde59fc85465d9390355ea1b02faf5413  /usr/local/bin/poly' | sha256sum -c -;     chmod 755 /usr/local/bin/poly
+#7 CACHED
+
+#8 [stage-0  4/15] COPY .poly/LICENSE .poly/toon-go.txt .poly/go.txt .poly/jobs.txt /usr/local/share/licenses/poly/
+#8 CACHED
+
+#9 [stage-0  6/15] WORKDIR /app
+#9 CACHED
+
+#10 [stage-0  7/15] COPY requirements.txt .
+#10 CACHED
+
+#11 [stage-0  2/15] RUN apt-get update && apt-get install -y --no-install-recommends php-cli php-sqlite3 python3 python3-venv && rm -rf /var/lib/apt/lists/*
+#11 CACHED
+
+#12 [stage-0  5/15] RUN test "$(poly --version)" = "poly 0.2.0"
+#12 CACHED
+
+#13 [stage-0  8/15] RUN python3 -m venv /opt/env && /opt/env/bin/pip install -r requirements.txt
+#13 CACHED
+
+#14 [stage-0  9/15] COPY --chown=65534:65534 app app
+#14 DONE 0.1s
+
+#15 [stage-0 10/15] COPY config config
+#15 DONE 0.1s
+
+#16 [stage-0 11/15] COPY --chown=65534:65534 storage storage
+#16 DONE 0.2s
+
+#17 [stage-0 12/15] COPY public public
+#17 DONE 0.0s
+
+#18 [stage-0 13/15] COPY routes routes
+#18 DONE 0.1s
+
+#19 [stage-0 14/15] COPY poly.toon .
+#19 DONE 0.1s
+
+#20 [stage-0 15/15] RUN mkdir -p storage/jobs && chown "1000:1000" storage/jobs && chmod 700 storage/jobs
+#20 DONE 0.5s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 0.6s done
+#21 exporting manifest sha256:da4b798f2fc2181100771af9b6fa5827a077453861af0c3665691318412e48db
+#21 exporting manifest sha256:da4b798f2fc2181100771af9b6fa5827a077453861af0c3665691318412e48db 0.0s done
+#21 exporting config sha256:98858e9a92c53d0e7464bb54dc58885fa4cbe7a4447094f1319615b2d2f16301 0.0s done
+#21 exporting attestation manifest sha256:38dbd4514ffd32cb1558b835eebda386077e0f6f8c10d29a9d5b720ac622e6f1 0.0s done
+#21 exporting manifest list sha256:6d8a94a603230e15333961b6f38039489bbe4e3a350df6e83a016d8076b205f8 0.0s done
+#21 naming to docker.io/library/proof-6d695178-app:latest done
+#21 unpacking to docker.io/library/proof-6d695178-app:latest
+#21 unpacking to docker.io/library/proof-6d695178-app:latest 0.2s done
+#21 DONE 0.9s
+
+#22 resolving provenance for metadata file
+#22 DONE 0.0s
+ Image proof-6d695178-app Built 
+ Network proof-6d695178_default Creating 
+ Network proof-6d695178_default Creating 
+ Volume proof-6d695178_jobs Creating 
+ Volume proof-6d695178_jobs Creating 
+ Volume proof-6d695178_jobs Created 
+ Volume proof-6d695178_jobs Created 
+ Network proof-6d695178_default Created 
+ Network proof-6d695178_default Created 
+ Container proof-6d695178-app-1 Creating 
+ Container proof-6d695178-app-1 Created 
+ Container proof-6d695178-app-1 Starting 
+ Container proof-6d695178-app-1 Started 
+poly 0.2.0
+PASS /
+PASS /search/450
+PASS /overview
+PASS /preview/1
+PASS /preview/2
+PASS /preview/3
+PASS /preview/999
+404 /storage/.gitkeep
+404 /poly.toon
+404 /insights.private
+404 /config/seed.php
+{'id': 'TDCJYCHMOZJWT7W5TPM6WBMZYX', 'state': 'succeeded', 'created_ms': 1797518200031, 'available_ms': 1797518200031, 'started_ms': 1797518200099, 'finished_ms': 1797518200260, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518200257, 'error': '', 'cancel_requested': False}
+ Container proof-6d695178-app-1 Restarting 
+ Container proof-6d695178-app-1 Started 
+document-management ('restart',) TDCJYCHMOZJWT7W5TPM6WBMZYX ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f verified 1797518202.2542949
+ Container proof-6d695178-app-1 Recreate 
+ Container proof-6d695178-app-1 Recreated 
+ Container proof-6d695178-app-1 Starting 
+ Container proof-6d695178-app-1 Started 
+document-management ('up', '-d', '--force-recreate') TDCJYCHMOZJWT7W5TPM6WBMZYX ce1397b2405a166f45b87ddc5340c47e79d2cbae82aa673414700d2c7a68070f verified 1797518205.7888174
+app-1  | Started worker insights (pid 15)
+app-1  | Started worker insights (pid 16)
+app-1  | Started worker insights (pid 18)
+app-1  | Started worker insights (pid 20)
+app-1  | Started worker site (pid 22)
+app-1  | Started worker site (pid 24)
+app-1  | Started worker site (pid 26)
+app-1  | Started worker site (pid 28)
+app-1  | PolyFramework 0.2.0 | app | development server ready. Press Ctrl+C to stop.
+app-1  | Listening on http://[::]:8082
+app-1  | RPC admitted root=1 action=site.library wait_us=9 continuation=false
+app-1  | RPC admitted root=2 action=site.guard wait_us=5 continuation=false
+app-1  | RPC admitted root=3 action=site.api wait_us=2 continuation=true
+app-1  | RPC admitted root=6 action=site.guard wait_us=2 continuation=true
+app-1  | RPC admitted root=7 action=site.guard wait_us=4 continuation=false
+app-1  | RPC admitted root=8 action=site.api wait_us=2 continuation=true
+app-1  | RPC admitted root=11 action=site.guard wait_us=2 continuation=true
+ Container proof-6d695178-app-1 Stopping 
+ Container proof-6d695178-app-1 Stopped 
+ Container proof-6d695178-app-1 Removing 
+ Container proof-6d695178-app-1 Removed 
+ Volume proof-6d695178_jobs Removing 
+ Network proof-6d695178_default Removing 
+ Volume proof-6d695178_jobs Removed 
+ Network proof-6d695178_default Removed 
+business-intelligence proof-3cfa4b1d 1797518206.6236422
+ Image proof-3cfa4b1d-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 664B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.50kB 0.1s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/debian:trixie-slim
+#3 DONE 0.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 278B done
+#4 DONE 0.0s
+
+#5 [stage-0  1/15] FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+#5 resolve docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 13.37kB 0.1s done
+#6 DONE 0.1s
+
+#7 [stage-0  4/15] COPY .poly/LICENSE .poly/toon-go.txt .poly/go.txt .poly/jobs.txt /usr/local/share/licenses/poly/
+#7 CACHED
+
+#8 [stage-0  6/15] WORKDIR /app
+#8 CACHED
+
+#9 [stage-0  2/15] RUN apt-get update && apt-get install -y --no-install-recommends php-cli php-sqlite3 python3 python3-venv && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+
+#10 [stage-0  3/15] RUN --mount=type=bind,source=.poly,target=/bundle set -eu;     if [ -f /bundle/poly-linux ]; then         cp /bundle/poly-linux /usr/local/bin/poly;     else         apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*;         curl --proto '=https' --proto-redir '=https' -fsSL --retry 3           https://github.com/Cesare-S/PolyFramework-Releases/releases/download/v0.2.0/poly-linux-amd64 -o /usr/local/bin/poly;     fi;     echo 'f777317ae1988db503c7f876bddbe11cde59fc85465d9390355ea1b02faf5413  /usr/local/bin/poly' | sha256sum -c -;     chmod 755 /usr/local/bin/poly
+#10 CACHED
+
+#11 [stage-0  5/15] RUN test "$(poly --version)" = "poly 0.2.0"
+#11 CACHED
+
+#12 [stage-0  7/15] COPY requirements.txt .
+#12 CACHED
+
+#13 [stage-0  8/15] RUN python3 -m venv /opt/env && /opt/env/bin/pip install -r requirements.txt
+#13 CACHED
+
+#14 [stage-0  9/15] COPY --chown=65534:65534 app app
+#14 DONE 0.2s
+
+#15 [stage-0 10/15] COPY config config
+#15 DONE 0.0s
+
+#16 [stage-0 11/15] COPY --chown=65534:65534 storage storage
+#16 DONE 0.0s
+
+#17 [stage-0 12/15] COPY public public
+#17 DONE 0.1s
+
+#18 [stage-0 13/15] COPY routes routes
+#18 DONE 0.0s
+
+#19 [stage-0 14/15] COPY poly.toon .
+#19 DONE 0.0s
+
+#20 [stage-0 15/15] RUN mkdir -p storage/jobs && chown "1000:1000" storage/jobs && chmod 700 storage/jobs
+#20 DONE 0.5s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 0.5s done
+#21 exporting manifest sha256:38e1f3a4739609a94f5e9b14ac900403a90e8476d5ad0c4e23510ba33910b460 0.0s done
+#21 exporting config sha256:f9ea3b1559e92f9f03279918450b319b842af6e8c1a92069828417e7d2eb248f 0.0s done
+#21 exporting attestation manifest sha256:2e549b7ad70e5c61bece7d77b0be23235db4db6903a1d2e42d6511c26bc796c7 0.0s done
+#21 exporting manifest list sha256:54d5e6434ec89086bd2bdf587525ef9045b92e0e6a2fa7598450072e998211a0 0.0s done
+#21 naming to docker.io/library/proof-3cfa4b1d-app:latest done
+#21 unpacking to docker.io/library/proof-3cfa4b1d-app:latest 0.1s done
+#21 DONE 0.7s
+
+#22 resolving provenance for metadata file
+#22 DONE 0.0s
+ Image proof-3cfa4b1d-app Built 
+ Network proof-3cfa4b1d_default Creating 
+ Network proof-3cfa4b1d_default Creating 
+ Volume proof-3cfa4b1d_jobs Creating 
+ Volume proof-3cfa4b1d_jobs Creating 
+ Volume proof-3cfa4b1d_jobs Created 
+ Volume proof-3cfa4b1d_jobs Created 
+ Network proof-3cfa4b1d_default Created 
+ Network proof-3cfa4b1d_default Created 
+ Container proof-3cfa4b1d-app-1 Creating 
+ Container proof-3cfa4b1d-app-1 Created 
+ Container proof-3cfa4b1d-app-1 Starting 
+ Container proof-3cfa4b1d-app-1 Started 
+poly 0.2.0
+PASS /
+PASS /history
+PASS /report/1
+PASS /report/2
+PASS /report/1/2026-02-01/2026-02-01/retail
+PASS /report/1/bad/date/all
+PASS /report/99
+404 /storage/.gitkeep
+404 /poly.toon
+404 /insights.private
+404 /config/seed.php
+{'id': '3WAR5C4FVKG6737DN4M4NOKYI5', 'state': 'succeeded', 'created_ms': 1797518213252, 'available_ms': 1797518213252, 'started_ms': 1797518213286, 'finished_ms': 1797518214552, 'attempt': 1, 'progress': 99, 'progress_ms': 1797518214547, 'error': '', 'cancel_requested': False}
+ Container proof-3cfa4b1d-app-1 Restarting 
+ Container proof-3cfa4b1d-app-1 Started 
+business-intelligence ('restart',) 3WAR5C4FVKG6737DN4M4NOKYI5 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04 verified 1797518216.5050173
+ Container proof-3cfa4b1d-app-1 Recreate 
+ Container proof-3cfa4b1d-app-1 Recreated 
+ Container proof-3cfa4b1d-app-1 Starting 
+ Container proof-3cfa4b1d-app-1 Started 
+business-intelligence ('up', '-d', '--force-recreate') 3WAR5C4FVKG6737DN4M4NOKYI5 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04 verified 1797518219.562565
+app-1  | Started worker insights (pid 14)
+app-1  | Started worker insights (pid 16)
+app-1  | Started worker insights (pid 18)
+app-1  | Started worker insights (pid 20)
+app-1  | Started worker site (pid 22)
+app-1  | Started worker site (pid 24)
+app-1  | Started worker site (pid 26)
+app-1  | Started worker site (pid 28)
+app-1  | PolyFramework 0.2.0 | app | development server ready. Press Ctrl+C to stop.
+app-1  | Listening on http://[::]:8083
+app-1  | RPC admitted root=1 action=site.datasets wait_us=15 continuation=false
+app-1  | RPC admitted root=2 action=site.guard wait_us=7 continuation=false
+app-1  | RPC admitted root=3 action=site.api wait_us=2 continuation=true
+app-1  | RPC admitted root=6 action=site.guard wait_us=28 continuation=true
+app-1  | RPC admitted root=7 action=site.guard wait_us=7 continuation=false
+app-1  | RPC admitted root=8 action=site.api wait_us=2 continuation=true
+app-1  | RPC admitted root=11 action=site.guard wait_us=2 continuation=true
+ Container proof-3cfa4b1d-app-1 Stopping 
+ Container proof-3cfa4b1d-app-1 Stopped 
+ Container proof-3cfa4b1d-app-1 Removing 
+ Container proof-3cfa4b1d-app-1 Removed 
+ Volume proof-3cfa4b1d_jobs Removing 
+ Network proof-3cfa4b1d_default Removing 
+ Volume proof-3cfa4b1d_jobs Removed 
+ Network proof-3cfa4b1d_default Removed 
+
+real	0m48.631s
+user	0m2.635s
+sys	0m1.024s

@@ -1,0 +1,530 @@
+# PolyFramework — Seconda validazione applicativa indipendente
+
+## Obiettivo
+
+Agisci come uno sviluppatore software esterno che utilizza PolyFramework per realizzare applicazioni reali.
+
+In questo repository hai precedentemente sviluppato tre applicazioni indipendenti:
+
+- E-commerce.
+- Gestionale documentale.
+- Business Intelligence.
+
+Durante lo sviluppo hai individuato problemi, limitazioni, funzionalità mancanti, difficoltà operative e workaround, documentandoli nei report precedenti.
+
+Nel frattempo è stata pubblicata una nuova versione ufficiale di PolyFramework.
+
+Il tuo compito è aggiornare le tre applicazioni esistenti, verificare se i problemi precedentemente riscontrati siano stati effettivamente risolti, completare le funzionalità originariamente bloccate e approfondire significativamente la validazione del framework.
+
+Non devi sviluppare PolyFramework. Devi utilizzarlo.
+
+## 1. Vincoli fondamentali
+
+Opera esclusivamente come utilizzatore esterno del framework.
+
+- Utilizza esclusivamente le release ufficiali, la CLI, gli SDK distribuiti ufficialmente e la documentazione pubblicamente disponibile.
+- Non accedere al repository sorgente principale di PolyFramework.
+- Non modificare il core del framework.
+- Non modificare localmente gli SDK per correggere eventuali difetti.
+- Non copiare implementazioni interne.
+- Non utilizzare build non ufficiali.
+- Non introdurre workaround per nascondere difetti del framework.
+- Non alterare i risultati dei test per ottenere esiti positivi.
+- Non ricreare da zero le tre applicazioni.
+- Non eliminare le evidenze della validazione precedente.
+
+Puoi utilizzare normali database, librerie, strumenti e dipendenze applicative quando appropriato.
+
+Distingui chiaramente le normali dipendenze applicative dalle infrastrutture aggiuntive necessarie per compensare eventuali carenze del framework.
+
+L'obiettivo non è dimostrare che PolyFramework funziona, ma determinare se funziona realmente, in quali condizioni e con quali limitazioni.
+
+## 2. Analisi dello stato iniziale
+
+Prima di modificare qualsiasi applicazione:
+
+1. Analizza la struttura completa del repository.
+2. Recupera i report della validazione precedente.
+3. Recupera i requisiti originali delle tre applicazioni.
+4. Identifica le funzionalità completate, incomplete e non implementate.
+5. Identifica tutti i workaround introdotti.
+6. Identifica la versione del framework e degli SDK attualmente utilizzati.
+7. Analizza i test esistenti.
+8. Riesegui, quando possibile, i test sulla versione precedente.
+9. Conserva una baseline riproducibile dello stato iniziale.
+10. Registra eventuali problemi già presenti prima dell'aggiornamento.
+
+Preserva le modifiche locali esistenti e non utilizzare operazioni Git distruttive.
+
+Non perdere la possibilità di confrontare lo stato precedente con quello successivo.
+
+## 3. Aggiornamento alla nuova release
+
+Individua la nuova release attraverso i normali canali ufficiali di distribuzione.
+
+Aggiorna ciascuna applicazione utilizzando il procedimento previsto dalla documentazione pubblica.
+
+Verifica:
+
+- Disponibilità effettiva della release.
+- Installazione e aggiornamento della CLI.
+- Versione effettiva del core.
+- Versione degli SDK.
+- Compatibilità della configurazione.
+- Compatibilità di Docker e Docker Compose.
+- Eventuali migrazioni necessarie.
+- Compatibilità delle dipendenze applicative.
+- Coerenza tra documentazione e distribuzione.
+
+Non presumere che l'aggiornamento sia riuscito soltanto perché un comando termina senza errori.
+
+Verifica quale versione venga realmente eseguita.
+
+Documenta ogni passaggio manuale, difficoltà, ambiguità o problema incontrato.
+
+Se il processo ufficiale di aggiornamento non funziona, documenta il blocco prima di procedere con eventuali alternative.
+
+## 4. Validazione della retrocompatibilità
+
+Prima di implementare nuove funzionalità, verifica le applicazioni aggiornate mantenendo il più possibile invariato il codice applicativo.
+
+Riesegui integralmente i test originali.
+
+Verifica tutte le funzionalità precedentemente funzionanti.
+
+Identifica:
+
+- Regressioni.
+- Incompatibilità.
+- Cambiamenti delle API.
+- Cambiamenti del comportamento.
+- Modifiche obbligatorie al codice.
+- Modifiche obbligatorie alla configurazione.
+- Differenze nelle prestazioni.
+
+Distingui le modifiche necessarie per aggiornare il framework dalle modifiche necessarie per adottare nuove funzionalità.
+
+Non riscrivere le applicazioni per nascondere eventuali incompatibilità.
+
+## 5. Rivalutazione dei problemi originali
+
+Verifica esplicitamente i cinque problemi principali individuati durante la precedente validazione:
+
+- PF-001: incompletezza del contratto HTTP.
+- PF-002: assenza di RPC nativo utilizzabile dalle applicazioni.
+- PF-003: assenza di elaborazioni asincrone persistenti.
+- PF-004: mancato recupero automatico dei worker.
+- PF-005: gestione insufficiente della concorrenza.
+
+Recupera anche eventuali problemi secondari presenti nei report originali.
+
+Per ogni problema riproduci, quando possibile, lo scenario originario sulla nuova versione.
+
+Non considerare un problema risolto soltanto perché la documentazione dichiara la disponibilità della relativa funzionalità.
+
+Verifica il comportamento effettivo attraverso codice applicativo, test e risultati riproducibili.
+
+## 6. Completamento delle applicazioni originali
+
+Riprendi i requisiti applicativi precedentemente bloccati o incompleti.
+
+Utilizza le API ufficiali della nuova versione per implementare le funzionalità mancanti.
+
+Rimuovi progressivamente i workaround che non risultano più necessari.
+
+Verifica, quando pertinenti:
+
+- Contratto HTTP.
+- Middleware.
+- Comunicazione nativa tra linguaggi.
+- Trasferimento di risorse binarie.
+- Elaborazioni asincrone.
+- Persistenza.
+- Avanzamento.
+- Cancellazione.
+- Retry.
+- Recovery.
+
+Non sostituire arbitrariamente le responsabilità dei linguaggi già utilizzati nelle applicazioni.
+
+Mantieni una separazione applicativa sensata, nella quale ciascun linguaggio venga utilizzato per responsabilità appropriate.
+
+Se una funzionalità non può essere implementata attraverso le API ufficiali, documenta precisamente il motivo.
+
+## 7. Approfondimento dell'e-commerce
+
+Completa i requisiti originali e amplia la validazione includendo almeno:
+
+- Catalogo prodotti.
+- Ricerca, filtri e paginazione.
+- Carrello.
+- Gestione degli ordini.
+- Validazione degli input.
+- Persistenza applicativa.
+- Gestione degli errori.
+- Aggiornamento concorrente delle disponibilità.
+- Prevenzione degli ordini duplicati.
+- Idempotenza applicativa.
+- Comunicazione bidirezionale tra linguaggi.
+- Elaborazioni asincrone successive agli ordini.
+- Generazione di documenti.
+- Download dei documenti generati.
+- Recovery dopo interruzioni.
+- Gestione delle operazioni con esito incerto.
+
+Verifica la consistenza dei dati, non soltanto gli status code HTTP.
+
+Controlla se richieste concorrenti, timeout, crash o retry possano produrre effetti applicativi duplicati o inconsistenti.
+
+Distingui le responsabilità del framework da quelle delle transazioni e della logica applicativa.
+
+## 8. Approfondimento del gestionale documentale
+
+Completa i requisiti originali e utilizza documenti reali o fixture rappresentative e riproducibili.
+
+Verifica almeno:
+
+- Upload singoli e multipli.
+- Validazione dei documenti.
+- File di dimensioni differenti.
+- Trasferimento effettivo dei contenuti binari tra linguaggi.
+- Estrazione dei contenuti.
+- OCR quando appropriato.
+- Elaborazioni asincrone.
+- Avanzamento durante l'elaborazione.
+- Consultazione dello stato.
+- Cancellazione.
+- Retry.
+- Generazione dei risultati.
+- Download.
+- Persistenza dopo riavvio.
+- Gestione dei documenti non validi.
+- Elaborazione contemporanea di numerosi documenti.
+- Pulizia delle risorse temporanee.
+
+Verifica l'integrità dei contenuti mediante checksum o altri controlli equivalenti.
+
+Non limitarti a trasferire nomi di file, percorsi o contenuti fittizi.
+
+## 9. Approfondimento di Business Intelligence
+
+Completa i requisiti originali e utilizza dataset realistici e riproducibili.
+
+Verifica almeno:
+
+- Importazione dei dati.
+- Validazione dei dataset.
+- Filtri.
+- Aggregazioni.
+- Elaborazioni statistiche.
+- Comunicazione tra linguaggi.
+- Elaborazioni asincrone.
+- Generazione di report.
+- Esportazione CSV.
+- Trasferimento di risorse binarie.
+- Persistenza dei risultati.
+- Consultazione dell'avanzamento.
+- Cancellazione.
+- Retry.
+- Elaborazioni concorrenti.
+- Gestione degli errori.
+- Recovery.
+
+Utilizza dataset di dimensioni crescenti.
+
+Verifica la correttezza dei risultati confrontandoli con risultati attesi calcolati indipendentemente.
+
+## 10. Validazione operativa approfondita
+
+Esegui test attraverso le applicazioni reali, utilizzando le API e gli strumenti ufficiali.
+
+### Elaborazioni lunghe
+
+Verifica job con durata effettiva di:
+
+- Almeno 30 secondi.
+- Almeno 60 secondi.
+- Almeno 5 minuti.
+
+Durante l'esecuzione verifica:
+
+- Avanzamento.
+- Consultazione dello stato.
+- Cancellazione.
+- Chiamate RPC.
+- Traffico HTTP concorrente.
+- Esecuzione di altri job.
+- Disponibilità delle applicazioni.
+
+Non utilizzare esclusivamente sleep per simulare elaborazioni lunghe. Includi attività computazionali o elaborazioni di dati rappresentative dei casi d'uso.
+
+### Concorrenza e saturazione
+
+Utilizza livelli crescenti di concorrenza.
+
+Verifica:
+
+- Comportamento con configurazione predefinita.
+- Dimensionamento dei pool.
+- Configurazione delle code.
+- Saturazione.
+- Timeout.
+- Backpressure.
+- Equità tra richieste HTTP e job.
+- Possibili fenomeni di starvation.
+- Chiamate RPC annidate e bidirezionali.
+- Recupero dopo periodi di sovraccarico.
+
+Misura throughput, latenza, errori e rifiuti.
+
+Distingui i rifiuti legittimi dovuti a risorse finite dai difetti del framework.
+
+Verifica se eventuali rifiuti per saturazione avvengano prima o dopo la produzione di effetti applicativi.
+
+### Affidabilità e recovery
+
+Esegui, in un ambiente di test isolato:
+
+- Interruzioni controllate dei worker.
+- Crash dei worker durante richieste e job.
+- Riavvii del core.
+- Arresti incontrollati del core.
+- Riavvii dei container.
+- Ricreazione dei container mantenendo lo storage persistente.
+
+Verifica:
+
+- Disponibilità dopo il recovery.
+- Persistenza dei job accettati.
+- Integrità dei risultati.
+- Gestione dei tentativi interrotti.
+- Esiti incerti.
+- Eventuali duplicazioni.
+- Perdita di dati.
+- Risorse residue.
+- Comportamento delle richieste successive.
+
+Non assumere garanzie exactly-once non dichiarate dalla documentazione.
+
+### Storage e lifecycle
+
+Verifica:
+
+- Persistenza delle attività.
+- Persistenza delle risorse binarie.
+- Retention.
+- Crescita dello storage.
+- Riutilizzo dello spazio.
+- Comportamento dopo numerosi cicli di creazione ed eliminazione delle risorse.
+- Gestione dei risultati falliti o incerti.
+- Possibilità operative di consultazione e amministrazione dei job.
+
+Distingui la crescita fisica dello storage da una perdita effettiva di risorse.
+
+### Consumo delle risorse
+
+Misura, quando supportato dall'ambiente:
+
+- CPU.
+- Memoria.
+- Numero di processi.
+- File descriptor.
+- Spazio su disco.
+- Risorse temporanee.
+- Latenza.
+- Throughput.
+
+Esegui test prolungati di almeno 30 minuti per ciascuna applicazione e almeno uno scenario prolungato di carico misto con HTTP, RPC e job concorrenti.
+
+Registra la configurazione hardware e software utilizzata.
+
+Non presentare risultati locali come garanzie universali di scalabilità.
+
+## 11. Sicurezza applicativa
+
+Verifica, quando pertinente:
+
+- Validazione degli input.
+- Gestione degli upload.
+- Limiti delle richieste.
+- Autenticazione e autorizzazione applicativa.
+- Protezione delle risorse binarie.
+- Accesso non autorizzato ai risultati.
+- Gestione delle funzioni non esposte.
+- Errori e divulgazione di informazioni sensibili.
+- Middleware.
+- CORS e CSRF.
+- Gestione dei percorsi dei file.
+
+Distingui le protezioni offerte dal framework da quelle che devono essere implementate dall'applicazione.
+
+Non attribuire al framework garanzie di isolamento o sicurezza non dichiarate.
+
+## 12. Developer experience
+
+Valuta l'intero processo dal punto di vista di uno sviluppatore esterno.
+
+Documenta:
+
+- Facilità di aggiornamento.
+- Qualità della documentazione.
+- Chiarezza delle API.
+- Coerenza tra gli SDK.
+- Facilità di configurazione.
+- Qualità degli errori.
+- Facilità di debugging.
+- Facilità di testing.
+- Facilità di deployment.
+- Facilità di gestione delle attività asincrone.
+- Passaggi manuali non documentati.
+- Tempo perso per individuare soluzioni.
+- Funzionalità difficili da scoprire.
+- Eventuali dipendenze infrastrutturali aggiuntive.
+
+Segnala anche gli aspetti che funzionano bene e le difficoltà precedenti effettivamente eliminate.
+
+## 13. Metodologia dei test
+
+Per ogni verifica significativa conserva:
+
+- Scenario.
+- Configurazione.
+- Comandi eseguiti.
+- Dati utilizzati.
+- Risultato atteso.
+- Risultato effettivo.
+- Log pertinenti.
+- Durata.
+- Evidenze riproducibili.
+
+Mantieni i test precedenti e aggiungi nuovi test permanenti.
+
+Non sostituire test falliti con test meno rigorosi.
+
+Non considerare superato un test non eseguito.
+
+Distingui chiaramente test automatici, test manuali, benchmark e osservazioni qualitative.
+
+Se l'ambiente impedisce una verifica, documentala come non eseguita, specificandone il motivo.
+
+## 14. Classificazione dei problemi
+
+Per ogni problema individuato indica:
+
+- Identificativo univoco.
+- Titolo.
+- Descrizione.
+- Gravità.
+- Applicazioni interessate.
+- Versione del framework.
+- Ambiente.
+- Configurazione.
+- Passaggi per riprodurlo.
+- Comportamento atteso.
+- Comportamento effettivo.
+- Evidenze.
+- Log.
+- Impatto applicativo.
+- Impatto sulla developer experience.
+- Eventuale workaround.
+- Classificazione.
+- Livello di confidenza nell'attribuzione del problema.
+
+Utilizza le seguenti classificazioni:
+
+- Difetto del framework.
+- Limite architetturale.
+- Funzionalità mancante.
+- Problema di documentazione.
+- Problema della CLI.
+- Problema di distribuzione.
+- Problema di configurazione.
+- Errore applicativo.
+- Limite fisico delle risorse.
+- Problema ambientale.
+
+Non classificare automaticamente ogni errore come difetto di PolyFramework.
+
+Non presentare una preferenza personale come requisito architetturale.
+
+## 15. Report finali
+
+Produci un report indipendente per ciascuna applicazione e un report riepilogativo generale.
+
+Conserva i report precedenti senza sovrascriverli.
+
+Organizza i nuovi report in una directory chiaramente identificabile.
+
+Il report generale deve contenere:
+
+1. Versione precedente e nuova versione verificata.
+2. Ambiente di validazione.
+3. Risultato dell'aggiornamento.
+4. Compatibilità con le applicazioni esistenti.
+5. Regressioni.
+6. Funzionalità precedentemente bloccate ora completate.
+7. Funzionalità ancora incomplete.
+8. Workaround eliminati.
+9. Workaround ancora necessari.
+10. Risultati dei test funzionali.
+11. Risultati dei test operativi.
+12. Benchmark e confronto con la baseline.
+13. Consumo delle risorse.
+14. Problemi individuati e relativa classificazione.
+15. Valutazione della developer experience.
+16. Verifiche non effettuate.
+17. Limitazioni dell'ambiente.
+18. Valutazione conclusiva.
+
+Per ciascuno dei cinque problemi originali assegna uno dei seguenti stati:
+
+- Risolto e verificato.
+- Parzialmente risolto.
+- Non risolto.
+- Regressione.
+- Non verificabile nell'ambiente disponibile.
+
+Motiva ogni stato attraverso evidenze concrete.
+
+## 16. Valutazione conclusiva
+
+Rispondi esplicitamente alle seguenti domande:
+
+- È possibile aggiornare applicazioni esistenti senza riscriverle?
+- Le funzionalità precedentemente bloccate sono ora implementabili?
+- I cinque problemi originali risultano effettivamente risolti?
+- La comunicazione tra linguaggi è utilizzabile in applicazioni reali?
+- Le elaborazioni asincrone sono affidabili nei casi verificati?
+- Le applicazioni mantengono un comportamento coerente sotto carico?
+- Il recovery è utilizzabile operativamente?
+- Quali problemi impediscono ancora un utilizzo produttivo?
+- Quali limitazioni sono accettabili nel modello architetturale attuale?
+- Quali aspetti richiedono ulteriori verifiche?
+
+Non dichiarare il framework pronto per la produzione soltanto perché le tre applicazioni funzionano.
+
+## 17. Modalità di esecuzione
+
+Procedi autonomamente attraverso tutte le fasi.
+
+Mantieni un registro persistente delle attività completate, dei risultati e delle attività ancora da eseguire, così da poter riprendere il lavoro in caso di interruzione.
+
+Non fermarti dopo l'analisi iniziale.
+
+Non fermarti dopo l'aggiornamento.
+
+Non fermarti dopo aver verificato che le applicazioni si avviano.
+
+Completa lo sviluppo applicativo, esegui i test approfonditi e produci i report finali.
+
+Se un problema blocca una singola verifica, documentalo e continua con le verifiche indipendenti ancora eseguibili.
+
+Non creare una quarta applicazione in questa fase.
+
+Non sviluppare nuove funzionalità del framework.
+
+Il risultato finale deve essere una validazione indipendente, critica, riproducibile e supportata da evidenze, utilizzabile per decidere i prossimi interventi su PolyFramework.
+
+Inizia analizzando il repository, le tre applicazioni originali e tutti i report della precedente validazione.
+
+Il risultato finale deve essere in un'altra cartella diversa e distinta

@@ -1,0 +1,86 @@
+Started worker insights (pid 69368)
+Started worker insights (pid 69370)
+Started worker insights (pid 69372)
+Started worker insights (pid 69374)
+Started worker site (pid 69376)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 69379)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 69381)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 69383)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | ecommerce | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8081
+RPC admitted root=1 action=site.catalog wait_us=11 continuation=false
+ecommerce ready_ms 1692.88
+Started worker insights (pid 69400)
+Started worker insights (pid 69413)
+Started worker insights (pid 69417)
+Started worker insights (pid 69421)
+Started worker site (pid 69426)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 69428)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 69431)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 69432)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | document-management | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8082
+RPC admitted root=1 action=site.library wait_us=6 continuation=false
+document-management ready_ms 3477.5
+Started worker insights (pid 69442)
+Started worker insights (pid 69445)
+Started worker insights (pid 69447)
+Started worker insights (pid 69449)
+Started worker site (pid 69451)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 69453)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 69455)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker site (pid 69457)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | business-intelligence | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8083
+RPC admitted root=1 action=site.datasets wait_us=10 continuation=false
+business-intelligence ready_ms 847.77
+RPC admitted root=2 action=site.catalog wait_us=12 continuation=false
+RPC admitted root=3 action=site.quote wait_us=7 continuation=false
+PASS 390 8081 /
+RPC admitted root=4 action=insights.picks wait_us=11 continuation=false
+PASS 390 8081 /suggestions
+RPC admitted root=2 action=site.library wait_us=7 continuation=false
+RPC admitted root=3 action=site.library wait_us=10 continuation=false
+PASS 390 8082 /
+RPC admitted root=4 action=insights.preview wait_us=15 continuation=false
+PASS 390 8082 /preview/3
+RPC admitted root=2 action=site.datasets wait_us=6 continuation=false
+RPC admitted root=3 action=insights.report wait_us=12 continuation=false
+PASS 390 8083 /
+RPC admitted root=4 action=insights.report wait_us=19 continuation=false
+PASS 390 8083 /report/1
+RPC admitted root=5 action=site.catalog wait_us=11 continuation=false
+RPC admitted root=6 action=site.quote wait_us=11 continuation=false
+PASS 1280 8081 /
+RPC admitted root=7 action=insights.picks wait_us=10 continuation=false
+PASS 1280 8081 /suggestions
+RPC admitted root=5 action=site.library wait_us=10 continuation=false
+RPC admitted root=6 action=site.library wait_us=9 continuation=false
+PASS 1280 8082 /
+RPC admitted root=7 action=insights.preview wait_us=10 continuation=false
+PASS 1280 8082 /preview/3
+RPC admitted root=5 action=site.datasets wait_us=10 continuation=false
+RPC admitted root=6 action=insights.report wait_us=9 continuation=false
+PASS 1280 8083 /
+RPC admitted root=7 action=insights.report wait_us=12 continuation=false
+PASS 1280 8083 /report/1
+business-intelligence exit 0
+document-management exit 0
+ecommerce exit 0
+
+real	0m18.448s
+user	0m6.278s
+sys	0m1.467s
+exit 0

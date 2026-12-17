@@ -1,0 +1,88 @@
+python3 -u reports/probe.py
+Congratulations! Your PolyFramework application probe is ready.
+Framework version 0.2.0
+
+  cd probe
+  poly dev
+  # Or use Docker
+  docker compose up --build
+
+Open http://127.0.0.1:8080 after startup.
+Multiple languages. One application.
+Started worker greeting (pid 46404)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker second (pid 46407)
+PolyFramework 0.2.0 | probe | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8098
+post/42?q=Alice 200 47 <p>original {&#34;value&#34;: &#34;42&#34;}</p>
+empty 200 18 <p>original {}</p>
+test/true 200 49 <p>original {&#34;value&#34;: &#34;true&#34;}</p>
+test/1.25 200 49 <p>original {&#34;value&#34;: &#34;1.25&#34;}</p>
+test/null 200 49 <p>original {&#34;value&#34;: &#34;null&#34;}</p>
+test/è茶 200 47 <p>original {&#34;value&#34;: &#34;è茶&#34;}</p>
+test/[1,2] 200 50 <p>original {&#34;value&#34;: &#34;[1,2]&#34;}</p>
+test/{"a":[1]} 200 64 <p>original {&#34;value&#34;: &#34;{\&#34;a\&#34;:[1]}&#34;}</p>
+test/<em> 200 55 <p>original {&#34;value&#34;: &#34;&lt;em&gt;&#34;}</p>
+test/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 200 8237 <p>original {&#34;value&#34;: &#34;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+test/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 431 b'431 Request Header Fields Too Large'
+test/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 431 b'431 Request Header Fields Too Large'
+test/ 400 b'Bad Request\n'
+Worker second action second.echo failed
+test/fail 500 b'Internal Server Error\n'
+test/recovery 200 53 <p>original {&#34;value&#34;: &#34;recovery&#34;}</p>
+test/reload 200 51 <p>original {&#34;value&#34;: &#34;reload&#34;}</p>
+test/brief timed out
+php/Other 200 545 <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <titl
+test/resume 200 51 <p>original {&#34;value&#34;: &#34;resume&#34;}</p>
+exit 0
+Started worker greeting (pid 46460)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker second (pid 46461)
+PolyFramework 0.2.0 | probe | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8098
+Worker second action second.echo timed out after 2s
+test/slow 504 b'Gateway Timeout\n'
+Worker second (pid 46461) unavailable: signal: killed
+test/after_slow 503 b'Service Unavailable\n'
+exit 0
+Started worker greeting (pid 46481)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker second (pid 46483)
+PolyFramework 0.2.0 | probe | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8098
+Worker second action second.echo exchange failed
+test/crash 503 b'Service Unavailable\n'
+Worker second (pid 46483) unavailable: exit status 17
+Restarting worker second
+Started worker second (pid 46534)
+Worker second ready (pid 46534)
+php/Alive 200 545 <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <titl
+test/restart 200 51 <p>changed {&#34;value&#34;: &#34;restart&#34;}</p>
+test/later 200 49 <p>changed {&#34;value&#34;: &#34;later&#34;}</p>
+exit 0
+Started worker greeting (pid 46736)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker second (pid 46749)
+PolyFramework 0.2.0 | probe | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8098
+test/manual 200 50 <p>changed {&#34;value&#34;: &#34;manual&#34;}</p>
+exit 0
+Valid poly.toon
+Started worker greeting (pid 46779)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+Started worker second (pid 46781)
+routes/web.poly:5: action second.missing was not registered
+exit 1
+
+real	0m12.718s
+user	0m0.604s
+sys	0m0.206s
+exit 0

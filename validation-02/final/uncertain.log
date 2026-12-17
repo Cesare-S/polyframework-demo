@@ -1,0 +1,15 @@
+held lock 504 Gateway Timeout
+ 2.0187009279998165
+ledger before retry [{'ref': 'committed', 'sale': 4, 'receipt': '{"id":4,"lines":[{"id":1,"name":"Trail pack","qty":1,"cents":8500}]}', 'job': None}] []
+retry {'id': 4, 'job': 'LHRQV3QZ7ICMD6GV75ZSMBS762'} {'id': 'LHRQV3QZ7ICMD6GV75ZSMBS762', 'state': 'succeeded', 'created_ms': 1797518684737, 'available_ms': 1797518684737, 'started_ms': 1797518684778, 'finished_ms': 1797518684790, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518684781, 'error': '', 'cancel_requested': False}
+ledger after retry [{'ref': 'committed', 'sale': 4, 'receipt': '{"id":4,"lines":[{"id":1,"name":"Trail pack","qty":1,"cents":8500}]}', 'job': 'LHRQV3QZ7ICMD6GV75ZSMBS762'}] [{'id': 'LHRQV3QZ7ICMD6GV75ZSMBS762', 'owner': 1, 'label': 'Order 4', 'digest': 'aef771c4008e402148240f9fe0a37d0ceedf697b3fd13256737838192f02f3e7'}]
+stock 27
+jobs settled ['Job settled id=LHRQV3QZ7ICMD6GV75ZSMBS762 state=succeeded run_us=10374 publish_us=1463']
+interrupted 503
+replay 409 {"id":4,"job":"unconfirmed"} [{'ref': 'committed', 'sale': 4, 'receipt': '{"id":4,"lines":[{"id":1,"name":"Trail pack","qty":1,"cents":8500}]}', 'job': 'unconfirmed'}]
+settled ['Job settled id=KXJNOKPZAM6H7D7S3KPYJFVNIP state=succeeded run_us=4529 publish_us=923']
+
+real	0m8.875s
+user	0m1.453s
+sys	0m0.332s
+uncertain exit 0

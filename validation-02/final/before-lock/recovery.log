@@ -1,0 +1,44 @@
+confirmed TRKAKYZBC5SSPLXQBC67N3PJWN succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+case worker 1797518603.5883691
+running {'id': 'NY5TYKW7XAPQ5RD4ZL6BGEZEBO', 'state': 'running', 'created_ms': 1797518603608, 'available_ms': 1797518603608, 'started_ms': 1797518603614, 'finished_ms': 0, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518603615, 'error': '', 'cancel_requested': False}
+active 55522 python3
+interrupted {'id': 'NY5TYKW7XAPQ5RD4ZL6BGEZEBO', 'state': 'outcome_unknown', 'created_ms': 1797518603608, 'available_ms': 1797518603608, 'started_ms': 1797518603614, 'finished_ms': 1797518604303, 'attempt': 1, 'progress': 11, 'progress_ms': 1797518603958, 'error': 'execution_lost', 'cancel_requested': False} availability {'reply': 'confirmed'} {'processes': 9, 'fd': 64, 'rss': 199811072, 'cpu': 0.8300000000000001, 'disk': 114688}
+confirmed TRKAKYZBC5SSPLXQBC67N3PJWN succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+confirmed PXNTQBBTK7CRSVOAYLETSNQ565 succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+case core-kill 1797518606.5578604
+running {'id': 'UNQ6TBQOD22XRB5ASXGPEQIMRM', 'state': 'running', 'created_ms': 1797518606563, 'available_ms': 1797518606563, 'started_ms': 1797518606615, 'finished_ms': 0, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518606617, 'error': '', 'cancel_requested': False}
+pending {'id': '43G6S5UDAWVI5KH56IJFG5BZZA', 'state': 'queued', 'created_ms': 1797518606888, 'available_ms': 1797518606888, 'started_ms': 0, 'finished_ms': 0, 'attempt': 0, 'progress': None, 'progress_ms': 0, 'error': '', 'cancel_requested': False}
+exit -9
+remaining []
+second {'id': 'EVJHWRGFEJVPZI54FD4PTIKMEF', 'state': 'outcome_unknown', 'created_ms': 1797518606725, 'available_ms': 1797518606725, 'started_ms': 1797518606764, 'finished_ms': 1797518607372, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518606770, 'error': 'interrupted', 'cancel_requested': False}
+confirmed 43G6S5UDAWVI5KH56IJFG5BZZA succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+interrupted {'id': 'UNQ6TBQOD22XRB5ASXGPEQIMRM', 'state': 'outcome_unknown', 'created_ms': 1797518606563, 'available_ms': 1797518606563, 'started_ms': 1797518606615, 'finished_ms': 1797518607372, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518606617, 'error': 'interrupted', 'cancel_requested': False} availability {'reply': 'confirmed'} {'processes': 9, 'fd': 64, 'rss': 200863744, 'cpu': 0.35, 'disk': 163840}
+confirmed TRKAKYZBC5SSPLXQBC67N3PJWN succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+confirmed GANKTOCG6TIKYSCPASNUE356FH succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+case core-stop 1797518608.8732467
+running {'id': '5OO2Y6UQHHTIWRGVLSY4SO5SGR', 'state': 'running', 'created_ms': 1797518608881, 'available_ms': 1797518608881, 'started_ms': 1797518608884, 'finished_ms': 0, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518608885, 'error': '', 'cancel_requested': False}
+pending {'id': '5GJFNKYB7XJSAYRUIFNRSLLWGN', 'state': 'queued', 'created_ms': 1797518609096, 'available_ms': 1797518609096, 'started_ms': 0, 'finished_ms': 0, 'attempt': 0, 'progress': None, 'progress_ms': 0, 'error': '', 'cancel_requested': False}
+exit 0
+remaining []
+second {'id': 'M4Y3LUEIHN6FNCROWUBHQV4B2O', 'state': 'outcome_unknown', 'created_ms': 1797518608937, 'available_ms': 1797518608937, 'started_ms': 1797518608987, 'finished_ms': 1797518609123, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518608995, 'error': 'execution_lost', 'cancel_requested': False}
+confirmed 5GJFNKYB7XJSAYRUIFNRSLLWGN succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+interrupted {'id': '5OO2Y6UQHHTIWRGVLSY4SO5SGR', 'state': 'outcome_unknown', 'created_ms': 1797518608881, 'available_ms': 1797518608881, 'started_ms': 1797518608884, 'finished_ms': 1797518609124, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518608885, 'error': 'execution_lost', 'cancel_requested': False} availability {'reply': 'confirmed'} {'processes': 9, 'fd': 64, 'rss': 200540160, 'cpu': 0.35000000000000003, 'disk': 204800}
+confirmed TRKAKYZBC5SSPLXQBC67N3PJWN succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+confirmed QWU2W3MDC5EUZ3WZXXMRXE2KJ6 succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+Traceback (most recent call last):
+  File "/workspaces/polyframework-demo/validation-02/tests/recovery.py", line 58, in <module>
+    c=Client(8782)
+  File "/workspaces/polyframework-demo/validation-02/tests/support.py", line 17, in __init__
+    self.login('register')
+    ~~~~~~~~~~^^^^^^^^^^^^
+  File "/workspaces/polyframework-demo/validation-02/tests/support.py", line 21, in login
+    r.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/home/codespace/.local/lib/python3.14/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 504 Server Error: Gateway Timeout for url: http://127.0.0.1:8782/account/register
+
+real	0m15.053s
+user	0m3.070s
+sys	0m0.689s
+recovery exit 1

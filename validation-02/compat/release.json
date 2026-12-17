@@ -1,0 +1,49 @@
+{
+  "html_url": "https://github.com/Cesare-S/PolyFramework-Releases/releases/tag/v0.2.0",
+  "tag_name": "v0.2.0",
+  "published_at": "2026-12-17T14:15:03Z",
+  "prerelease": false,
+  "draft": false,
+  "assets": [
+    {
+      "name": "poly-darwin-amd64",
+      "digest": "sha256:a73940cf83c4a1de5c7cb7d3123fa90582faf2a78242ac89349d366c15693586",
+      "size": 10715216
+    },
+    {
+      "name": "poly-darwin-arm64",
+      "digest": "sha256:59fd5d0f535d776a51f2ffeb5fe5fe3efcf4d8c4f3a96b141cb0998f69f08e02",
+      "size": 9968786
+    },
+    {
+      "name": "poly-linux-amd64",
+      "digest": "sha256:f777317ae1988db503c7f876bddbe11cde59fc85465d9390355ea1b02faf5413",
+      "size": 10485884
+    },
+    {
+      "name": "poly-linux-arm64",
+      "digest": "sha256:272a6075f01ad15092a0d87e500fad2585bc3342cf9e52ae2ba12bbf05f69907",
+      "size": 9764988
+    },
+    {
+      "name": "poly-windows-amd64.exe",
+      "digest": "sha256:7626e7a224d44f8b33acf6aa6482f088e94870bc84cd659484a782de56f39782",
+      "size": 10865152
+    },
+    {
+      "name": "poly-windows-arm64.exe",
+      "digest": "sha256:82a4a41dbc343590991d21c3b509c8957bbaa9ab45e12709cefeec96c7e522a1",
+      "size": 9903616
+    },
+    {
+      "name": "SHA256SUMS",
+      "digest": "sha256:a219daebe5bc1c9d309a9c76765685912c4fdfb1f3e7d594e944c559b7d474f6",
+      "size": 586
+    },
+    {
+      "name": "VERSION",
+      "digest": "sha256:1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9",
+      "size": 6
+    }
+  ]
+}

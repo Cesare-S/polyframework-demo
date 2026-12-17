@@ -1,0 +1,120 @@
+python3 reports/servers.py bash reports/check.sh
+Started worker insights (pid 32289)
+Started worker site (pid 32291)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | ecommerce | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8081
+ecommerce ready_ms 130.92
+Started worker insights (pid 32301)
+Started worker site (pid 32303)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | document-management | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8082
+document-management ready_ms 257.7
+Started worker insights (pid 32314)
+Started worker site (pid 32333)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PolyFramework 0.2.0 | business-intelligence | development server ready. Press Ctrl+C to stop.
+Listening on http://127.0.0.1:8083
+business-intelligence ready_ms 261.88
+Valid poly.toon
+PolyFramework 0.2.0 on linux/amd64
+OK embedded sdk/php/Job.php
+OK embedded sdk/python/_polyframework_jobs.py
+OK embedded sdk/php/Http.php
+OK embedded sdk/php/Resource.php
+OK embedded sdk/php/Worker.php
+OK embedded sdk/php/Internal/Wire.php
+OK embedded sdk/python/polyframework.py
+OK embedded sdk/python/_polyframework_http.py
+OK embedded sdk/python/_polyframework_resources.py
+OK embedded sdk/python/_polyframework_wire.py
+Optional: Docker version 29.9.2-2, build a82e528901260c8df6073311379eac65f92db204
+Optional: Docker Compose version v5.6.1
+OK project configuration
+OK insights Python 3.14.2
+OK site PHP 8.4.27 (cli) (built: Oct 28 2026 18:54:26) (NTS)
+Xdebug: [Step Debug] Could not connect to debugging client. Tried: localhost:9003 (through xdebug.client_host/xdebug.client_port).
+PASS checkout and rollback
+PASS /
+PASS /find/Camp
+PASS /find/è茶
+PASS /find/<em>
+PASS /quote/1x2,2x1
+PASS /quote/2x999
+PASS /suggestions
+PASS /sales
+404 /storage/.gitkeep
+404 /poly.toon
+404 /insights.private
+404 /config/seed.php
+Valid poly.toon
+PolyFramework 0.2.0 on linux/amd64
+OK embedded sdk/php/Job.php
+OK embedded sdk/python/_polyframework_jobs.py
+OK embedded sdk/php/Http.php
+OK embedded sdk/php/Resource.php
+OK embedded sdk/php/Worker.php
+OK embedded sdk/php/Internal/Wire.php
+OK embedded sdk/python/polyframework.py
+OK embedded sdk/python/_polyframework_http.py
+OK embedded sdk/python/_polyframework_resources.py
+OK embedded sdk/python/_polyframework_wire.py
+Optional: Docker version 29.9.2-2, build a82e528901260c8df6073311379eac65f92db204
+Optional: Docker Compose version v5.6.1
+OK project configuration
+OK insights Python 3.14.2
+OK site PHP 8.4.27 (cli) (built: Oct 28 2026 18:54:26) (NTS)
+Rejected Failed to open file '/tmp/tmpnf1sxqvr/bad.pdf'.
+PASS /
+PASS /search/450
+PASS /overview
+PASS /preview/1
+PASS /preview/2
+PASS /preview/3
+PASS /preview/999
+404 /storage/.gitkeep
+404 /poly.toon
+404 /insights.private
+404 /config/seed.php
+Valid poly.toon
+PolyFramework 0.2.0 on linux/amd64
+OK embedded sdk/php/Job.php
+OK embedded sdk/python/_polyframework_jobs.py
+OK embedded sdk/php/Http.php
+OK embedded sdk/php/Resource.php
+OK embedded sdk/php/Worker.php
+OK embedded sdk/php/Internal/Wire.php
+OK embedded sdk/python/polyframework.py
+OK embedded sdk/python/_polyframework_http.py
+OK embedded sdk/python/_polyframework_resources.py
+OK embedded sdk/python/_polyframework_wire.py
+Optional: Docker version 29.9.2-2, build a82e528901260c8df6073311379eac65f92db204
+Optional: Docker Compose version v5.6.1
+OK project configuration
+OK insights Python 3.14.2
+OK site PHP 8.4.27 (cli) (built: Oct 28 2026 18:54:26) (NTS)
+404695 12510
+PASS /
+PASS /history
+PASS /report/1
+PASS /report/2
+PASS /report/1/2026-02-01/2026-02-01/retail
+PASS /report/1/bad/date/all
+PASS /report/99
+404 /storage/.gitkeep
+404 /poly.toon
+404 /insights.private
+404 /config/seed.php
+PASS literal input, no SQL wildcard expansion or exposed DB 8081
+PASS literal input, no SQL wildcard expansion or exposed DB 8082
+PASS literal input, no SQL wildcard expansion or exposed DB 8083
+PASS escaping, duplicate lines, long input, missing preview, reversed range
+business-intelligence exit 0
+document-management exit 0
+ecommerce exit 0
+
+real	0m3.492s
+user	0m1.907s
+sys	0m0.569s
+exit 0

@@ -1,0 +1,7 @@
+GET / call site.library
+GET /search/{term} call site.library
+GET /overview call insights.summary
+GET /preview/{id} call insights.preview
+POST /account/{op} http site.api
+GET /api/{op} http site.api via site.guard
+POST /api/{op} http site.api via site.guard

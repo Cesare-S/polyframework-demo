@@ -1,0 +1,37 @@
+confirmed JHZDKNJEKFZVVOO7OTJOKVHN6U succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+case worker 1797518335.70857
+running {'id': 'EBRJGQ3KKAFR4F4LJYTPANKCKX', 'state': 'running', 'created_ms': 1797518335711, 'available_ms': 1797518335711, 'started_ms': 1797518335747, 'finished_ms': 0, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518335748, 'error': '', 'cancel_requested': False}
+active 51651 python3
+interrupted {'id': 'EBRJGQ3KKAFR4F4LJYTPANKCKX', 'state': 'outcome_unknown', 'created_ms': 1797518335711, 'available_ms': 1797518335711, 'started_ms': 1797518335747, 'finished_ms': 1797518336448, 'attempt': 1, 'progress': 12, 'progress_ms': 1797518336431, 'error': 'execution_lost', 'cancel_requested': False} availability {'reply': 'confirmed'} {'processes': 9, 'fd': 64, 'rss': 199856128, 'cpu': 0.8300000000000001, 'disk': 106496}
+confirmed JHZDKNJEKFZVVOO7OTJOKVHN6U succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+confirmed 3FAWO3H7MYMWE3XQKZDJ55RBZ7 succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+case core-kill 1797518338.7785654
+running {'id': '4SKI5UCASIKI6AUT6YCLIAJNKK', 'state': 'running', 'created_ms': 1797518338792, 'available_ms': 1797518338792, 'started_ms': 1797518338799, 'finished_ms': 0, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518338802, 'error': '', 'cancel_requested': False}
+pending {'id': 'DSY4ZOTB2KI36GPYQSWQMLDXXY', 'state': 'queued', 'created_ms': 1797518338994, 'available_ms': 1797518338994, 'started_ms': 0, 'finished_ms': 0, 'attempt': 0, 'progress': None, 'progress_ms': 0, 'error': '', 'cancel_requested': False}
+exit -9
+remaining []
+second {'id': 'JMQFR6MBEYKDJYDFCFZMKEH7QC', 'state': 'outcome_unknown', 'created_ms': 1797518338849, 'available_ms': 1797518338849, 'started_ms': 1797518338899, 'finished_ms': 1797518339468, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518338901, 'error': 'interrupted', 'cancel_requested': False}
+confirmed DSY4ZOTB2KI36GPYQSWQMLDXXY succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+interrupted {'id': '4SKI5UCASIKI6AUT6YCLIAJNKK', 'state': 'outcome_unknown', 'created_ms': 1797518338792, 'available_ms': 1797518338792, 'started_ms': 1797518338799, 'finished_ms': 1797518339468, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518338802, 'error': 'interrupted', 'cancel_requested': False} availability {'reply': 'confirmed'} {'processes': 9, 'fd': 64, 'rss': 200335360, 'cpu': 0.34, 'disk': 143360}
+confirmed JHZDKNJEKFZVVOO7OTJOKVHN6U succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+confirmed GQEWSFSXENEXMRSVRZTAGVYP25 succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+case core-stop 1797518340.864572
+running {'id': 'KZHQZ6U7ND2SWT6RXPDA2A7AYB', 'state': 'running', 'created_ms': 1797518340868, 'available_ms': 1797518340868, 'started_ms': 1797518340872, 'finished_ms': 0, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518340876, 'error': '', 'cancel_requested': False}
+pending {'id': 'Q3CYFAOX6WWZWZFMAWDJQND5WK', 'state': 'queued', 'created_ms': 1797518341044, 'available_ms': 1797518341044, 'started_ms': 0, 'finished_ms': 0, 'attempt': 0, 'progress': None, 'progress_ms': 0, 'error': '', 'cancel_requested': False}
+exit 0
+remaining []
+second {'id': 'QDHK3O6NO76XRFIGLXEFQEY6EL', 'state': 'outcome_unknown', 'created_ms': 1797518340892, 'available_ms': 1797518340892, 'started_ms': 1797518340922, 'finished_ms': 1797518341073, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518340927, 'error': 'execution_lost', 'cancel_requested': False}
+confirmed Q3CYFAOX6WWZWZFMAWDJQND5WK succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+interrupted {'id': 'KZHQZ6U7ND2SWT6RXPDA2A7AYB', 'state': 'outcome_unknown', 'created_ms': 1797518340868, 'available_ms': 1797518340868, 'started_ms': 1797518340872, 'finished_ms': 1797518341075, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518340876, 'error': 'execution_lost', 'cancel_requested': False} availability {'reply': 'confirmed'} {'processes': 9, 'fd': 64, 'rss': 200208384, 'cpu': 0.32000000000000006, 'disk': 180224}
+confirmed JHZDKNJEKFZVVOO7OTJOKVHN6U succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+confirmed 7S77GSYSOXIHICBN3SCRQWSQAD succeeded 404695 fd1022d8eb51a6fd65b686cba2c3c3ff2e908c5e8c38391f935ab2eac6d47c04
+during OCR [(503, 20), (503, 20), (503, 20), (503, 20)]
+after 0.05 200 503 {'processes': 5, 'fd': 44, 'rss': 115908608, 'cpu': 0.53, 'disk': 7348224}
+after 0.5 200 503 {'processes': 9, 'fd': 69, 'rss': 222007296, 'cpu': 0.8999999999999999, 'disk': 7348224}
+after 2 200 200 {'processes': 9, 'fd': 68, 'rss': 352845824, 'cpu': 1.44, 'disk': 7348224}
+{'id': 'YZA7LKFHADBOG6QKGUYMV54EXV', 'state': 'succeeded', 'created_ms': 1797518350200, 'available_ms': 1797518350200, 'started_ms': 1797518350235, 'finished_ms': 1797518350239, 'attempt': 1, 'progress': 1, 'progress_ms': 1797518350237, 'error': '', 'cancel_requested': False}
+after kill and retry {'id': 4, 'job': 'YZA7LKFHADBOG6QKGUYMV54EXV'} (26, 1)
+
+real	0m19.126s
+user	0m4.708s
+sys	0m1.007s

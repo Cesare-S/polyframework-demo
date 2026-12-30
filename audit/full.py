@@ -47,10 +47,6 @@ def build(root, app, docker=False):
     && python3 -m venv /opt/app-venv && /opt/app-venv/bin/pip install --no-cache-dir PyMuPDF==1.26.7
 WORKDIR /app"""))
         manifest.write_text(manifest.read_text().replace("python3,app/","/opt/app-venv/bin/python,app/"))
-        # Generated container runs as UID 65534. Grant only the disposable
-        # storage directory write access, not credentials or source.
-        subprocess.run(["sudo","chown","65534:65534",str(site/"storage")],check=True)
-        (site/"storage").chmod(0o700) if os.getuid()==65534 else subprocess.run(["sudo","chmod","700",str(site/"storage")],check=True)
     else:
         import sys
         manifest.write_text(manifest.read_text().replace("python3,app/",str(Path(sys.executable))+",app/"))
@@ -152,14 +148,17 @@ def browser_flow(browser,base,app,data,site):
     if app=="commerce": assert json.loads(payload)["total_cents"]==2598
     elif app=="documents": assert b"Invoice" in payload
     else: assert payload==b"region,cents\nnorth,1000\nsouth,1100\n"
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.screenshot(path=str(RESULTS/(app+"-mobile.png")),full_page=True)
+    layout=page.evaluate("""() => ({width:innerWidth, scroll:document.documentElement.scrollWidth,
+        overflowing:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>e.tagName+'#'+e.id).slice(0,20)})""")
+    assert layout["scroll"] <= layout["width"],layout
     page.set_viewport_size({"width":1280,"height":900})
     page.reload()
     expect(page.locator("#identity")).to_have_text("bob")
     page.locator("#items button").first.click()
     expect(page.locator("#download")).to_be_visible()
     page.screenshot(path=str(RESULTS/(app+"-desktop.png")),full_page=True)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.locator("#logout").click()
     expect(page.locator("#login-panel")).to_be_visible()
     assert not errors,errors
@@ -226,8 +225,12 @@ def docker_check(root,app,data):
     def command(*args):
         return subprocess.check_output(compose+list(args),cwd=site,text=True,timeout=420)
     try:
-        command("build","--build-arg","POLY_PYTHON=1")
-        command("up","-d")
+        # BuildKit reads the build context as the host user. Only transfer
+        # the disposable storage directory after the image is built.
+        (RESULTS/(app+"-build.log")).write_text(command("build","--build-arg","POLY_PYTHON=1"))
+        subprocess.run(["sudo","chown","65534:65534",str(site/"storage")],check=True)
+        subprocess.run(["sudo","chmod","700",str(site/"storage")],check=True)
+        command("up","-d","--no-build")
         base="http://127.0.0.1:8080"
         for _ in range(100):
             try:
@@ -266,18 +269,32 @@ def main():
         # Docker's unprivileged user must traverse the bind-mounted project.
         root.chmod(0o755)
         if mode=="mixed": mixed_load(root)
-        elif mode=="docker":
-            for app in APPS: docker_check(root,app,datasets[app])
         else:
-            with sync_playwright() as pw:
-                browser=pw.chromium.launch()
+            import traceback
+            failed=[]
+            if mode=="docker":
                 for app in APPS:
-                    site=build(root,app)
-                    with server(site) as (base,_):
-                        api_security(base,app,datasets[app])
-                        ref=browser_flow(browser,base,app,datasets[app],site)
-                    with server(site) as (base,_): persistence(base,app,ref,datasets[app])
-                browser.close()
+                    try: docker_check(root,app,datasets[app])
+                    except Exception:
+                        traceback.print_exc()
+                        failed.append(app)
+            elif mode=="browser":
+                with sync_playwright() as pw:
+                    browser=pw.chromium.launch()
+                    for app in APPS:
+                        try:
+                            site=build(root,app)
+                            with server(site) as (base,_):
+                                api_security(base,app,datasets[app])
+                                ref=browser_flow(browser,base,app,datasets[app],site)
+                            with server(site) as (base,_): persistence(base,app,ref,datasets[app])
+                        except Exception:
+                            traceback.print_exc()
+                            failed.append(app)
+                    browser.close()
+            else: raise ValueError("Unknown validation mode: "+mode)
+            record("application_batch",mode=mode,failed=failed)
+            if failed: raise SystemExit(1)
     record("full_validation_complete",mode=mode)
 
 if __name__=="__main__":main()

@@ -40,3 +40,8 @@ Do not change scheduler, SDK memory management or job protocol based on these re
 ## Diagnostic disposition
 
 The four original concerns do not presently justify a core rewrite or SDK changes. Document stable operation keys, transient 503 retry behavior, waiter tuning and OCR dependency attribution. Keep v0.3.1 pinned for the next validation phase. The diagnostic suite is complete within its stated scope; complete authenticated applications, browser workflows, mixed sustained loads, Docker deployment, IDE experience and architecture consolidation are still pending. Do not equate the green diagnostic run with production readiness.
+
+
+## First full application run — 52784911406
+
+Commit 0845ecb. Diagnostic and mixed jobs passed; browser and Docker failed. Browser commerce passed all tested security, UI and restart flows. Documents passed security, processing and download, then failed the strict mobile overflow assertion; analytics was not reached. Docker failed in BuildKit before container startup: the fixture had changed storage ownership to UID 65534 and mode 0700 before image construction. Mixed workload completed 600 operations (200 per app, 100 per client) in five minutes, zero submission retries, all results verified and downloaded, exact database row/job cardinality (200/200 each) and commerce stock consistency. The mixed document workload uses text PDFs, not repeated OCR. The correction retains the strict overflow check and private storage permissions, changes their application order, and reports each app independently even when one fails. Revalidation pending.

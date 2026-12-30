@@ -1,0 +1,216 @@
+"""Run real applications using only the pinned public executable and native runtimes."""
+import concurrent.futures
+import contextlib
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import time
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+
+import pymupdf
+
+ROOT = Path(__file__).resolve().parents[1]
+POLY = str(Path(sys.argv[1]).resolve())
+RESULTS = ROOT / "results"
+RESULTS.mkdir(exist_ok=True)
+ENV = dict(os.environ)
+ENV["PATH"] = str(Path(sys.executable).parent) + os.pathsep + ENV["PATH"]
+
+def cli(site, *args):
+    return subprocess.check_output([POLY, *args], cwd=site, env=ENV, text=True, timeout=30)
+
+def record(kind, **values):
+    print(json.dumps({"test":kind, **values}, sort_keys=True), flush=True)
+
+def build(root, app, name=None):
+    site = root / (name or app)
+    cli(root, "create", site.name)
+    shutil.copytree(ROOT / app, site, dirs_exist_ok=True)
+    (site / ".env").write_text(f"APP_NAME={app}\nAPP_DEBUG=false\n")
+    # Use the installed virtual environment interpreter, not a copied SDK.
+    manifest = site / "poly.toon"
+    manifest.write_text(manifest.read_text().replace("python3,app/", str(Path(sys.executable)) + ",app/"))
+    cli(site, "validate")
+    return site
+
+@contextlib.contextmanager
+def server(site):
+    with (RESULTS / (site.name + ".stderr")).open("w") as err, (RESULTS / (site.name + ".stdout")).open("w") as out:
+        p = subprocess.Popen([POLY,"dev"],cwd=site,env=ENV,stdout=out,stderr=err)
+        try:
+            for _ in range(150):
+                lines = (RESULTS / (site.name + ".stdout")).read_text().splitlines()
+                addresses = [line.split()[-1] for line in lines if line.startswith("Listening on ")]
+                if addresses:
+                    yield addresses[-1], p
+                    return
+                if p.poll() is not None:
+                    raise RuntimeError(f"{site.name} exited: {p.returncode}")
+                time.sleep(.1)
+            raise RuntimeError(f"{site.name} did not start")
+        finally:
+            if p.poll() is None:
+                p.terminate()
+                try:
+                    p.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    p.kill()
+                    p.wait()
+
+def request(base, path, body=None, headers=None):
+    req=Request(base+path,data=body,headers=headers or {})
+    try:
+        with urlopen(req, timeout=10) as r:
+            return r.status,r.read()
+    except HTTPError as e:
+        return e.code,e.read()
+
+def submit(base, data, key, extra=None):
+    return request(base, "/submit", data, {"Content-Type":"application/octet-stream", "X-Operation-Key":key, **(extra or {})})
+
+def accepted(response):
+    status, body=response
+    assert status==202, (status,body)
+    return json.loads(body)["id"]
+
+def wait(base, jid):
+    deadline=time.monotonic()+45
+    while time.monotonic()<deadline:
+        code, raw=request(base, "/jobs/"+jid)
+        if code==200:
+            state=json.loads(raw)
+            if state["state"]=="succeeded":
+                return state["data"]
+            assert state["state"] not in ("failed","cancelled","outcome_unknown"),state
+        else:
+            assert code in (503,504), (code,raw)
+        time.sleep(.05)
+    raise AssertionError("job timed out")
+
+def rss(pid, children=False):
+    pids=[pid]
+    if children:
+        pids += [int(x) for x in Path(f"/proc/{pid}/task/{pid}/children").read_text().split()]
+    total=0
+    for p in pids:
+        try:
+            status=Path(f"/proc/{p}/status").read_text()
+            total+=int(next(s.split()[1] for s in status.splitlines() if s.startswith("VmRSS:")))
+        except (FileNotFoundError,StopIteration):
+            continue
+    return total
+
+def commerce(root):
+    site=build(root,"commerce")
+    with server(site) as (base,p):
+        assert json.loads(request(base,"/info")[1])["app"]=="commerce"
+        order=json.dumps({"ref":"lost-ack","qty":3}).encode()
+        code,_=submit(base,order,"lost-ack",{"X-Audit-Crash":"1"})
+        assert code in (500,503,504),code
+        for _ in range(30):
+            response=submit(base,order,"lost-ack")
+            if response[0]==202: break
+            time.sleep(.2)
+        jid=accepted(response)
+        assert accepted(submit(base,order,"lost-ack"))==jid
+        assert wait(base,jid)["total_cents"]==3897
+        assert json.loads(request(base,"/download/"+jid)[1])["qty"]==3
+        with sqlite3.connect(site/"storage/orders.db") as db:
+            assert db.execute("SELECT COUNT(*) FROM orders").fetchone()[0]==1
+        record("commerce_lost_ack",initial_http=code,job=jid,orders=1)
+        with concurrent.futures.ThreadPoolExecutor(4) as pool:
+            outcomes=list(pool.map(lambda i:submit(base,json.dumps({"ref":f"order-{i}","qty":2}).encode(),f"order-{i}"),range(24)))
+        ids=[accepted(r) for r in outcomes if r[0]==202]
+        for j in ids: assert wait(base,j)["total_cents"]==2598
+        record("commerce_concurrency",accepted=len(ids),statuses=[r[0] for r in outcomes])
+
+def pdf():
+    with pymupdf.open() as original:
+        page=original.new_page()
+        page.insert_text((72,100),"Invoice 2026 12345",fontsize=24)
+        pix=page.get_pixmap(dpi=120)
+        with pymupdf.open() as scan:
+            scan.new_page().insert_image(page.rect,pixmap=pix)
+            return scan.tobytes()
+
+def documents(root):
+    data=pdf()
+    direct=[]
+    for i in range(30):
+        with pymupdf.open(stream=data,filetype="pdf") as doc:
+            page=doc[0]
+            text=page.get_text(textpage=page.get_textpage_ocr(language="eng",dpi=180,full=True))
+            assert "Invoice" in text
+        if i%5==4: direct.append(rss(os.getpid()))
+    record("ocr_native_rss_kib",samples=direct)
+    site=build(root,"documents")
+    with server(site) as (base,p):
+        samples=[rss(p.pid,True)]
+        for i in range(30):
+            jid=accepted(submit(base,data,f"document-{i}"))
+            result=wait(base,jid)
+            assert result["sha256"]==hashlib.sha256(data).hexdigest()
+            code,content=request(base,"/download/"+jid)
+            assert code==200 and b"Invoice" in content
+            if i%5==4: samples.append(rss(p.pid,True))
+        record("ocr_framework_rss_kib",samples=samples,documents=30,pdf_bytes=len(data))
+
+def analytics(root):
+    site=build(root,"analytics")
+    data=b"region,cents\n"+b"north,7\nsouth,11\n"*10000
+    with server(site) as (base,p):
+        before=rss(p.pid,True)
+        start=time.monotonic()
+        jid=accepted(submit(base,data,"import-1"))
+        result=wait(base,jid)
+        assert result["totals"]=={"north":70000,"south":110000}
+        assert result["sha256"]==hashlib.sha256(data).hexdigest()
+        assert request(base,"/download/"+jid)==(200,b"region,cents\nnorth,70000\nsouth,110000\n")
+        record("analytics_binary",bytes=len(data),elapsed_ms=round((time.monotonic()-start)*1000),rss_before_kib=before,rss_after_kib=rss(p.pid,True))
+        with concurrent.futures.ThreadPoolExecutor(16) as pool:
+            outcomes=list(pool.map(lambda i:submit(base,data,f"burst-{i}"),range(32)))
+        record("analytics_burst",statuses=[r[0] for r in outcomes])
+    site=build(root,"analytics","analytics-capacity")
+    manifest=site/"poly.toon"
+    manifest.write_text(manifest.read_text().replace("count: 1000","count: 2").replace("retention_seconds: 300","retention_seconds: 3"))
+    with server(site) as (base,p):
+        for i in range(2): wait(base,accepted(submit(base,data,f"cap-{i}")))
+        rejected=submit(base,data,"cap-full")
+        assert rejected[0]==409,rejected
+        time.sleep(5)
+        wait(base,accepted(submit(base,data,"cap-recovered")))
+        record("queue_count_retention",rejected_http=rejected[0],error=json.loads(rejected[1]),recovered=True)
+    site=build(root,"analytics","analytics-bytes")
+    manifest=site/"poly.toon"
+    manifest.write_text(manifest.read_text().replace("mib: 128","mib: 1"))
+    with server(site) as (base,p):
+        rejected=submit(base,b"region,cents\n"+b"north,7\n"*200000,"oversize")
+        assert rejected[0]==409,rejected
+        wait(base,accepted(submit(base,data,"small")))
+        record("queue_byte_capacity",rejected_http=rejected[0],error=json.loads(rejected[1]),small_accepted=True)
+
+def main():
+    assert cli(ROOT,"--version").strip()=="poly 0.3.1"
+    failed=[]
+    with tempfile.TemporaryDirectory() as tmp:
+        root=Path(tmp)
+        for test in (commerce,documents,analytics):
+            try:
+                test(root)
+                record("application_complete",app=test.__name__)
+            except Exception:
+                import traceback
+                traceback.print_exc()
+                failed.append(test.__name__)
+    record("audit_complete",failed=failed)
+    if failed: raise SystemExit(1)
+
+if __name__=="__main__":
+    main()

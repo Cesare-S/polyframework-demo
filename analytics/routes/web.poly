@@ -1,0 +1,4 @@
+GET /info http api.info
+POST /submit http api.submit
+GET /jobs/{id} http api.inspect
+GET /download/{id} http api.download

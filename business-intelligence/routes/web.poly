@@ -1,4 +1,0 @@
-GET / call site.datasets
-GET /history call site.history
-GET /report/{id} call insights.report
-GET /report/{id}/{start}/{end}/{category} call insights.report

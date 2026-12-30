@@ -8,6 +8,13 @@ import csv
 import hashlib
 import io
 def process(job, args):
+    if args["mode"] == "binary":
+        resource = args["file"]
+        digest = hashlib.sha256()
+        with resource.open() as stream:
+            for chunk in iter(lambda: stream.read(65536), b""):
+                digest.update(chunk)
+        return {"summary": {"sha256": digest.hexdigest(), "bytes": resource.size}, "file": resource}
     with args["file"].open() as stream:
         data = stream.read()
     totals = {}

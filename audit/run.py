@@ -1,6 +1,7 @@
 """Run real applications using only the pinned public executable and native runtimes."""
 import concurrent.futures
 import contextlib
+from collections import Counter
 import hashlib
 import json
 import os
@@ -221,12 +222,59 @@ def analytics(root):
         wait(base,accepted(submit(base,data,"small")))
         record("queue_byte_capacity",rejected_http=rejected[0],error=json.loads(rejected[1]),small_accepted=True)
 
+def resource_profile(root):
+    site = build(root, "analytics", "binary-profile")
+    with server(site) as (base, p):
+        for size in (65536, 1 << 20, 4 << 20, 8 << 20):
+            data = os.urandom(size)
+            digest = hashlib.sha256(data).hexdigest()
+            for trial in range(3):
+                start = time.monotonic()
+                jid = accepted(submit(base, data, f"binary-{size}-{trial}", {"X-Audit-Mode": "binary"}))
+                assert wait(base, jid) == {"bytes": size, "sha256": digest}
+                code, payload = request(base, "/download/" + jid)
+                assert code == 200 and payload == data
+                record("binary_roundtrip", bytes=size, trial=trial,
+                       elapsed_ms=round((time.monotonic()-start)*1000), rss_kib=memory(p.pid))
+        time.sleep(2)
+        record("binary_idle", rss_kib=memory(p.pid))
+
+def concurrency_profile(root):
+    # Same application, same inputs, same concurrency; change one knob at a time.
+    data = b"region,cents\n" + b"north,7\nsouth,11\n"*10000
+    for waiters, instances in ((3,2),(16,2),(16,4)):
+        site = build(root, "analytics", f"pool-w{waiters}-p{instances}")
+        manifest = site/"poly.toon"
+        manifest.write_text(manifest.read_text().replace("  rpc_pool: true\n",
+            f"  rpc_pool: true\n  rpc_waiters: {waiters}\n  rpc_instances:\n    api: {instances}\n    compute: {instances}\n"))
+        cli(site,"validate")
+        with server(site) as (base,p):
+            for parallel in (4,16):
+                for trial in range(3):
+                    def send(i):
+                        start = time.monotonic()
+                        status, body = submit(base,data,f"matrix-{parallel}-{trial}-{i}")
+                        return status, body, round((time.monotonic()-start)*1000)
+                    start = time.monotonic()
+                    with concurrent.futures.ThreadPoolExecutor(parallel) as pool:
+                        outcomes = list(pool.map(send,range(32)))
+                    elapsed = round((time.monotonic()-start)*1000)
+                    assert all(code in (202,503,504) for code,_,_ in outcomes), outcomes
+                    ids = [json.loads(body)["id"] for code,body,_ in outcomes if code == 202]
+                    assert ids
+                    for jid in ids:
+                        assert wait(base,jid)["totals"] == {"north":70000,"south":110000}
+                    record("pool_matrix", waiters=waiters, instances_per_namespace=instances,
+                           clients=parallel, trial=trial, statuses=dict(Counter(code for code,_,_ in outcomes)),
+                           completed=len(ids), submit_elapsed_ms=elapsed,
+                           response_ms=[ms for _,_,ms in outcomes], rss_kib=memory(p.pid))
+
 def main():
     assert cli(ROOT,"--version").strip()=="poly 0.3.1"
     failed=[]
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
-        for test in (commerce,documents,analytics):
+        for test in (commerce,documents,analytics,resource_profile,concurrency_profile):
             try:
                 test(root)
                 record("application_complete",app=test.__name__)

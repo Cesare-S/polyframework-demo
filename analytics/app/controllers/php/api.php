@@ -20,7 +20,7 @@ function info($r) {
 function submit($r) {
     try {
         $key=$r->headers->get('X-Operation-Key');
-        $id=Job::dispatch('compute.process',['file'=>$r->resource()],['key'=>$key ?? '']);
+        $id=Job::dispatch('compute.process',['file'=>$r->resource(),'mode'=>$r->headers->get('X-Audit-Mode') ?? 'csv'],['key'=>$key ?? '']);
         return Response::json(['id'=>$id],202);
     } catch (RpcError $e) {
         return Response::json(['code'=>$e->getCode()],409);

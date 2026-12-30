@@ -269,12 +269,94 @@ def concurrency_profile(root):
                            completed=len(ids), submit_elapsed_ms=elapsed,
                            response_ms=[ms for _,_,ms in outcomes], rss_kib=memory(p.pid))
 
+def commerce_profile(root):
+    # Fresh pools distinguish admission from the previous test's injected crash.
+    for waiters in (3, 16):
+        for recovered in (False, True):
+            site = build(root, "commerce", f"commerce-w{waiters}-crash{int(recovered)}")
+            manifest = site/"poly.toon"
+            manifest.write_text(manifest.read_text().replace("  rpc_pool: true\n", f"  rpc_pool: true\n  rpc_waiters: {waiters}\n"))
+            cli(site, "validate")
+            with server(site) as (base,p):
+                if recovered:
+                    order = {"ref":"warmup-crash","qty":1}
+                    assert submit_order(base,order,{"X-Audit-Crash":"1"})[0] in (500,503,504)
+                    original = (site/"storage/lost-ack.id").read_text()
+                    for _ in range(50):
+                        response = submit_order(base,order)
+                        if response[0] == 202:
+                            break
+                        time.sleep(.1)
+                    assert accepted(response) == original
+                    wait(base, original)
+                    # Verify replacement has started before measuring recovered capacity.
+                    deadline = time.monotonic() + 10
+                    while memory(p.pid)["workers"] != 4:
+                        assert time.monotonic() < deadline, "worker pool not restored"
+                        time.sleep(.1)
+                    time.sleep(.5)
+                for trial in range(3):
+                    orders = [{"ref":f"profile-{trial}-{i}","qty":2} for i in range(24)]
+                    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+                        outcomes = list(pool.map(lambda order: submit_order(base,order),orders))
+                    assert all(code in (202,503,504) for code,_ in outcomes), outcomes
+                    first = Counter(code for code,_ in outcomes)
+                    ids = []
+                    for order,response in zip(orders,outcomes):
+                        if response[0] != 202:
+                            for _ in range(20):
+                                response = submit_order(base,order)
+                                if response[0] == 202:
+                                    break
+                                time.sleep(.1)
+                        jid = accepted(response)
+                        assert accepted(submit_order(base,order)) == jid
+                        assert wait(base,jid)["total_cents"] == 2598
+                        ids.append(jid)
+                    assert len(set(ids)) == len(orders)
+                    with sqlite3.connect(site/"storage/orders.db") as db:
+                        count = db.execute("SELECT COUNT(*) FROM orders").fetchone()[0]
+                    assert count == 24*(trial+1)+int(recovered), count
+                    record("commerce_matrix", waiters=waiters, recovered=recovered, trial=trial,
+                           first_statuses=dict(first), eventually_completed=len(ids), total_orders=count,
+                           rss_kib=memory(p.pid))
+
+def resource_soak(root):
+    site = build(root, "analytics", "binary-retention-soak")
+    manifest = site/"poly.toon"
+    manifest.write_text(manifest.read_text().replace("mib: 128","mib: 32").replace("retention_seconds: 300","retention_seconds: 3"))
+    cli(site,"validate")
+    with server(site) as (base,p):
+        def sample(n, elapsed):
+            store = site/"storage/jobs/queue.db"
+            record("binary_soak_sample", completed=n, elapsed_s=round(elapsed,2),
+                   rss_kib=memory(p.pid), db_bytes=store.stat().st_size,
+                   core_fds=len(list(Path(f"/proc/{p.pid}/fd").iterdir())))
+        start = time.monotonic()
+        sample(0,0)
+        n = 0
+        # 120 seconds of paced requests; retention limits retained logical bytes.
+        while time.monotonic()-start < 120:
+            cycle = time.monotonic()
+            data = os.urandom(1 << 20)
+            jid = accepted(submit(base,data,f"soak-{n}",{"X-Audit-Mode":"binary"}))
+            assert wait(base,jid)=={"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest()}
+            assert request(base,"/download/"+jid)==(200,data)
+            n += 1
+            if n % 20 == 0:
+                sample(n,time.monotonic()-start)
+            time.sleep(max(0,.6-(time.monotonic()-cycle)))
+        assert n >= 20
+        time.sleep(8)
+        sample(n,time.monotonic()-start)
+        record("binary_soak_complete", completed=n, seconds=round(time.monotonic()-start,2))
+
 def main():
     assert cli(ROOT,"--version").strip()=="poly 0.3.1"
     failed=[]
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
-        for test in (commerce,documents,analytics,resource_profile,concurrency_profile):
+        for test in (commerce,documents,analytics,resource_profile,concurrency_profile,commerce_profile,resource_soak):
             try:
                 test(root)
                 record("application_complete",app=test.__name__)

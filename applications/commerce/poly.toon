@@ -1,0 +1,15 @@
+version: 1
+web:
+  rpc: true
+  rpc_pool: true
+  rpc_waiters: 16
+  address: "127.0.0.1:0"
+  jobs:
+    concurrency: 2
+    count: 1000
+    mib: 512
+    retention_seconds: 3600
+workers:
+  api[2]: php,app/controllers/php/api.php
+  compute[2]: python3,app/controllers/python/compute.py
+callers:

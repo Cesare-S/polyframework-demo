@@ -1,0 +1,7 @@
+# Application validation
+
+Three local, authenticated demo applications assembled with `poly create` from the exact published 0.3.1 binary. The shared PHP session/controller and frontend are application code, not a framework extension or replacement SDK. Each application has distinct routes/configuration, domain input validation, Python processing and its own SQLite database. Shared files are copied into each generated project by the runner, so the projects run independently.
+
+The two test accounts use a synthetic password passed in the generated ignored .env; no actual credentials or payment processing. Sessions use random tokens, hashed storage, expiry, HttpOnly/SameSite cookies, per-session CSRF and per-owner database queries. This is a local audit fixture, not a production authentication reference (no TLS, rate limiting, registration, password reset or external identity). Results are retained for one hour by the engine; expired operations need reconciliation. The document demo processes PDF text or OCR and exposes its extraction, not a full-text search index.
+
+The browser tests cover login, rejection, CSRF, per-user access, operation submission, retry identity, results and persistence. The native mixed-workload and container stages are separate from the existing diagnostic harness. See audit/full.py for the executable acceptance scenarios.

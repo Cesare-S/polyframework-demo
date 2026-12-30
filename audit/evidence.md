@@ -29,3 +29,14 @@ Four-client CSV bursts accepted 96/96 in every configuration. Final sampled aggr
 ## Disposition
 
 Do not change scheduler, SDK memory management or job protocol based on these results alone. Improve guidance for stable keys, bounded queues and waiter settings after completing the workload-specific tests. Next run: fresh and recovered commerce pools, repeat safe orders after rejected requests, and a bounded binary retention soak. Full application UI, authentication, browser testing, Docker app deployment and extended mixed-workload tests remain outside this diagnostic evidence.
+
+## Follow-up diagnostic run
+
+[Run 52781434113](https://github.com/Cesare-S/polyframework-demo/actions/runs/52781434113), commit a2851c0, succeeded. No failed assertions.
+
+- Commerce: four configurations (3/16 waiters, fresh/recovered pools), three trials of 24 orders each, four concurrent clients. All 288 orders accepted on first attempt and completed. Unique job IDs and exact SQLite cardinality verified; two additional crash warm-up orders excluded from the 288. Earlier immediate post-crash rejection is consistent with transient recovery, not conclusively attributed to a specific scheduler mechanism.
+- Binary soak: 200 exact 1 MiB upload/download round trips over 128.03 seconds including idle observation; 400 MiB combined application payload. Core RSS 10,584 KiB initially, 33,060 KiB at 20, 34,516 KiB at 200, 34,836 KiB after idle. PHP 96,664 -> 96,932 KiB; Python 34,392 KiB throughout. Core file descriptors remained 20 in every sample. Database grew from 32,768 bytes to 16,777,216 at 20 operations, then 33,689,600 at 120 and remained there through idle. This is compatible with bbolt high-water allocation and retention reuse. Physical file size is not the logical queue budget. No corruption or unbounded growth demonstrated in this short run. Peak allocations and hours-long behavior remain unverified.
+
+## Diagnostic disposition
+
+The four original concerns do not presently justify a core rewrite or SDK changes. Document stable operation keys, transient 503 retry behavior, waiter tuning and OCR dependency attribution. Keep v0.3.1 pinned for the next validation phase. The diagnostic suite is complete within its stated scope; complete authenticated applications, browser workflows, mixed sustained loads, Docker deployment, IDE experience and architecture consolidation are still pending. Do not equate the green diagnostic run with production readiness.

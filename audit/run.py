@@ -75,6 +75,10 @@ def request(base, path, body=None, headers=None):
 def submit(base, data, key, extra=None):
     return request(base, "/submit", data, {"Content-Type":"application/octet-stream", "X-Operation-Key":key, **(extra or {})})
 
+def submit_order(base, order, extra=None):
+    return request(base, "/submit", json.dumps(order).encode(),
+                   {"Content-Type": "application/json", **(extra or {})})
+
 def accepted(response):
     status, body=response
     assert status==202, (status,body)
@@ -94,40 +98,55 @@ def wait(base, jid):
         time.sleep(.05)
     raise AssertionError("job timed out")
 
-def rss(pid, children=False):
-    pids=[pid]
-    if children:
-        pids += [int(x) for x in Path(f"/proc/{pid}/task/{pid}/children").read_text().split()]
-    total=0
-    for p in pids:
-        try:
-            status=Path(f"/proc/{p}/status").read_text()
-            total+=int(next(s.split()[1] for s in status.splitlines() if s.startswith("VmRSS:")))
-        except (FileNotFoundError,StopIteration):
+def memory(pid):
+    # Include children spawned by any OS thread, not just the main Go thread.
+    processes = {}
+    for line in subprocess.check_output(["ps", "-eo", "pid=,ppid=,rss=,comm="], text=True).splitlines():
+        p, parent, rss, command = line.split(maxsplit=3)
+        processes[int(p)] = (int(parent), int(rss), command)
+    descendants = {pid}
+    while True:
+        extra = {p for p, (parent, _, _) in processes.items() if parent in descendants} - descendants
+        if not extra:
+            break
+        descendants.update(extra)
+    result = {"core": 0, "php": 0, "python": 0, "other": 0, "workers": 0}
+    for p in descendants:
+        if p not in processes:
             continue
-    return total
+        _, rss, command = processes[p]
+        runtime = "core" if p == pid else next((r for r in ("php", "python") if command.startswith(r)), "other")
+        result[runtime] += rss
+        if runtime in ("php", "python"):
+            result["workers"] += 1
+    return result
 
 def commerce(root):
     site=build(root,"commerce")
     with server(site) as (base,p):
         assert json.loads(request(base,"/info")[1])["app"]=="commerce"
-        order=json.dumps({"ref":"lost-ack","qty":3}).encode()
-        code,_=submit(base,order,"lost-ack",{"X-Audit-Crash":"1"})
+        order={"ref":"lost-ack","qty":3}
+        assert submit(base,json.dumps(order).encode(),"wrong-type")[0] == 415
+        code,_=submit_order(base,order,{"X-Audit-Crash":"1"})
         assert code in (500,503,504),code
+        original_id=(site/"storage/lost-ack.id").read_text()
         for _ in range(30):
-            response=submit(base,order,"lost-ack")
+            response=submit_order(base,order)
             if response[0]==202: break
             time.sleep(.2)
         jid=accepted(response)
-        assert accepted(submit(base,order,"lost-ack"))==jid
+        assert jid == original_id
+        assert accepted(submit_order(base,order))==jid
         assert wait(base,jid)["total_cents"]==3897
         assert json.loads(request(base,"/download/"+jid)[1])["qty"]==3
         with sqlite3.connect(site/"storage/orders.db") as db:
             assert db.execute("SELECT COUNT(*) FROM orders").fetchone()[0]==1
-        record("commerce_lost_ack",initial_http=code,job=jid,orders=1)
+        record("commerce_lost_ack",initial_http=code,job=jid,same_job=True,orders=1)
         with concurrent.futures.ThreadPoolExecutor(4) as pool:
-            outcomes=list(pool.map(lambda i:submit(base,json.dumps({"ref":f"order-{i}","qty":2}).encode(),f"order-{i}"),range(24)))
+            outcomes=list(pool.map(lambda i:submit_order(base,{"ref":f"order-{i}","qty":2}),range(24)))
+        assert all(r[0] in (202,503,504) for r in outcomes), outcomes
         ids=[accepted(r) for r in outcomes if r[0]==202]
+        assert ids
         for j in ids: assert wait(base,j)["total_cents"]==2598
         record("commerce_concurrency",accepted=len(ids),statuses=[r[0] for r in outcomes])
 
@@ -142,41 +161,47 @@ def pdf():
 
 def documents(root):
     data=pdf()
-    direct=[]
+    direct=[memory(os.getpid())["core"]]
     for i in range(30):
         with pymupdf.open(stream=data,filetype="pdf") as doc:
             page=doc[0]
             text=page.get_text(textpage=page.get_textpage_ocr(language="eng",dpi=180,full=True))
             assert "Invoice" in text
-        if i%5==4: direct.append(rss(os.getpid()))
+        if i%5==4: direct.append(memory(os.getpid())["core"])
     record("ocr_native_rss_kib",samples=direct)
     site=build(root,"documents")
     with server(site) as (base,p):
-        samples=[rss(p.pid,True)]
+        samples=[memory(p.pid)]
+        assert samples[0]["workers"] == 4, samples[0]
         for i in range(30):
             jid=accepted(submit(base,data,f"document-{i}"))
             result=wait(base,jid)
             assert result["sha256"]==hashlib.sha256(data).hexdigest()
             code,content=request(base,"/download/"+jid)
             assert code==200 and b"Invoice" in content
-            if i%5==4: samples.append(rss(p.pid,True))
+            if i%5==4: samples.append(memory(p.pid))
         record("ocr_framework_rss_kib",samples=samples,documents=30,pdf_bytes=len(data))
 
 def analytics(root):
     site=build(root,"analytics")
     data=b"region,cents\n"+b"north,7\nsouth,11\n"*10000
     with server(site) as (base,p):
-        before=rss(p.pid,True)
+        before=memory(p.pid)
         start=time.monotonic()
         jid=accepted(submit(base,data,"import-1"))
         result=wait(base,jid)
         assert result["totals"]=={"north":70000,"south":110000}
         assert result["sha256"]==hashlib.sha256(data).hexdigest()
         assert request(base,"/download/"+jid)==(200,b"region,cents\nnorth,70000\nsouth,110000\n")
-        record("analytics_binary",bytes=len(data),elapsed_ms=round((time.monotonic()-start)*1000),rss_before_kib=before,rss_after_kib=rss(p.pid,True))
+        record("analytics_binary",bytes=len(data),elapsed_ms=round((time.monotonic()-start)*1000),rss_before_kib=before,rss_after_kib=memory(p.pid))
         with concurrent.futures.ThreadPoolExecutor(16) as pool:
             outcomes=list(pool.map(lambda i:submit(base,data,f"burst-{i}"),range(32)))
-        record("analytics_burst",statuses=[r[0] for r in outcomes])
+        assert all(r[0] in (202,503,504) for r in outcomes), outcomes
+        ids=[accepted(r) for r in outcomes if r[0]==202]
+        assert ids
+        for jid in ids:
+            assert wait(base,jid)["totals"]=={"north":70000,"south":110000}
+        record("analytics_burst",statuses=[r[0] for r in outcomes],completed=len(ids))
     site=build(root,"analytics","analytics-capacity")
     manifest=site/"poly.toon"
     manifest.write_text(manifest.read_text().replace("count: 1000","count: 2").replace("retention_seconds: 300","retention_seconds: 3"))

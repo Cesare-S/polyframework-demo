@@ -31,7 +31,11 @@ function submit($r) {
     if ((int)$s->fetchColumn() !== $qty) { $db->exec('ROLLBACK'); return Response::text('Conflicting order',409); }
     $db->exec('COMMIT');
     $id=Job::dispatch('compute.process',['ref'=>$ref,'qty'=>$qty],['key'=>'order:'.$ref]);
-    if ($r->headers->get('X-Audit-Crash')==='1') exit(81);
+    if ($r->headers->get('X-Audit-Crash')==='1') {
+        // Test-only crash injection: retain the exact ID returned before exit.
+        if (file_put_contents('storage/lost-ack.id', $id) !== strlen($id)) throw new RuntimeException('Audit marker failed');
+        exit(81);
+    }
     return Response::json(['id'=>$id],202);
 }
 Worker::serve([], http:['api.info'=>'info','api.submit'=>'submit','api.inspect'=>'inspectJob','api.download'=>'downloadJob']);

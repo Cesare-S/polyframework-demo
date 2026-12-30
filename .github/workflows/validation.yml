@@ -43,3 +43,45 @@ jobs:
           name: validation-03-evidence
           path: results/
           if-no-files-found: warn
+  application:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [browser, mixed, docker]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install native application dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y php-cli php-sqlite3 tesseract-ocr-eng
+          python3 -m venv "$RUNNER_TEMP/audit-venv"
+          "$RUNNER_TEMP/audit-venv/bin/pip" install 'PyMuPDF==1.26.7' 'playwright==1.51.0'
+      - if: matrix.mode == 'browser'
+        run: "$RUNNER_TEMP/audit-venv/bin/python -m playwright install --with-deps chromium"
+      - name: Install exact public release
+        run: |
+          mkdir -p "$RUNNER_TEMP/poly" results
+          cd "$RUNNER_TEMP/poly"
+          for file in VERSION SHA256SUMS poly-linux-amd64; do
+            curl --fail --location --retry 3 "https://github.com/Cesare-S/PolyFramework-Releases/releases/download/v0.3.1/$file" -o "$file"
+          done
+          test "$(cat VERSION)" = 0.3.1
+          grep -E '  (VERSION|poly-linux-amd64)$' SHA256SUMS | sha256sum --strict -c -
+          echo '29321637d322b078b27ad5acd521d6d930fd4a9f8b89e456893feafc9ed4e14f  poly-linux-amd64' | sha256sum -c -
+          chmod 755 poly-linux-amd64
+      - name: Execute application acceptance
+        env:
+          TESSDATA_PREFIX: /usr/share/tesseract-ocr/5/tessdata
+        run: |
+          set -o pipefail
+          "$RUNNER_TEMP/audit-venv/bin/python" -u audit/full.py "$RUNNER_TEMP/poly/poly-linux-amd64" "${{ matrix.mode }}" 2>&1 | tee results/full.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: application-${{ matrix.mode }}-evidence
+          path: results/
+          if-no-files-found: warn

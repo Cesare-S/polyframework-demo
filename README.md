@@ -15,3 +15,7 @@ The first CI run rejected the commerce request with HTTP 415 because the audit h
 Follow-up diagnostics: repeated binary round trips of 64 KiB, 1, 4 and 8 MiB use streaming SHA-256 without OCR, and verify exact returned bytes. The pool matrix repeats identical CSV bursts with 3/16 waiters, 2/4 instances per namespace and 4/16 clients, recording response times, accepted and completed jobs, and RSS. These are configuration comparisons, not a production capacity guarantee. They do not measure internal copy counts or peak allocations.
 
 Recorded findings: [diagnostic evidence](audit/evidence.md). Follow-up isolates clean versus recovered commerce pools and verifies safe retries and order cardinality, and runs a two-minute paced 1 MiB binary retention test with RSS, database size and descriptor samples. The latter is a short soak, not a long-duration production test.
+
+## Application validation phase
+
+See [the three standalone application overlays](applications/README.md). The existing diagnostic harness remains unchanged; audit/full.py adds browser/authorization and restart, a five-minute mixed native workload across all three engines, and a Docker Compose recreation scenario for every app. These are new acceptance tests, not yet observed results. CI stores browser screenshots and execution evidence.

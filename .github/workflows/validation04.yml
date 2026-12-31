@@ -1,0 +1,98 @@
+name: Independent validation 04
+on:
+  pull_request:
+    paths:
+      - 'validation04/**'
+      - '.github/workflows/validation04.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  database:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        driver: [sqlite, mysql, mongodb]
+        mode: [native, docker]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install public CLI
+        run: |
+          mkdir -p "$RUNNER_TEMP/poly" results
+          cd "$RUNNER_TEMP/poly"
+          for file in VERSION SHA256SUMS poly-linux-amd64; do
+            curl --fail --location --retry 3 "https://github.com/Cesare-S/PolyFramework-Releases/releases/download/v0.4.0/$file" -o "$file"
+          done
+          test "$(cat VERSION)" = 0.4.0
+          grep -E '  (VERSION|poly-linux-amd64)$' SHA256SUMS | sha256sum --strict -c -
+          echo 'eb92e07ed1aa516412fa583365ef3ad09cf169a2d9b5f5d9abbd8790b773298a  poly-linux-amd64' | sha256sum -c -
+          chmod 755 poly-linux-amd64
+      - name: Native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y php-cli php-sqlite3 php-mysql python3-venv
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install 'PyMySQL[rsa]==1.1.1' 'PyMongo==4.10.1'
+      - name: Native MongoDB PHP dependencies
+        if: matrix.mode == 'native' && matrix.driver == 'mongodb'
+        uses: shivammathur/setup-php@2.41.0
+        with:
+          php-version: '8.5'
+          extensions: mongodb-2.6.0
+          tools: composer:v2
+          coverage: none
+        env:
+          fail-fast: 'true'
+      - if: matrix.mode == 'native' && matrix.driver == 'mongodb'
+        run: |
+          php -r 'if (phpversion("mongodb") !== "2.6.0") exit(1);'
+          mkdir -p "$RUNNER_TEMP/mongo-php"
+          cd "$RUNNER_TEMP/mongo-php"
+          composer require mongodb/mongodb:2.6.0 --no-interaction
+          composer check-platform-reqs
+          composer audit --no-interaction
+          echo "TEST_MONGO_VENDOR=$PWD/vendor" >> "$GITHUB_ENV"
+          docker run -d --name test-mongo -p 127.0.0.1::27017 mongo:7.0
+          port=$(docker port test-mongo 27017/tcp | cut -d: -f2)
+          echo "TEST_MONGO_URL=mongodb://127.0.0.1:$port" >> "$GITHUB_ENV"
+      - if: matrix.mode == 'native' && matrix.driver == 'mysql'
+        run: |
+          docker run -d --name test-mysql -e MYSQL_ROOT_PASSWORD=synthetic-root -e MYSQL_DATABASE=poly_demo -e MYSQL_USER=poly_demo -e MYSQL_PASSWORD=synthetic-password -p 127.0.0.1::3306 mysql:8.4
+          port=$(docker port test-mysql 3306/tcp | cut -d: -f2)
+          echo "TEST_MYSQL_URL=mysql://poly_demo:synthetic-password@127.0.0.1:$port/poly_demo" >> "$GITHUB_ENV"
+      - name: Native database readiness
+        if: matrix.mode == 'native' && matrix.driver != 'sqlite'
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" - <<'PY'
+          import os,time
+          from urllib.parse import urlsplit
+          for _ in range(60):
+              try:
+                  if "TEST_MYSQL_URL" in os.environ:
+                      import pymysql
+                      u=urlsplit(os.environ["TEST_MYSQL_URL"])
+                      pymysql.connect(host=u.hostname,port=u.port,user=u.username,password=u.password,database=u.path[1:],connect_timeout=2).close()
+                  else:
+                      from pymongo import MongoClient
+                      with MongoClient(os.environ["TEST_MONGO_URL"],serverSelectionTimeoutMS=2000) as c:
+                          c.admin.command("ping")
+                  break
+              except Exception as e:
+                  print(type(e).__name__,flush=True)
+                  time.sleep(2)
+          else: raise SystemExit("Database not ready")
+          PY
+      - name: Run fresh application and migration acceptance
+        run: |
+          set -o pipefail
+          "$RUNNER_TEMP/venv/bin/python" -u validation04/check.py "$RUNNER_TEMP/poly/poly-linux-amd64" "${{ matrix.driver }}" "${{ matrix.mode }}" 2>&1 | tee results/validation04.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: validation04-${{ matrix.driver }}-${{ matrix.mode }}
+          path: results/
+          if-no-files-found: warn

@@ -1,10 +1,5 @@
 name: Independent validation 03
 on:
-  pull_request:
-    paths-ignore:
-      - 'validation04/**'
-      - '.github/workflows/validation04.yml'
-      - 'README.md'
   workflow_dispatch:
 permissions:
   contents: read

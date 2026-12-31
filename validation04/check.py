@@ -25,14 +25,15 @@ assert DRIVER in ("sqlite","mysql","mongodb") and MODE in ("native","docker")
 def record(test,**values):
     print(json.dumps({"test":test,"driver":DRIVER,"mode":MODE,**values},sort_keys=True),flush=True)
 
-def command(args,cwd,ok=True,timeout=180):
-    p=subprocess.run(args,cwd=cwd,text=True,capture_output=True,timeout=timeout)
+def command(args,cwd,ok=True,timeout=180,env=None):
+    p=subprocess.run(args,cwd=cwd,text=True,capture_output=True,timeout=timeout,env=env)
     if (p.returncode==0)!=ok:
         raise AssertionError((args,p.returncode,p.stdout,p.stderr))
     return p.stdout
 
 def cli(site,*args,ok=True):
-    return command([POLY,*args],site,ok)
+    # Host CLI creates migration templates; Compose uses its own interpreter.
+    return command([POLY,*args],site,ok,env=dict(os.environ,MIGRATION_PYTHON=sys.executable))
 
 def migration_files(site,call):
     ext="json" if DRIVER=="mongodb" else "sql"
@@ -63,7 +64,7 @@ def setup(root):
     if MODE=="docker":
         if DRIVER=="mysql": env="MYSQL_URL=mysql://poly_demo:synthetic-password@db:3306/poly_demo"
         if DRIVER=="mongodb": env="MONGO_URL=mongodb://db:27017\nMONGO_DATABASE=poly_demo"
-    (site/".env").write_text(f"APP_DRIVER={DRIVER}\nAPP_DEBUG=false\nMIGRATION_PYTHON={python}\n{env}\n")
+    (site/".env").write_text(f"APP_DRIVER={DRIVER}\nAPP_DEBUG=true\nMIGRATION_PYTHON={python}\n{env}\n")
     (site/".env").chmod(0o600)
     if DRIVER=="mongodb" and MODE=="native":
         shutil.copytree(os.environ["TEST_MONGO_VENDOR"],site/"vendor")
@@ -84,6 +85,9 @@ def native_server(site):
             p.terminate()
             try: p.wait(timeout=10)
             except subprocess.TimeoutExpired: p.kill();p.wait();raise
+
+def compose_command(site,*args,ok=True):
+    return command(["docker","compose","-p","validation04"+DRIVER,*args],site,ok,timeout=600)
 
 def docker_setup(site):
     f=site/"Dockerfile"
@@ -111,7 +115,7 @@ def docker_setup(site):
         text=text.replace("volumes:\n  jobs:","  db:\n    image: mongo:7.0\n    volumes:\n      - dbdata:/data/db\nvolumes:\n  dbdata:\n  jobs:")
     compose.write_text(text)
     def dc(*args,ok=True):
-        return command(["docker","compose","-p","validation04"+DRIVER,*args],site,ok,timeout=600)
+        return compose_command(site,*args,ok=ok)
     dc("build","--build-arg","POLY_PYTHON=1")
     subprocess.run(["sudo","chown","65534:65534",str(site/"storage")],check=True)
     subprocess.run(["sudo","chmod","700",str(site/"storage")],check=True)
@@ -130,40 +134,46 @@ def http(base,path,data=None):
     req=Request(base+path,data=None if data is None else json.dumps(data).encode(),headers={"Content-Type":"application/json"})
     try:
         with urlopen(req,timeout=10) as r: return r.status,json.load(r)
-    except HTTPError as e: return e.code,json.load(e)
+    except HTTPError as e:
+        raw=e.read().decode('utf-8',errors='replace')
+        try: body=json.loads(raw)
+        except ValueError: body=raw[:1000]
+        record('http_error',path=path,status=e.code,body=body)
+        return e.code,body
 
 def verify(base,start,count):
     def one(i):
         ref=f"order-{i}"
-        for _ in range(8):
+        for attempt in range(8):
             code,body=http(base,"/api/items",{"ref":ref,"qty":2})
             if code==200: break
             assert code in (503,504),(code,body)
             time.sleep(.15)
         assert code==200 and body=={"ref":ref,"qty":2},(code,body)
+        return attempt
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        list(pool.map(one,range(start,start+count)))
+        retries=sum(pool.map(one,range(start,start+count)))
     # Replay every key and reject a conflicting duplicate.
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        list(pool.map(one,range(start,start+count)))
+        retries+=sum(pool.map(one,range(start,start+count)))
     assert http(base,"/api/items",{"ref":f"order-{start}","qty":3})[0]==409
     expected={"count":start+count,"total":2*(start+count)}
     if DRIVER=="mysql": expected["stock"]=1000-expected["total"]
     assert http(base,"/api/summary")== (200,expected)
-    record("application_workload",new=count,replays=count,**expected)
+    record("application_workload",new=count,replays=count,retries=retries,**expected)
 
 def run(root):
     site=setup(root)
-    if MODE=="docker":
-        # Generate the migration templates as the host owner; then run the
-        # actual migrations inside the same unprivileged application image.
-        folder,ext,n=migration_files(site,lambda *a,**kw:cli(site,*a,**kw))
-        dc=docker_setup(site)
-        call=lambda *a,**kw:dc("run","--rm","--no-deps","--entrypoint","poly","app",*a,**kw)
-    else:
-        call=lambda *a,**kw:cli(site,*a,**kw)
-        folder,ext,n=migration_files(site,call)
+    dc=lambda *a,**kw:compose_command(site,*a,**kw)
     try:
+        if MODE=="docker":
+            # Host creates the templates, the unprivileged container applies them.
+            folder,ext,n=migration_files(site,lambda *a,**kw:cli(site,*a,**kw))
+            docker_setup(site)
+            call=lambda *a,**kw:dc("run","--rm","--no-deps","--entrypoint","poly","app",*a,**kw)
+        else:
+            call=lambda *a,**kw:cli(site,*a,**kw)
+            folder,ext,n=migration_files(site,call)
         cli(site,"validate")
         if MODE=="native": cli(site,"doctor");cli(site,"sdk","sync")
         assert call("migrate","status","main").count("pending")==n
@@ -210,10 +220,17 @@ def run(root):
         record("schema_evolution_preserves_data",count=80)
     finally:
         if MODE=="docker":
-            try: (RESULTS/"compose.log").write_text(dc("logs","--no-color"))
+            try:
+                p=subprocess.run(["docker","compose","-p","validation04"+DRIVER,"logs","--no-color"],cwd=site,text=True,capture_output=True,timeout=60)
+                (RESULTS/"compose.log").write_text(p.stdout+p.stderr)
+                if sys.exc_info()[0] is not None: print((p.stdout+p.stderr)[-6000:],file=sys.stderr)
+                dc("down","--volumes","--rmi","local")
             finally:
-                try: dc("down","--volumes","--rmi","local")
-                finally: subprocess.run(["sudo","chown","-R",f"{os.getuid()}:{os.getgid()}",str(site/"storage")],check=True)
+                subprocess.run(["sudo","chown","-R",f"{os.getuid()}:{os.getgid()}",str(site/"storage")],check=True)
+        elif sys.exc_info()[0] is not None:
+            for log in ('server.stdout','server.stderr'):
+                file=RESULTS/log
+                if file.exists(): print(file.read_text()[-6000:],file=sys.stderr)
 
 if __name__=="__main__":
     with tempfile.TemporaryDirectory() as d:

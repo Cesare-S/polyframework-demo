@@ -19,3 +19,6 @@ Recorded findings: [diagnostic evidence](audit/evidence.md). Follow-up isolates 
 ## Application validation phase
 
 See [the three standalone application overlays](applications/README.md). The existing diagnostic harness remains unchanged; audit/full.py adds browser/authorization and restart, a five-minute mixed native workload across all three engines, and a Docker Compose recreation scenario for every app. These are new acceptance tests, not yet observed results. CI stores browser screenshots and execution evidence.
+## Independent validation 04
+
+See [fresh-project database acceptance](validation04/README.md), using public v0.4.0. The v0.3.1 suite remains historical; it is not an upgrade requirement.

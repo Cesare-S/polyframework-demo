@@ -1,55 +1,21 @@
-# PolyFramework 0.1.0 sul campo
+# PolyFramework independent validation 03
 
-Validazione indipendente del server di sviluppo su tre progetti generati separatamente con `poly create`. **Tre demo pubbliche locali parziali. Usare solo dati sintetici.** Nessun account, pagamento, caricamento dal browser o chiamata diretta PHP ↔ Python. Le due lingue hanno route autonome e leggono i dati applicativi del rispettivo progetto. Il browser riceve viste HTML.
+Pinned public release: **0.3.1**. Three fresh API-first applications are assembled from the installed CLI's generated project, with independent application controllers and services in this repository. No framework source or modified SDK is used at runtime. Previous validation is retained in Git history at 33846802c2e2288f3690bab26318aa3ae6e915af.
 
-|Progetto e istruzioni|Porta|Flusso verificato|Valutazione|
-|---|---:|---|---|
-|[Field Supply](ecommerce/README.md)|8081|Catalogo, preventivo, prodotti correlati e vendite|[Ecommerce](reports/ecommerce.md)|
-|[Papertrail](document-management/README.md)|8082|Import locale, ricerca, OCR, anteprima e stati|[Documenti](reports/document-management.md)|
-|[Metric Studio](business-intelligence/README.md)|8083|Import locale CSV/XLSX, KPI, filtri, grafico ed export|[BI](reports/business-intelligence.md)|
+Run `python3 audit/run.py /path/to/poly` on Linux with PHP CLI + PDO SQLite, Python, PyMuPDF and English Tesseract data installed. The runner creates three disposable projects using poly create and overlays application code. All inputs are synthetic. CI downloads the exact public binary, checks VERSION and SHA256SUMS, and retains stdout and stderr. It never uses the private source repository or secrets.
 
-## Installazione e avvio
+- commerce: durable SQLite orders, receipt jobs, interrupted dispatch acknowledgement, concurrent order retries.
+- documents: PDF upload, OCR, output download, direct OCR comparison, worker RSS and resource integrity.
+- analytics: CSV aggregation, output downloads, count/byte admission and retention, concurrent HTTP submissions.
 
-Ambiente provato Linux amd64, PHP CLI 8.4.27 con JSON, PDO SQLite e fileinfo, Python 3.14.2 con venv, curl e sha256sum. I database SQLite in storage sono indipendenti. Nessuna password necessaria. Nessun servizio AI. Docker e Compose opzionali. Da [distribuzione ufficiale](https://github.com/Cesare-S/PolyFramework-Releases) con [versione fissata](https://github.com/Cesare-S/PolyFramework-Releases/releases/tag/v0.1.0)
+This is an initial diagnostic suite, not a production audit or a claim that the earlier issues have been resolved. Raw timings, HTTP statuses and RSS are observations; use repeated controlled runs before assigning causes. No authentication or public deployment is provided. API services bind to loopback and use synthetic data only.
 
-~~~sh
-curl -fsSL https://raw.githubusercontent.com/Cesare-S/PolyFramework-Releases/main/install.sh | POLY_VERSION=0.1.0 sh
-poly --version
-(cd ecommerce && php config/seed.php)
-(cd document-management && sh config/setup.sh && sh config/seed.sh)
-(cd business-intelligence && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/python config/seed.py)
-~~~
+The first CI run rejected the commerce request with HTTP 415 because the audit harness sent JSON as application/octet-stream. The corrected harness sends application/json, preserves the original accepted job ID before the intentional worker exit, and compares it with the retry. Process memory now groups all descendants by PPID and runtime; prior aggregate RSS samples are not comparable. RSS is not unique memory and does not establish a leak by itself.
 
-Avviare in terminali distinti, dalla radice. Aprire http://127.0.0.1:8081/ oppure le porte 8082 e 8083. Arrestare con Ctrl+C prima dei test automatizzati.
+Follow-up diagnostics: repeated binary round trips of 64 KiB, 1, 4 and 8 MiB use streaming SHA-256 without OCR, and verify exact returned bytes. The pool matrix repeats identical CSV bursts with 3/16 waiters, 2/4 instances per namespace and 4/16 clients, recording response times, accepted and completed jobs, and RSS. These are configuration comparisons, not a production capacity guarantee. They do not measure internal copy counts or peak allocations.
 
-~~~sh
-(cd ecommerce && poly dev)
-(cd document-management && . .venv/bin/activate && poly dev)
-(cd business-intelligence && . .venv/bin/activate && poly dev)
-~~~
+Recorded findings: [diagnostic evidence](audit/evidence.md). Follow-up isolates clean versus recovered commerce pools and verifies safe retries and order cardinality, and runs a two-minute paced 1 MiB binary retention test with RSS, database size and descriptor samples. The latter is a short soak, not a long-duration production test.
 
-Ogni README contiene le istruzioni indipendenti. STARTER.md conserva il manuale generato. Per i test usare i seed originali su checkout pulito. Servono Node per il controllo JS e porte locali 8081–8083, 8097–8098 libere. Dalla radice
+## Application validation phase
 
-~~~sh
-python3 reports/servers.py bash reports/check.sh
-python3 -u reports/probe.py
-python3 reports/contention.py
-python3 -u reports/bench.py
-bash reports/docker.sh
-~~~
-
-La prova dei guasti avvia un progetto temporaneo e interrompe solo il proprio worker. I benchmark e lo script Docker riscrivono i rispettivi risultati. Per ripetere le interazioni su Chromium con Node 24
-
-~~~sh
-tools_dir=$(mktemp -d)
-npm install --prefix "$tools_dir" playwright-core@1.66.0 @sparticuz/chromium@158.0.1
-cp reports/browser.mjs "$tools_dir/"
-python3 reports/servers.py node "$tools_dir/browser.mjs"
-~~~
-
-## Risultati
-
-- [Matrice delle verifiche](reports/tests.md)
-- [Problemi per priorità](reports/framework-issues.md)
-- [Benchmark e dati grezzi](reports/benchmark.md)
-- [Valutazione e roadmap](reports/final-assessment.md)
+See [the three standalone application overlays](applications/README.md). The existing diagnostic harness remains unchanged; audit/full.py adds browser/authorization and restart, a five-minute mixed native workload across all three engines, and a Docker Compose recreation scenario for every app. These are new acceptance tests, not yet observed results. CI stores browser screenshots and execution evidence.

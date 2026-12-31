@@ -1,5 +1,0 @@
-GET / call site.catalog
-GET /find/{term} call site.catalog
-GET /quote/{items} call site.quote
-GET /sales call insights.sales
-GET /suggestions call insights.picks

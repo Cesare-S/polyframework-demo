@@ -1,4 +1,0 @@
-GET / call site.library
-GET /search/{term} call site.library
-GET /overview call insights.summary
-GET /preview/{id} call insights.preview

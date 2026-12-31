@@ -17,7 +17,7 @@ jobs:
         driver: [sqlite, mysql, mongodb]
         mode: [native, docker]
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Install public CLI
@@ -36,10 +36,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y php-cli php-sqlite3 php-mysql python3-venv
           python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install 'PyMySQL[rsa]==1.1.1' 'PyMongo==4.10.1'
+          "$RUNNER_TEMP/venv/bin/pip" install 'PyMySQL[rsa]==1.2.4' 'PyMongo==4.20.3'
       - name: Native MongoDB PHP dependencies
         if: matrix.mode == 'native' && matrix.driver == 'mongodb'
-        uses: shivammathur/setup-php@2.41.0
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.5'
           extensions: mongodb-2.6.0
@@ -56,12 +56,12 @@ jobs:
           composer check-platform-reqs
           composer audit --no-interaction
           echo "TEST_MONGO_VENDOR=$PWD/vendor" >> "$GITHUB_ENV"
-          docker run -d --name test-mongo -p 127.0.0.1::27017 mongo:7.0
+          docker run -d --name test-mongo -p 127.0.0.1::27017 mongo:9.0.9
           port=$(docker port test-mongo 27017/tcp | cut -d: -f2)
           echo "TEST_MONGO_URL=mongodb://127.0.0.1:$port" >> "$GITHUB_ENV"
       - if: matrix.mode == 'native' && matrix.driver == 'mysql'
         run: |
-          docker run -d --name test-mysql -e MYSQL_ROOT_PASSWORD=synthetic-root -e MYSQL_DATABASE=poly_demo -e MYSQL_USER=poly_demo -e MYSQL_PASSWORD=synthetic-password -p 127.0.0.1::3306 mysql:8.4
+          docker run -d --name test-mysql -e MYSQL_ROOT_PASSWORD=synthetic-root -e MYSQL_DATABASE=poly_demo -e MYSQL_USER=poly_demo -e MYSQL_PASSWORD=synthetic-password -p 127.0.0.1::3306 mysql:26.10.0.1
           port=$(docker port test-mysql 3306/tcp | cut -d: -f2)
           echo "TEST_MYSQL_URL=mysql://poly_demo:synthetic-password@127.0.0.1:$port/poly_demo" >> "$GITHUB_ENV"
       - name: Native database readiness
@@ -90,7 +90,7 @@ jobs:
         run: |
           set -o pipefail
           "$RUNNER_TEMP/venv/bin/python" -u validation04/check.py "$RUNNER_TEMP/poly/poly-linux-amd64" "${{ matrix.driver }}" "${{ matrix.mode }}" 2>&1 | tee results/validation04.log
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: validation04-${{ matrix.driver }}-${{ matrix.mode }}

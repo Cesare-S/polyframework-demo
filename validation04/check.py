@@ -93,12 +93,12 @@ def docker_setup(site):
     f=site/"Dockerfile"
     packages="php-sqlite3 python3-venv"
     install=""
-    if DRIVER=="mysql": packages+=" php-mysql";install=" 'PyMySQL[rsa]==1.1.1'"
+    if DRIVER=="mysql": packages+=" php-mysql";install=" 'PyMySQL[rsa]==1.2.4'"
     if DRIVER=="mongodb":
         # Match the extension and library on the actual container platform.
         # Build a versioned PHP extension from PECL, not the distro's older one.
-        packages+=" php-dev php-pear make gcc g++ pkg-config libssl-dev ca-certificates curl"
-        install=" 'PyMongo==4.10.1'"
+        packages+=" php-dev php-pear make gcc g++ pkg-config libssl-dev ca-certificates curl unzip"
+        install=" 'PyMongo==4.20.3'"
     extra=f"RUN apt-get update && apt-get install -y --no-install-recommends {packages} && rm -rf /var/lib/apt/lists/*\nRUN python3 -m venv /opt/app-venv"
     if install: extra+=" && /opt/app-venv/bin/pip install --no-cache-dir"+install
     if DRIVER=="mongodb":
@@ -110,9 +110,9 @@ def docker_setup(site):
     compose=site/"compose.yaml"
     text=compose.read_text()
     if DRIVER=="mysql":
-        text=text.replace("volumes:\n  jobs:","  db:\n    image: mysql:8.4\n    environment:\n      MYSQL_ROOT_PASSWORD: synthetic-root\n      MYSQL_DATABASE: poly_demo\n      MYSQL_USER: poly_demo\n      MYSQL_PASSWORD: synthetic-password\n    volumes:\n      - dbdata:/var/lib/mysql\nvolumes:\n  dbdata:\n  jobs:")
+        text=text.replace("volumes:\n  jobs:","  db:\n    image: mysql:26.10.0.1\n    environment:\n      MYSQL_ROOT_PASSWORD: synthetic-root\n      MYSQL_DATABASE: poly_demo\n      MYSQL_USER: poly_demo\n      MYSQL_PASSWORD: synthetic-password\n    volumes:\n      - dbdata:/var/lib/mysql\nvolumes:\n  dbdata:\n  jobs:")
     if DRIVER=="mongodb":
-        text=text.replace("volumes:\n  jobs:","  db:\n    image: mongo:7.0\n    volumes:\n      - dbdata:/data/db\nvolumes:\n  dbdata:\n  jobs:")
+        text=text.replace("volumes:\n  jobs:","  db:\n    image: mongo:9.0.9\n    volumes:\n      - dbdata:/data/db\nvolumes:\n  dbdata:\n  jobs:")
     compose.write_text(text)
     def dc(*args,ok=True):
         return compose_command(site,*args,ok=ok)
@@ -131,7 +131,7 @@ def docker_setup(site):
     return dc
 
 def http(base,path,data=None):
-    req=Request(base+path,data=None if data is None else json.dumps(data).encode(),headers={"Content-Type":"application/json"})
+    req=Request(base+path,data=None if data is None else json.dumps(data).encode(),headers={"Content-Type":"application/json"} if data is not None else {"Accept":"application/json"})
     try:
         with urlopen(req,timeout=10) as r: return r.status,json.load(r)
     except HTTPError as e:
@@ -159,7 +159,8 @@ def verify(base,start,count):
     assert http(base,"/api/items",{"ref":f"order-{start}","qty":3})[0]==409
     expected={"count":start+count,"total":2*(start+count)}
     if DRIVER=="mysql": expected["stock"]=1000-expected["total"]
-    assert http(base,"/api/summary")== (200,expected)
+    actual=http(base,"/api/summary")
+    assert actual==(200,expected),(actual,expected)
     record("application_workload",new=count,replays=count,retries=retries,**expected)
 
 def run(root):
@@ -197,7 +198,9 @@ def run(root):
             def ready():
                 for _ in range(80):
                     try:
-                        if http(base,"/api/summary")[0]==200:return
+                        status,body=http(base,"/api/summary")
+                        if status==200:return
+                        assert status in (503,504),(status,body)
                     except OSError:pass
                     time.sleep(.25)
                 raise RuntimeError("Application not ready")

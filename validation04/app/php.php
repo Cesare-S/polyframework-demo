@@ -24,7 +24,7 @@ function createItem($r): Response {
             // Serialize stock reservations; duplicate operation keys are checked
             // under the same row lock as the stock update.
             $stock=(int)$db->query('SELECT remaining FROM stock WHERE id=1 FOR UPDATE')->fetchColumn();
-            $s=$db->prepare('SELECT qty FROM orders WHERE ref=?'); $s->execute([$ref]); $old=$s->fetchColumn();
+            $s=$db->prepare('SELECT qty FROM orders WHERE ref=?'); $s->execute([$ref]); $old=$s->fetchColumn(); $s->closeCursor();
             if ($old!==false && (int)$old!==$qty) { $db->rollBack(); return Response::json(['error'=>'Conflict'],409); }
             if ($old===false) {
                 if ($stock<$qty) { $db->rollBack(); return Response::json(['error'=>'Insufficient stock'],409); }
@@ -36,12 +36,14 @@ function createItem($r): Response {
     } else {
         $db->exec('BEGIN IMMEDIATE');
         try {
-            $s=$db->prepare('SELECT qty FROM imports WHERE ref=?'); $s->execute([$ref]); $old=$s->fetchColumn();
+            $s=$db->prepare('SELECT qty FROM imports WHERE ref=?'); $s->execute([$ref]); $old=$s->fetchColumn(); $s->closeCursor();
             if ($old!==false && (int)$old!==$qty) { $db->exec('ROLLBACK'); return Response::json(['error'=>'Conflict'],409); }
             if ($old===false) $db->prepare('INSERT INTO imports(ref,qty) VALUES(?,?)')->execute([$ref,$qty]);
             $db->exec('COMMIT');
         } catch (Throwable $e) { $db->exec('ROLLBACK'); throw $e; }
     }
+    // Release native connection and statement handles before nested RPC.
+    unset($s,$db);
     return Response::json(Worker::call('analysis.item',['ref'=>$ref]));
 }
 function summary($r): Response { return Response::json(Worker::call('analysis.summary',[])); }
